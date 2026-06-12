@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/fractured_sampling.py "$@"
+bash scripts/evaluate.sh outputs/fractured/results.json

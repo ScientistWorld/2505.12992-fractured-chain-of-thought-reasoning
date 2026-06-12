@@ -17,4 +17,11 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python method/fractured_sampling.py \
+  --output_name baseline_results.json \
+  --n_sampling 2 \
+  --num_think_chunks 1 \
+  --num_solutions_per_chunk 1 \
+  "$@"
+
+bash scripts/evaluate.sh outputs/fractured/baseline_results.json scaled_math500_l5_passk_cost

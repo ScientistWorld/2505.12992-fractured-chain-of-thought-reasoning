@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT_PATH="${1:-outputs/fractured/results.json}"
+EXPERIMENT_NAME="${2:-scaled_math500_l5_passk_cost}"
+
+python eval/evaluate_fractured.py \
+  --input "${INPUT_PATH}" \
+  --output scoring/scores.json \
+  --experiment-name "${EXPERIMENT_NAME}"

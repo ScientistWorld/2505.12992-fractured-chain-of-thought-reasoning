@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-12 23:30] - none
+- Read the paper and identified the core algorithm: sample full CoT, split thinking tokens into depth prefixes, generate final answers from partial traces, and evaluate accuracy versus generated-token cost.
+- Cloned the authors' released implementation and copied benchmark files into `data/benchmarks`.
+- Implemented local method and evaluation scripts; no GPU job has completed yet, so the current milestone remains `none`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

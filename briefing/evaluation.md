@@ -1,15 +1,14 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- **success_rate**: fraction of benchmark questions for which at least one candidate answer in the evaluated candidate set is correct. Higher is better.
+- **avg_generated_tokens**: average number of generated tokens consumed per question for the evaluated candidate set. Lower is better.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The reference baseline is standard full-reasoning sampling. The target is an inference procedure that improves the accuracy-cost tradeoff on the same questions with the same model family and decoding settings.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the method to write a JSON artifact containing candidate solutions and token counts, then run `scripts/evaluate.sh <artifact>`. The evaluator parses final answers, verifies them against the benchmark answers, and writes `scoring/scores.json`. The default scaled reproduction evaluates MATH500 Level 5 examples with a fixed random seed.

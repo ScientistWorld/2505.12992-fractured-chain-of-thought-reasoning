@@ -13,8 +13,19 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python method/fractured_sampling.py \
+  --data_name math500_level5 \
+  --num_test_sample 6 \
+  --model_name_or_path data/downloads/Qwen3-1.7B \
+  --output_dir outputs/fractured \
+  --output_name results.json \
+  --n_sampling 2 \
+  --num_think_chunks 4 \
+  --num_solutions_per_chunk 1 \
+  --max_tokens_per_call 1536 \
+  --max_tokens_per_solution 384 \
+  --temperature 0.6 \
+  --top_p 0.95 \
+  --seed 0
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/evaluate.sh outputs/fractured/results.json scaled_math500_l5_passk_cost
