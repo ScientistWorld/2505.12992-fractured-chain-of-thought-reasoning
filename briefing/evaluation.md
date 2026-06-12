@@ -11,4 +11,4 @@ The reference baseline is standard full-reasoning sampling. The target is an inf
 
 ## Evaluation Protocol
 
-Run the method to write a JSON artifact containing candidate solutions and token counts, then run `scripts/evaluate.sh <artifact>`. The evaluator parses final answers, verifies them against the benchmark answers, and writes `scoring/scores.json`. The default scaled reproduction evaluates MATH500 Level 5 examples with a fixed random seed.
+Run the method to write a JSON artifact containing candidate solutions and token counts, then run `scripts/evaluate.sh <artifact>`. The evaluator parses final answers, verifies them against the benchmark answers, and writes `scoring/scores.json`. The default scaled reproduction evaluates a fixed prefix of MATH500 examples with a fixed random seed.

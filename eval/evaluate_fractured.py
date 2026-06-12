@@ -66,10 +66,7 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str) -> None:
     samples = payload["samples"] if isinstance(payload, dict) and "samples" in payload else payload
 
     vanilla_success = []
-    vanilla_pass = []
     fractured_success = []
-    fractured_h_pass = []
-    final_first_accuracy = []
     vanilla_tokens = []
     fractured_tokens = []
 
@@ -77,26 +74,18 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str) -> None:
         grid = correctness_grid(sample)
         n = len(grid)
         h = len(grid[0])
-        m = len(grid[0][0])
+        comparison_k = min(n, h)
 
-        final_scores = [grid[n_idx][h - 1][0] for n_idx in range(n)]
+        final_scores = [grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
         vanilla_success.append(float(any(final_scores)))
-        vanilla_pass.append(pass_at_k(n, sum(final_scores), min(n, 4)))
-        final_first_accuracy.append(float(final_scores[0]))
 
-        all_scores = flatten(grid)
-        fractured_success.append(float(any(all_scores)))
-
-        per_n_h_pass = []
-        for n_idx in range(n):
-            h_scores = [grid[n_idx][h_idx][0] for h_idx in range(h)]
-            per_n_h_pass.append(pass_at_k(h, sum(h_scores), min(h, 4)))
-        fractured_h_pass.append(mean(per_n_h_pass))
+        h_scores = [grid[0][h_idx][0] for h_idx in range(comparison_k)]
+        fractured_success.append(float(any(h_scores)))
 
         token_grid = sample.get("token_counts", [])
         if token_grid:
-            vanilla_tokens.append(mean([float(token_grid[n_idx][h - 1][0]) for n_idx in range(n)]))
-            fractured_tokens.append(float(sum(flatten(token_grid)) / n))
+            vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
+            fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
 
     scores = {
         "experiments": {
@@ -124,7 +113,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate fractured CoT output artifacts.")
     parser.add_argument("--input", default="outputs/fractured/results.json")
     parser.add_argument("--output", default="scoring/scores.json")
-    parser.add_argument("--experiment-name", default="scaled_math500_l5_passk_cost")
+    parser.add_argument("--experiment-name", default="scaled_math500_passk_cost")
     return parser.parse_args()
 
 

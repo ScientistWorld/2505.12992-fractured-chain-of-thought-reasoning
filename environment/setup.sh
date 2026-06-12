@@ -19,7 +19,7 @@ set -e
 uv pip install --system \
   "transformers==4.51.1" \
   "accelerate>=1.6.0" \
-  "math-verify[antlr4_11.0]==0.5.0" \
+  "math-verify==0.5.0" \
   "sympy>=1.13.1" \
   "numpy>=1.26.0" \
   "tqdm>=4.66.0"

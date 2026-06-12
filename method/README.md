@@ -13,4 +13,4 @@ procedure used by the paper:
 4. store all candidates in an `n x H x m` structure for pass/fail evaluation.
 
 The default scaled run uses Qwen3-1.7B from `data/downloads/Qwen3-1.7B` and the
-released MATH500 Level 5 benchmark in `data/benchmarks`.
+released MATH500 benchmark in `data/benchmarks`.

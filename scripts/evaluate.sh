@@ -27,7 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 INPUT_PATH="${1:-outputs/fractured/results.json}"
-EXPERIMENT_NAME="${2:-scaled_math500_l5_passk_cost}"
+EXPERIMENT_NAME="${2:-scaled_math500_passk_cost}"
 
 python eval/evaluate_fractured.py \
   --input "${INPUT_PATH}" \

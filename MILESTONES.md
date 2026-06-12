@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -19,6 +19,11 @@
 - Read the paper and identified the core algorithm: sample full CoT, split thinking tokens into depth prefixes, generate final answers from partial traces, and evaluate accuracy versus generated-token cost.
 - Cloned the authors' released implementation and copied benchmark files into `data/benchmarks`.
 - Implemented local method and evaluation scripts; no GPU job has completed yet, so the current milestone remains `none`.
+
+### [2026-06-12 23:45] - method_runs
+- Completed a GPU test job with Qwen3-1.7B on MATH500 Level 5.
+- The method generated full reasoning traces, split them into partial thinking prefixes, generated final answers from each prefix, and wrote a scored `n x H x m` artifact.
+- The result did not support `core_claim` yet: fractured sampling tied vanilla success on a very small hard subset while costing more tokens.
 
 ## Stop Justification
 - Not stopped.

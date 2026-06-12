@@ -9,17 +9,18 @@
 
 ## Results
 
-No compute job results yet. The first submitted job will run a scaled MATH500 Level 5 reproduction with Qwen3-1.7B, `n=2`, `H=4`, and `m=1`.
+First GPU test job completed successfully on 2026-06-12. On 6 MATH500 Level 5 questions with Qwen3-1.7B, `n=2`, `H=4`, `m=1`, both vanilla full-CoT and fractured sampling reached 0.1667 success. This establishes that the actual method runs end to end, but it does not support the core claim because fractured sampling did not improve success on that tiny, hard subset.
 
 ## Remaining
 
-- Run the first GPU job and inspect `scoring/scores.json`.
+- Run a more informative single-axis comparison with `n=4`, `H=4` on mixed MATH500 examples, comparing four full trajectories against four depth candidates from one trajectory.
 - If the scaled core claim is not supported, increase sample count, token limit, or switch to the closer DeepSeek-R1-Distill-Qwen-1.5B model.
 - Add more settings after the core claim works.
 
 ## Issues
 
-The exact main-figure pass@k values are plotted rather than tabulated in the paper markdown. `scoring/reference.json` therefore uses the closest tabulated MATH500 accuracy-token reference from Table 2 while the reproduction records scaled results separately under the same accuracy-cost metric contract.
+- The exact main-figure pass@k values are plotted rather than tabulated in the paper markdown. `scoring/reference.json` therefore uses the closest tabulated MATH500 accuracy-token reference from Table 2 while the reproduction records scaled results separately under the same accuracy-cost metric contract.
+- The first evaluator version undercounted vanilla token cost when aggregating multiple full trajectories. This was fixed before the second job by counting total generated tokens for the compared candidate set.
 
 ## Deviations from Paper
 
@@ -41,4 +42,4 @@ The exact main-figure pass@k values are plotted rather than tabulated in the pap
      the paper you implemented? If not, you replaced the method. -->
 
 - The first reproduction uses Qwen3-1.7B because it is already available in the shared model cache and is one of the paper's appendix validation models. The main text primarily reports DeepSeek-R1 family models.
-- The first job scales down from the paper's `n=16`, `H=16`, `m=4`, and `max_tokens=32768` to `n=2`, `H=4`, `m=1`, and shorter token limits to fit a smoke-test GPU job. The fractured sampling procedure itself is unchanged.
+- The first job scaled down from the paper's `n=16`, `H=16`, `m=4`, and `max_tokens=32768` to `n=2`, `H=4`, `m=1`, and shorter token limits to fit a smoke-test GPU job. The fractured sampling procedure itself is unchanged.

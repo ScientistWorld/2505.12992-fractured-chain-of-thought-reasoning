@@ -24,4 +24,4 @@ python method/fractured_sampling.py \
   --num_solutions_per_chunk 1 \
   "$@"
 
-bash scripts/evaluate.sh outputs/fractured/baseline_results.json scaled_math500_l5_passk_cost
+bash scripts/evaluate.sh outputs/fractured/baseline_results.json scaled_math500_passk_cost
