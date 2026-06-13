@@ -1,26 +1,101 @@
+# Overview
+
+- **Paper ID:** 2505.12992
+- **Title:** Fractured Chain-of-Thought Reasoning
+- **Domain:** LLM reasoning / inference-time scaling
+- **TL;DR:** The paper shows that sampling answers from partial chain-of-thought prefixes can improve reasoning accuracy per generated token.
+
+## Short Summary
+
+The paper studies how to allocate inference-time compute for long-CoT reasoning models. It finds that full reasoning traces are not always necessary: partial reasoning prefixes can still lead to correct final answers. Fractured Sampling formalizes this by sampling across independent trajectories, final-answer diversity, and intermediate reasoning depth. The reported results show improved pass@k versus token budget across math and science reasoning benchmarks.
+
+## Key Results
+
+- On five reasoning benchmarks, depth-based sampling produced steeper pass@k gains versus token budget than sampling only more full trajectories or more final answers.
+- In the reported Best-of-N table for DS-R1-Qwen-7B, using the last four depth positions with four answers improved average accuracy from 60.4% to 70.8%.
+- The early-stopping variant reduced average tokens by about 20% while preserving accuracy in the reported Table 2 settings.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a reasoning language model spend inference-time compute more efficiently on difficult math and science questions? The problem is to improve the chance that at least one sampled answer is correct while keeping the generated-token budget low enough for practical use.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Long reasoning traces can improve accuracy, but they are expensive because most generated tokens are intermediate reasoning rather than the final answer. A good solution makes inference-time scaling useful when latency or token budget is constrained.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should raise answer success rate or pass@k on challenging reasoning benchmarks and report its generated-token cost. Improvements should not come only from using a larger model, more questions, or unbounded extra samples.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces Fractured Sampling, an inference-time strategy for reasoning LLMs that samples not only across independent full chain-of-thought trajectories and final answers, but also across intermediate depths of a generated reasoning trace.
+
+## Approach
+
+For an input question, the model first samples one or more long reasoning trajectories. Each trajectory's thinking portion is split into equal token-count segments. For each partial prefix, the method terminates the thinking segment and asks the same model to generate a final answer from that intermediate state. The candidate answers are organized along three axes: independent reasoning trajectories `n`, final solutions per prefix `m`, and reasoning-depth prefixes `H`. Evaluation aggregates these candidates with pass@k or best-of-N style metrics and tracks generated-token cost.
+
+## Main Claims
+
+Primary claim: sampling across intermediate reasoning depths gives a better pass-rate versus token-budget tradeoff than allocating the same effort only to more full trajectories or more final answers.
+
+Secondary claims: truncated reasoning can often match full-chain accuracy at lower cost; later reasoning prefixes are generally more accurate than earlier prefixes; repeated predictions across depth can be used as an early stopping signal that preserves accuracy while reducing tokens.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- **success_rate**: fraction of benchmark questions for which at least one candidate answer in the evaluated candidate set is correct. Higher is better.
+- **avg_generated_tokens**: average number of generated tokens consumed per question for the evaluated candidate set. Lower is better.
+
+## Baselines and Targets
+
+The reference baseline is standard full-reasoning sampling. The target is an inference procedure that improves the accuracy-cost tradeoff on the same questions with the same model family and decoding settings.
+
+## Evaluation Protocol
+
+Run the method to write a JSON artifact containing candidate solutions and token counts, then run `scripts/evaluate.sh <artifact>`. The evaluator parses final answers, verifies them against the benchmark answers, and writes `scoring/scores.json`. The default scaled reproduction evaluates a fixed prefix of MATH500 examples with a fixed random seed.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 26m | **GPU**: 1.1h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 23:30] - none
+- Read the paper and identified the core algorithm: sample full CoT, split thinking tokens into depth prefixes, generate final answers from partial traces, and evaluate accuracy versus generated-token cost.
+- Cloned the authors' released implementation and copied benchmark files into `data/benchmarks`.
+- Implemented local method and evaluation scripts; no GPU job has completed yet, so the current milestone remains `none`.
+
+### [2026-06-12 23:45] - method_runs
+- Completed a GPU test job with Qwen3-1.7B on MATH500 Level 5.
+- The method generated full reasoning traces, split them into partial thinking prefixes, generated final answers from each prefix, and wrote a scored `n x H x m` artifact.
+- The result did not support `core_claim` yet: fractured sampling tied vanilla success on a very small hard subset while costing more tokens.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `method_runs`.
