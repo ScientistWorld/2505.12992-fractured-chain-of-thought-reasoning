@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Run scaled fractured CoT smoke reproduction on 6 MATH500 Level 5 questions with Qwen3-1.7B; expect method artifact and scoring/scores.json."
+milestone: method_runs
+notes: "Run fairer scaled MATH500 comparison: vanilla n=4 full trajectories vs fractured H=4 depth candidates from one trajectory using Qwen3-1.7B."

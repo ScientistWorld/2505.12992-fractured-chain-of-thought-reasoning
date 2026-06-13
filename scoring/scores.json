@@ -1,14 +1,14 @@
 {
   "experiments": {
-    "scaled_math500_l5_passk_cost": {
+    "scaled_math500_passk_cost": {
       "results": {
         "vanilla_full_cot": {
-          "success_rate": 0.1667,
-          "avg_generated_tokens": 1536.0
+          "success_rate": 0.5,
+          "avg_generated_tokens": 6012.25
         },
         "fractured_sampling_h": {
-          "success_rate": 0.1667,
-          "avg_generated_tokens": 2688.0
+          "success_rate": 0.6667,
+          "avg_generated_tokens": 2587.08
         }
       }
     }
