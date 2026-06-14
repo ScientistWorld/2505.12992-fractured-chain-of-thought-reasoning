@@ -90,6 +90,26 @@ Run the method to write a JSON artifact containing candidate solutions and token
 
 </details>
 
+### Iteration 1: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 15m | **GPU**: 1.1h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 23:30] - none
+- Read the paper and identified the core algorithm: sample full CoT, split thinking tokens into depth prefixes, generate final answers from partial traces, and evaluate accuracy versus generated-token cost.
+- Cloned the authors' released implementation and copied benchmark files into `data/benchmarks`.
+- Implemented local method and evaluation scripts; no GPU job has completed yet, so the current milestone remains `none`.
+
+### [2026-06-12 23:45] - method_runs
+- Completed a GPU test job with Qwen3-1.7B on MATH500 Level 5.
+- The method generated full reasoning traces, split them into partial thinking prefixes, generated final answers from each prefix, and wrote a scored `n x H x m` artifact.
+- The result did not support `core_claim` yet: fractured sampling tied vanilla success on a very small hard subset while costing more tokens.
+
+</details>
+
 
 ---
 
@@ -98,4 +118,4 @@ Run the method to write a JSON artifact containing candidate solutions and token
 **Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `method_runs`.
