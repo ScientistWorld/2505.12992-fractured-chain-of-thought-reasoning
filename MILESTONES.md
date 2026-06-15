@@ -26,4 +26,4 @@
 - The result did not support `core_claim` yet: fractured sampling tied vanilla success on a very small hard subset while costing more tokens.
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `none`.
