@@ -41,4 +41,4 @@
 - Keeping the milestone at `core_claim`: this strengthens the central claim reproduction, but it is not a distinct benchmark or model setting.
 
 ## Stop Justification
-- Stopped at `core_claim` after validating the central accuracy-cost trade-off on a larger scaled MATH500 slice. Higher milestones would require broader benchmark/model coverage or closer-to-paper sampling scale.
+- Completed at milestone `core_claim`.
