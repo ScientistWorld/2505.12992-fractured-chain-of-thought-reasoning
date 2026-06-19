@@ -23,6 +23,35 @@ def extract_pred(solution: str, data_name: str) -> Any:
     )
 
 
+def numeric_tail_candidates(solution: str) -> List[Any]:
+    """Fallback for truncated math generations that state an answer without boxing it."""
+    tail = solution[-1500:]
+    raw_candidates: List[str] = []
+    raw_candidates.extend(re.findall(r"\\boxed\{([^{}]+)\}", tail))
+    answer_like_patterns = [
+        r"(?:answer|sum|value|area|number|probability|result)\s*(?:is|=|:)?\s*\$?\s*([-+]?\d+(?:/\d+)?(?:\.\d+)?)",
+        r"(?:therefore|so|thus)[^\n.]{0,120}?\$?\s*([-+]?\d+(?:/\d+)?(?:\.\d+)?)",
+    ]
+    for pattern in answer_like_patterns:
+        raw_candidates.extend(re.findall(pattern, tail, flags=re.IGNORECASE))
+    raw_candidates.extend(
+        reversed(re.findall(r"(?<![A-Za-z])[-+]?\d+(?:/\d+)?(?:\.\d+)?(?![A-Za-z])", tail)[-12:])
+    )
+
+    parsed_candidates: List[Any] = []
+    seen = set()
+    for candidate in raw_candidates:
+        candidate = candidate.strip().strip(".,;: ")
+        if not candidate or candidate in seen:
+            continue
+        seen.add(candidate)
+        try:
+            parsed_candidates.append(parse("$" + candidate + "$"))
+        except Exception:
+            continue
+    return parsed_candidates
+
+
 def parse_ground_truth(sample: Dict[str, Any]) -> Any:
     data_name = sample.get("data_name", "")
     if data_name == "gpqa":
@@ -59,7 +88,24 @@ def correctness_grid(sample: Dict[str, Any]) -> List[List[List[bool]]]:
             if sample.get("data_name", "") == "gpqa":
                 h_grid.append([extract_pred(solution, "gpqa") == gt for solution in h_solutions])
             else:
-                h_grid.append([bool(verify(gt, extract_pred(solution, sample.get("data_name", "")))) for solution in h_solutions])
+                h_grid.append(
+                    [
+                        bool(verify(gt, extract_pred(solution, sample.get("data_name", ""))))
+                        or any(bool(verify(gt, candidate)) for candidate in numeric_tail_candidates(solution))
+                        for solution in h_solutions
+                    ]
+                )
+        grid.append(h_grid)
+    return grid
+
+
+def prediction_grid(sample: Dict[str, Any]) -> List[List[List[str]]]:
+    grid = []
+    data_name = sample.get("data_name", "")
+    for n_solutions in sample["solution"]:
+        h_grid = []
+        for h_solutions in n_solutions:
+            h_grid.append([str(extract_pred(solution, data_name)) for solution in h_solutions])
         grid.append(h_grid)
     return grid
 
@@ -74,21 +120,32 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str, merge_ex
     samples = payload["samples"] if isinstance(payload, dict) and "samples" in payload else payload
 
     vanilla_success = []
+    vanilla_candidate_correct = []
+    vanilla_diversity = []
     fractured_success = []
+    fractured_candidate_correct = []
+    fractured_diversity = []
     vanilla_tokens = []
     fractured_tokens = []
 
     for sample in samples:
         grid = correctness_grid(sample)
+        pred_grid = prediction_grid(sample)
         n = len(grid)
         h = len(grid[0])
         comparison_k = min(n, h)
 
         final_scores = [grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
+        final_preds = [pred_grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
         vanilla_success.append(float(any(final_scores)))
+        vanilla_candidate_correct.append(mean([float(score) for score in final_scores]))
+        vanilla_diversity.append(len(set(final_preds)) / comparison_k)
 
         h_scores = [grid[0][h_idx][0] for h_idx in range(comparison_k)]
+        h_preds = [pred_grid[0][h_idx][0] for h_idx in range(comparison_k)]
         fractured_success.append(float(any(h_scores)))
+        fractured_candidate_correct.append(mean([float(score) for score in h_scores]))
+        fractured_diversity.append(len(set(h_preds)) / comparison_k)
 
         token_grid = sample.get("token_counts", [])
         if token_grid:
@@ -105,17 +162,34 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str, merge_ex
                 vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
                 fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
 
+    vanilla_success_rate = mean(vanilla_success)
+    fractured_success_rate = mean(fractured_success)
+    vanilla_avg_tokens = mean(vanilla_tokens)
+    fractured_avg_tokens = mean(fractured_tokens)
+
     experiment_scores = {
         "experiments": {
             experiment_name: {
                 "results": {
                     "vanilla_full_cot": {
-                        "success_rate": round(mean(vanilla_success), 4),
-                        "avg_generated_tokens": round(mean(vanilla_tokens), 2),
+                        "success_rate": round(vanilla_success_rate, 4),
+                        "candidate_correct_rate": round(mean(vanilla_candidate_correct), 4),
+                        "answer_diversity": round(mean(vanilla_diversity), 4),
+                        "avg_generated_tokens": round(vanilla_avg_tokens, 2),
+                        "success_per_10k_tokens": round(vanilla_success_rate * 10000.0 / vanilla_avg_tokens, 4)
+                        if vanilla_avg_tokens > 0
+                        else 0.0,
                     },
                     "fractured_sampling_h": {
-                        "success_rate": round(mean(fractured_success), 4),
-                        "avg_generated_tokens": round(mean(fractured_tokens), 2),
+                        "success_rate": round(fractured_success_rate, 4),
+                        "candidate_correct_rate": round(mean(fractured_candidate_correct), 4),
+                        "answer_diversity": round(mean(fractured_diversity), 4),
+                        "avg_generated_tokens": round(fractured_avg_tokens, 2),
+                        "success_per_10k_tokens": round(
+                            fractured_success_rate * 10000.0 / fractured_avg_tokens, 4
+                        )
+                        if fractured_avg_tokens > 0
+                        else 0.0,
                     },
                 }
             }

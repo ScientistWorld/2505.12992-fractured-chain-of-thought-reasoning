@@ -13,7 +13,9 @@ set -e
 
 cd /home/user
 
-rm -f scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
+bash scripts/evaluate.sh outputs/fractured/results.json scaled_math500_passk_cost
+bash scripts/evaluate.sh outputs/fractured/aime25_results.json scaled_aime25_passk_cost
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
 python - <<'PY'
@@ -25,7 +27,7 @@ from validate import validate_reference, validate_scores
 
 reference = json.loads(Path("scoring/reference.json").read_text())
 errors = validate_reference(reference)
-for score_path in (Path("scoring/scores_train.json"), Path("scoring/scores_test.json")):
+for score_path in (Path("scoring/scores.json"), Path("scoring/scores_train.json"), Path("scoring/scores_test.json")):
     if not score_path.exists():
         errors.append(f"{score_path}: missing")
         continue

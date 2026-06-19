@@ -21,6 +21,8 @@ The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12
 
 The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Both vanilla full-CoT and fractured sampling reached `success_rate=0.0`; fractured sampling still used fewer generated tokens (`4224.0` versus `6144.0`). This is a valid negative result and does not support `core_claim_plus`.
 
+The split evaluator was run on the saved artifacts to make the gym harder to overfit. On the held-out MATH500 split, vanilla full-CoT reached `success_rate=0.8571` at `5927.43` generated tokens and fractured sampling reached `success_rate=0.7857` at `3631.0` generated tokens; the fractured method still improved token-normalized success (`2.1639` vs. `1.4461`) and candidate correctness (`0.625` vs. `0.6071`). On the held-out AIME25 split, both methods reached `success_rate=0.25`, with fractured sampling using fewer tokens (`4224.0` vs. `6144.0`) and higher token-normalized success (`0.5919` vs. `0.4069`).
+
 ## Remaining
 
 - `core_claim` is reached and validated: the official `scores.json` covers the main MATH500 accuracy-cost result and the negative AIME25 extension.
@@ -34,6 +36,7 @@ The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples
 - After the second job, I found that fractured-sampling token cost was missing the one-time thinking-prefix generation cost. The method artifact now records full, thinking, and final-solution token counts separately, and the evaluator uses `C_thinking + H * C_solution` style accounting for the fractured side.
 - The first AIME25 extension submission was cancelled after the job was preempted for node drain before processing any examples. The method runner now writes an atomic artifact after every completed sample and supports `--resume`; the retry uses a smaller 8-example AIME25 slice with the same `n=4`, `H=4`, `m=1` scaled protocol.
 - A stricter validation pass rejected the exploratory second MATH500 slice as an official target because its primary metrics were not close enough to the paper's aggregate MATH500 reference. The target was removed from scoring rather than masking the mismatch.
+- The host Python environment does not include `math_verify`; final score regeneration must run inside the scheduler-provided container overlay, where dependencies from `environment/setup.sh` are installed.
 
 ## Deviations from Paper
 

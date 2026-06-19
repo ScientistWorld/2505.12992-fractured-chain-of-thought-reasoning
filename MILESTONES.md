@@ -26,3 +26,7 @@
 ### [2026-06-19 17:05] - core_claim
 - Removed the inconsistent second MATH500 slice from `reference.json`, `scores.json`, and target docs.
 - The validated official score set now covers the core MATH500 claim plus the negative AIME25 extension.
+
+### [2026-06-19 17:29] - core_claim
+- Added full metric reporting to the standalone evaluator used by `scripts/evaluate.sh`.
+- Prepared a CPU-only container validation job to regenerate all scoring files from saved method artifacts.
