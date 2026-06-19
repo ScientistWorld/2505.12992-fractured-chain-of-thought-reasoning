@@ -48,6 +48,17 @@ def correctness_grid(sample: Dict[str, Any]) -> List[List[List[bool]]]:
     return grid
 
 
+def prediction_grid(sample: Dict[str, Any]) -> List[List[List[str]]]:
+    grid = []
+    data_name = sample.get("data_name", "")
+    for n_solutions in sample["solution"]:
+        h_grid = []
+        for h_solutions in n_solutions:
+            h_grid.append([str(extract_pred(solution, data_name)) for solution in h_solutions])
+        grid.append(h_grid)
+    return grid
+
+
 def mean(values: List[float]) -> float:
     return float(sum(values) / len(values)) if values else 0.0
 
@@ -76,21 +87,32 @@ def select_slice(samples: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], L
 
 def method_scores(samples: List[Dict[str, Any]]) -> Dict[str, Dict[str, float]]:
     vanilla_success = []
+    vanilla_candidate_correct = []
+    vanilla_diversity = []
     fractured_success = []
+    fractured_candidate_correct = []
+    fractured_diversity = []
     vanilla_tokens = []
     fractured_tokens = []
 
     for sample in samples:
         grid = correctness_grid(sample)
+        pred_grid = prediction_grid(sample)
         n = len(grid)
         h = len(grid[0])
         comparison_k = min(n, h)
 
         final_scores = [grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
+        final_preds = [pred_grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
         vanilla_success.append(float(any(final_scores)))
+        vanilla_candidate_correct.append(mean([float(score) for score in final_scores]))
+        vanilla_diversity.append(len(set(final_preds)) / comparison_k)
 
         h_scores = [grid[0][h_idx][0] for h_idx in range(comparison_k)]
+        h_preds = [pred_grid[0][h_idx][0] for h_idx in range(comparison_k)]
         fractured_success.append(float(any(h_scores)))
+        fractured_candidate_correct.append(mean([float(score) for score in h_scores]))
+        fractured_diversity.append(len(set(h_preds)) / comparison_k)
 
         token_grid = sample.get("token_counts", [])
         if token_grid:
@@ -107,14 +129,33 @@ def method_scores(samples: List[Dict[str, Any]]) -> Dict[str, Dict[str, float]]:
                 vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
                 fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
 
+    vanilla_success_rate = mean(vanilla_success)
+    fractured_success_rate = mean(fractured_success)
+    vanilla_avg_tokens = mean(vanilla_tokens)
+    fractured_avg_tokens = mean(fractured_tokens)
+
     return {
         "vanilla_full_cot": {
-            "success_rate": round(mean(vanilla_success), 4),
-            "avg_generated_tokens": round(mean(vanilla_tokens), 2),
+            "success_rate": round(vanilla_success_rate, 4),
+            "candidate_correct_rate": round(mean(vanilla_candidate_correct), 4),
+            "answer_diversity": round(mean(vanilla_diversity), 4),
+            "avg_generated_tokens": round(vanilla_avg_tokens, 2),
+            "success_per_10k_tokens": round(
+                vanilla_success_rate * 10000.0 / vanilla_avg_tokens, 4
+            )
+            if vanilla_avg_tokens > 0
+            else 0.0,
         },
         "fractured_sampling_h": {
-            "success_rate": round(mean(fractured_success), 4),
-            "avg_generated_tokens": round(mean(fractured_tokens), 2),
+            "success_rate": round(fractured_success_rate, 4),
+            "candidate_correct_rate": round(mean(fractured_candidate_correct), 4),
+            "answer_diversity": round(mean(fractured_diversity), 4),
+            "avg_generated_tokens": round(fractured_avg_tokens, 2),
+            "success_per_10k_tokens": round(
+                fractured_success_rate * 10000.0 / fractured_avg_tokens, 4
+            )
+            if fractured_avg_tokens > 0
+            else 0.0,
         },
     }
 

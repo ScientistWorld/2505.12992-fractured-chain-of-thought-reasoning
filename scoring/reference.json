@@ -7,11 +7,28 @@
       "metrics": {
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of problems where at least one compared candidate contains the verified final answer."
+        },
+        "candidate_correct_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean correctness across the compared candidates, which makes single lucky pass@k hits less sufficient."
+        },
+        "answer_diversity": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Mean fraction of distinct parsed answers among compared candidates, a weak proxy for non-collapsed sampling diversity."
         },
         "avg_generated_tokens": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Average generated-token budget used by the compared candidates, independent of wall-clock hardware."
+        },
+        "success_per_10k_tokens": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Pass-style success normalized by generated tokens, rewarding accuracy-cost efficiency directly."
         }
       },
       "results": {
@@ -34,11 +51,28 @@
       "metrics": {
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of problems where at least one compared candidate contains the verified final answer."
+        },
+        "candidate_correct_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean correctness across the compared candidates, which makes single lucky pass@k hits less sufficient."
+        },
+        "answer_diversity": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Mean fraction of distinct parsed answers among compared candidates, a weak proxy for non-collapsed sampling diversity."
         },
         "avg_generated_tokens": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Average generated-token budget used by the compared candidates, independent of wall-clock hardware."
+        },
+        "success_per_10k_tokens": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Pass-style success normalized by generated tokens, rewarding accuracy-cost efficiency directly."
         }
       },
       "results": {

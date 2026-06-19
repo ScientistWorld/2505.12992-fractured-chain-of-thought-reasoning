@@ -19,6 +19,32 @@ run_one() {
     --experiment-name "${experiment_name}"
 }
 
+discover_artifacts() {
+  python - <<'PY'
+import json
+from pathlib import Path
+
+experiment_by_data_name = {
+    "math500": "scaled_math500_passk_cost",
+    "aime25": "scaled_aime25_passk_cost",
+}
+
+for path in sorted(Path("outputs/fractured").glob("*.json")):
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        continue
+    samples = payload.get("samples", payload) if isinstance(payload, dict) else payload
+    metadata = payload.get("metadata", {}) if isinstance(payload, dict) else {}
+    data_name = metadata.get("data_name")
+    if not data_name and isinstance(samples, list) and samples:
+        data_name = samples[0].get("data_name")
+    experiment_name = experiment_by_data_name.get(str(data_name))
+    if experiment_name:
+        print(f"{path}\t{experiment_name}")
+PY
+}
+
 if [[ $# -gt 0 ]]; then
   INPUT_PATH="${1:-outputs/fractured/results.json}"
   EXPERIMENT_NAME="${2:-scaled_math500_passk_cost}"
@@ -26,14 +52,11 @@ if [[ $# -gt 0 ]]; then
 else
   rm -f "${OUTPUT_PATH}"
   found_any=0
-  if [[ -f outputs/fractured/results.json ]]; then
-    run_one outputs/fractured/results.json scaled_math500_passk_cost
+  while IFS=$'\t' read -r input_path experiment_name; do
+    [[ -z "${input_path}" || -z "${experiment_name}" ]] && continue
+    run_one "${input_path}" "${experiment_name}"
     found_any=1
-  fi
-  if [[ -f outputs/fractured/aime25_results.json ]]; then
-    run_one outputs/fractured/aime25_results.json scaled_aime25_passk_cost
-    found_any=1
-  fi
+  done < <(discover_artifacts)
   if [[ "${found_any}" -eq 0 ]]; then
     run_one outputs/fractured/results.json scaled_math500_passk_cost
   fi
