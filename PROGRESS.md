@@ -21,7 +21,8 @@ The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12
 
 ## Remaining
 
-- Higher milestones require additional paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
+- The next submitted job tests the registered AIME25 extension target. A positive accuracy-cost result there would support `core_claim_plus`.
+- Higher milestones require more paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
 - The current environment is packaged and validated for the scaled core claim.
 
 ## Issues
@@ -51,3 +52,4 @@ The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12
 
 - The first reproduction uses Qwen3-1.7B because it is already available in the shared model cache and is one of the paper's appendix validation models. The main text primarily reports DeepSeek-R1 family models.
 - The reproduction scales down from the paper's `n=16`, `H=16`, `m=4`, and `max_tokens=32768` to `n=4`, `H=4`, `m=1`, and shorter token limits to fit the available single-GPU test jobs. The fractured sampling procedure itself is unchanged.
+- The AIME25 extension uses the same scaled `n=4`, `H=4`, `m=1` protocol rather than the paper's full sampling grid.

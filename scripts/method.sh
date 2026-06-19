@@ -10,5 +10,19 @@ set -e
 
 cd /home/user
 
-python method/fractured_sampling.py "$@"
-bash scripts/evaluate.sh outputs/fractured/results.json
+OUTPUT_DIR="outputs/fractured"
+OUTPUT_NAME="results.json"
+ARGS=("$@")
+for ((i = 0; i < ${#ARGS[@]}; i++)); do
+  case "${ARGS[$i]}" in
+    --output_dir)
+      OUTPUT_DIR="${ARGS[$((i + 1))]}"
+      ;;
+    --output_name)
+      OUTPUT_NAME="${ARGS[$((i + 1))]}"
+      ;;
+  esac
+done
+
+python method/fractured_sampling.py "${ARGS[@]}"
+bash scripts/evaluate.sh "${OUTPUT_DIR}/${OUTPUT_NAME}"

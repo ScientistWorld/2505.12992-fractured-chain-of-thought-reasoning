@@ -13,3 +13,11 @@ Measures the generated-token budget required to obtain those candidates. This gu
 
 - **Metric**: `avg_generated_tokens` (lower is better)
 - **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_math500_passk_cost`
+
+## Extension: scaled_aime25_passk_cost
+
+Applies the same success-rate and generated-token accounting to AIME25, a harder olympiad-style benchmark reported in the paper's early-stopping table.
+
+- **Metric**: `success_rate` (higher is better)
+- **Constraint**: `avg_generated_tokens` (lower is better)
+- **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_aime25_passk_cost`

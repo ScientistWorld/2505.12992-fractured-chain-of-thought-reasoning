@@ -17,11 +17,25 @@ set -e
 
 cd /home/user
 
+OUTPUT_DIR="outputs/fractured"
+OUTPUT_NAME="baseline_results.json"
+ARGS=("$@")
+for ((i = 0; i < ${#ARGS[@]}; i++)); do
+  case "${ARGS[$i]}" in
+    --output_dir)
+      OUTPUT_DIR="${ARGS[$((i + 1))]}"
+      ;;
+    --output_name)
+      OUTPUT_NAME="${ARGS[$((i + 1))]}"
+      ;;
+  esac
+done
+
 python method/fractured_sampling.py \
-  --output_name baseline_results.json \
+  --output_name "${OUTPUT_NAME}" \
   --n_sampling 2 \
   --num_think_chunks 1 \
   --num_solutions_per_chunk 1 \
-  "$@"
+  "${ARGS[@]}"
 
-bash scripts/evaluate.sh outputs/fractured/baseline_results.json scaled_math500_passk_cost
+bash scripts/evaluate.sh "${OUTPUT_DIR}/${OUTPUT_NAME}" scaled_math500_passk_cost

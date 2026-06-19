@@ -14,19 +14,19 @@ set -e
 cd /home/user
 
 python method/fractured_sampling.py \
-  --data_name math500 \
-  --num_test_sample 12 \
-  --start_index 16 \
+  --data_name aime25 \
+  --num_test_sample 15 \
+  --start_index 0 \
   --model_name_or_path data/downloads/Qwen3-1.7B \
   --output_dir outputs/fractured \
-  --output_name math500_slice2_results.json \
+  --output_name aime25_results.json \
   --n_sampling 4 \
   --num_think_chunks 4 \
   --num_solutions_per_chunk 1 \
-  --max_tokens_per_call 1536 \
-  --max_tokens_per_solution 384 \
+  --max_tokens_per_call 2048 \
+  --max_tokens_per_solution 512 \
   --temperature 0.6 \
   --top_p 0.95 \
-  --seed 17
+  --seed 23
 
-bash scripts/evaluate.sh outputs/fractured/math500_slice2_results.json scaled_math500_slice2_passk_cost
+bash scripts/evaluate.sh outputs/fractured/aime25_results.json scaled_aime25_passk_cost
