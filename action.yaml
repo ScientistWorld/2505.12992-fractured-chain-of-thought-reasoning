@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stable-hash 50/50 sample split across existing MATH500 and AIME25 artifacts; train/test each report 2 metrics per method (success_rate, avg_generated_tokens); scripts written, scores produced later."
+notes: ""
