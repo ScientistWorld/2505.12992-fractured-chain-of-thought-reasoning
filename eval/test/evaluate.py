@@ -109,14 +109,22 @@ def sample_identity(sample: Dict[str, Any]) -> str:
     return f"{data_name}:question:{digest}"
 
 
+def split_sort_key(sample: Dict[str, Any]) -> Tuple[str, int, str]:
+    identity = sample_identity(sample)
+    idx = sample.get("idx")
+    if isinstance(idx, int):
+        return (str(sample.get("data_name", "unknown")), idx, identity)
+    digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    return (str(sample.get("data_name", "unknown")), int(digest, 16), identity)
+
+
 def select_slice(samples: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[str]]:
     keyed = []
     for sample in samples:
         identity = sample_identity(sample)
-        digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
-        keyed.append((digest, identity, sample))
+        keyed.append((split_sort_key(sample), identity, sample))
     keyed.sort(key=lambda item: (item[0], item[1]))
-    selected = [(identity, sample) for position, (_digest, identity, sample) in enumerate(keyed) if position % 2 == 1]
+    selected = [(identity, sample) for position, (_sort_key, identity, sample) in enumerate(keyed) if position % 2 == 1]
     if not selected:
         raise ValueError("test slice is empty; need at least two completed samples for split scoring")
     return [sample for identity, sample in selected], [identity for identity, sample in selected]

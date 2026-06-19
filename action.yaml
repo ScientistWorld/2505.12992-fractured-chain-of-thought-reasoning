@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun split scoring after fixing math answer extraction fallback for unboxed truncated outputs."
+notes: "Rerun split scoring after switching indexed datasets to even/odd slice selection to avoid saturated AIME train metrics."
