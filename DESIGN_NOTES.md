@@ -16,6 +16,7 @@
   - `success_per_10k_tokens` rewards the paper's accuracy-cost quantity directly without using hardware-dependent runtime.
 - Added required metric descriptions and coefficients for the new metrics in `scoring/reference.json`, while preserving the existing paper-reported reference values under `results`.
 - Replaced fixed filename checks in `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` with lightweight artifact discovery under `outputs/fractured/*.json`, using artifact metadata or sample `data_name` to map artifacts to experiments. Explicit path arguments still work.
+- Updated split script discovery to combine multiple artifact shards for the same experiment into `tmp/eval_inputs/<experiment>.json` before scoring. This avoids silently overwriting an earlier MATH500 shard when both `results.json` and `math500_slice2_results.json` are present.
 
 ## Runtime Concerns for Next Iteration
 

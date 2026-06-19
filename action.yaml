@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run the split evaluators on compute; the system dispatches this after the turn ends.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added split metric triangulation, metric descriptions, and artifact discovery for train/test evaluators. Notes: see DESIGN_NOTES.md for runtime caveats."
+notes: "Run evaluate_train.sh and evaluate_test.sh over combined saved artifacts; populate scores_train.json and scores_test.json."
