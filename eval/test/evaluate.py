@@ -124,7 +124,7 @@ def select_slice(samples: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], L
         identity = sample_identity(sample)
         keyed.append((split_sort_key(sample), identity, sample))
     keyed.sort(key=lambda item: (item[0], item[1]))
-    selected = [(identity, sample) for position, (_sort_key, identity, sample) in enumerate(keyed) if position % 2 == 1]
+    selected = [(identity, sample) for position, (_sort_key, identity, sample) in enumerate(keyed) if position % 2 == 0]
     if not selected:
         raise ValueError("test slice is empty; need at least two completed samples for split scoring")
     return [sample for identity, sample in selected], [identity for identity, sample in selected]

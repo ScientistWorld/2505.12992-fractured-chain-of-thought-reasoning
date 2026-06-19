@@ -1,6 +1,6 @@
-# Split evaluation complete.
-action: done
+# Rerun split scoring after train/test selector fix.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Even/odd indexed train-test split over combined saved artifacts; 20 train metric values, 20 test metric values; Math500 gaps are modest and efficiency benefit holds, AIME25 is noisy with fractured_sampling_h at 0/4 held-out success."
+notes: "Rerun split scoring after flipping indexed train/test halves so AIME25 train success_rate discriminates methods."
