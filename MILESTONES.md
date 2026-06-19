@@ -1,8 +1,16 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
+### [2026-06-12 23:32] - method_runs
+- Implemented Fractured Sampling runner and independent evaluator.
+- GPU test job completed on a small MATH500 Level 5 slice without errors.
+
+### [2026-06-19 05:17] - core_claim
+- Ran the paper's actual inference-time Fractured Sampling procedure on a scaled MATH500 slice with Qwen3-1.7B.
+- Reproduced the central accuracy-cost tradeoff: fractured sampling reached `success_rate=0.625` versus `0.5` for repeated full-CoT sampling, while using fewer generated tokens (`3495.94` versus `5962.81` average tokens).
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
