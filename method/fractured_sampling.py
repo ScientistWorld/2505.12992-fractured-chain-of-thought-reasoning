@@ -100,8 +100,8 @@ def generate_one(
 def split_think_and_solution(text: str) -> Dict[str, str]:
     if "</think>" in text:
         think, solution = text.split("</think>", 1)
-        return {"think": think, "solution": solution}
-    return {"think": text, "solution": text}
+        return {"think": think, "solution": solution, "has_think_end": True}
+    return {"think": text, "solution": text, "has_think_end": False}
 
 
 def answer_prompt_from_think(tokenizer: Any, prompt: str, think_text: str, token_prefix_len: int) -> str:
@@ -140,6 +140,7 @@ def run(args: argparse.Namespace) -> None:
             "prompt": prompt,
             "think_solution": [],
             "solution": [],
+            "trajectory_token_counts": [],
             "token_counts": [],
         }
 
@@ -158,13 +159,22 @@ def run(args: argparse.Namespace) -> None:
             sample["think_solution"].append(full["text"])
 
             think_ids = tokenizer.encode(split["think"], add_special_tokens=False)
+            solution_ids = tokenizer.encode(split["solution"], add_special_tokens=False)
+            sample["trajectory_token_counts"].append(
+                {
+                    "thinking": int(len(think_ids)),
+                    "final_solution": int(len(solution_ids)),
+                    "full": int(full["tokens"]),
+                    "has_think_end": bool(split["has_think_end"]),
+                }
+            )
             h_solutions: List[List[str]] = []
             h_token_counts: List[List[int]] = []
 
             for h_idx in range(args.num_think_chunks):
                 if h_idx == args.num_think_chunks - 1:
                     answers = [split["solution"]]
-                    counts = [full["tokens"]]
+                    counts = [len(solution_ids)]
                     extra_needed = args.num_solutions_per_chunk - 1
                     prefix_len = len(think_ids)
                 else:

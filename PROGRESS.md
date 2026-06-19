@@ -13,7 +13,7 @@ First GPU test job completed successfully on 2026-06-12. On 6 MATH500 Level 5 qu
 
 ## Remaining
 
-- Run a more informative single-axis comparison with `n=4`, `H=4` on mixed MATH500 examples, comparing four full trajectories against four depth candidates from one trajectory.
+- Re-run the more informative single-axis comparison with corrected token accounting: `n=4`, `H=4` on mixed MATH500 examples, comparing four full trajectories against four depth candidates from one trajectory.
 - If the scaled core claim is not supported, increase sample count, token limit, or switch to the closer DeepSeek-R1-Distill-Qwen-1.5B model.
 - Add more settings after the core claim works.
 
@@ -21,6 +21,7 @@ First GPU test job completed successfully on 2026-06-12. On 6 MATH500 Level 5 qu
 
 - The exact main-figure pass@k values are plotted rather than tabulated in the paper markdown. `scoring/reference.json` therefore uses the closest tabulated MATH500 accuracy-token reference from Table 2 while the reproduction records scaled results separately under the same accuracy-cost metric contract.
 - The first evaluator version undercounted vanilla token cost when aggregating multiple full trajectories. This was fixed before the second job by counting total generated tokens for the compared candidate set.
+- After the second job, I found that fractured-sampling token cost was missing the one-time thinking-prefix generation cost. The method artifact now records full, thinking, and final-solution token counts separately, and the evaluator uses `C_thinking + H * C_solution` style accounting for the fractured side. A new job is pending to regenerate `scores.json` with this corrected constraint metric.
 
 ## Deviations from Paper
 

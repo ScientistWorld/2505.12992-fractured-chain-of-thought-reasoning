@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run fairer scaled MATH500 comparison: vanilla n=4 full trajectories vs fractured H=4 depth candidates from one trajectory using Qwen3-1.7B."
+notes: "Regenerate scaled MATH500 n=4,H=4 comparison with corrected token accounting for fractured thinking-prefix cost."

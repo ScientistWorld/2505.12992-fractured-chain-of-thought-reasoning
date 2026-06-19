@@ -25,5 +25,10 @@
 - The method generated full reasoning traces, split them into partial thinking prefixes, generated final answers from each prefix, and wrote a scored `n x H x m` artifact.
 - The result did not support `core_claim` yet: fractured sampling tied vanilla success on a very small hard subset while costing more tokens.
 
+### [2026-06-19 03:41] - method_runs
+- A later scaled MATH500 run showed higher success and lower apparent token cost for fractured sampling than vanilla full-CoT sampling, but the evaluator undercounted the fractured thinking-prefix budget.
+- Updated the method artifact and evaluator to record and score full, thinking, and final-solution token counts separately.
+- Submitting a new GPU test job before claiming `core_claim`.
+
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

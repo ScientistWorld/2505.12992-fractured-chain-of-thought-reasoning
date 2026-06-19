@@ -84,8 +84,18 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str) -> None:
 
         token_grid = sample.get("token_counts", [])
         if token_grid:
-            vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
-            fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
+            trajectory_counts = sample.get("trajectory_token_counts", [])
+            if trajectory_counts:
+                vanilla_tokens.append(
+                    sum(float(trajectory_counts[n_idx]["full"]) for n_idx in range(comparison_k))
+                )
+                fractured_tokens.append(
+                    float(trajectory_counts[0]["thinking"])
+                    + sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k))
+                )
+            else:
+                vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
+                fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
 
     scores = {
         "experiments": {
