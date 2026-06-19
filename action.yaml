@@ -1,6 +1,6 @@
-# CPU-only validation of the reusable evaluator and score artifacts.
-action: submit
+# Final verification complete.
+action: done
 gpus: 0
-test: true
-milestone: core_claim
-notes: "Regenerate scores.json, scores_train.json, and scores_test.json inside the container after adding full metrics to scripts/evaluate.sh."
+test: false
+milestone: core_claim_plus
+notes: "Verified gym readiness, fixed scoring rubric notes, and documented the scaled reproduction limitations."

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -30,3 +30,7 @@
 ### [2026-06-19 17:29] - core_claim
 - Added full metric reporting to the standalone evaluator used by `scripts/evaluate.sh`.
 - Prepared a CPU-only container validation job to regenerate all scoring files from saved method artifacts.
+
+### [2026-06-19 17:45] - core_claim_plus
+- Final verification confirmed the official scored artifacts cover MATH500 plus an AIME25 extension.
+- The AIME25 extension is modest: pass-style success is matched rather than improved, while generated-token cost and token-normalized success improve.

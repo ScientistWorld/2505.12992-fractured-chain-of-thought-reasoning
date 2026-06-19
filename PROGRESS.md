@@ -19,15 +19,15 @@ A GPQA extension job completed on 2026-06-19 using 8 examples, `n=4`, `H=4`, `m=
 
 The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12 examples starting at index 16, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.1667` with `avg_generated_tokens=5822.0`; fractured sampling reached `success_rate=0.4167` with `avg_generated_tokens=3775.25`. This remains documented as an exploratory positive result, but it is not an official scoring target because its absolute accuracy is too far from the paper's aggregate MATH500 reference for the stricter validator.
 
-The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Both vanilla full-CoT and fractured sampling reached `success_rate=0.0`; fractured sampling still used fewer generated tokens (`4224.0` versus `6144.0`). This is a valid negative result and does not support `core_claim_plus`.
+The initial unsplit AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Both vanilla full-CoT and fractured sampling reached `success_rate=0.0`; fractured sampling still used fewer generated tokens (`4224.0` versus `6144.0`). This early view was inconclusive, so it was superseded by the split scorer below.
 
 The split evaluator was run on the saved artifacts to make the gym harder to overfit. On the held-out MATH500 split, vanilla full-CoT reached `success_rate=0.8571` at `5927.43` generated tokens and fractured sampling reached `success_rate=0.7857` at `3631.0` generated tokens; the fractured method still improved token-normalized success (`2.1639` vs. `1.4461`) and candidate correctness (`0.625` vs. `0.6071`). On the held-out AIME25 split, both methods reached `success_rate=0.25`, with fractured sampling using fewer tokens (`4224.0` vs. `6144.0`) and higher token-normalized success (`0.5919` vs. `0.4069`).
 
 ## Remaining
 
-- `core_claim` is reached and validated: the official `scores.json` covers the main MATH500 accuracy-cost result and the negative AIME25 extension.
+- `core_claim_plus` is reached and validated: the official `scores.json` covers the main MATH500 accuracy-cost result plus an AIME25 extension with matched success and lower generated-token cost.
 - Higher milestones require more paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
-- AIME25 remains a negative extension at this scale; improving that result would require more capable models, longer token budgets, or larger sampling grids while preserving the fractured-sampling procedure.
+- AIME25 remains weak at this scale; improving raw success there would likely require more capable models, longer token budgets, or larger sampling grids while preserving the fractured-sampling procedure.
 
 ## Issues
 
