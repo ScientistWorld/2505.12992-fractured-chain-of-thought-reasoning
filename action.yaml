@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Audit passed for the existing core claim. This job runs the same Fractured Sampling implementation on an 8-example GPQA slice to test whether we can extend to core_claim_plus."
+notes: "GPQA extension was inconclusive. This job runs the same Fractured Sampling protocol on a second 12-example MATH500 slice (start_index=16) to test whether the core accuracy-cost claim extends beyond the first slice."

@@ -26,7 +26,7 @@ def load_jsonl(path: Path) -> Iterable[Dict[str, Any]]:
                 yield json.loads(line)
 
 
-def load_examples(data_dir: Path, data_name: str, num_samples: int) -> List[Dict[str, Any]]:
+def load_examples(data_dir: Path, data_name: str, num_samples: int, start_index: int = 0) -> List[Dict[str, Any]]:
     if data_name.startswith("math500_level"):
         level = int(data_name[-1])
         rows = [row for row in load_jsonl(data_dir / "math500" / "test.jsonl") if row.get("level") == level]
@@ -34,6 +34,9 @@ def load_examples(data_dir: Path, data_name: str, num_samples: int) -> List[Dict
         rows = list(load_jsonl(data_dir / data_name / "test.jsonl"))
     rows = [{**row, "idx": row.get("idx", i)} for i, row in enumerate(rows)]
     rows = sorted(rows, key=lambda x: x["idx"])
+    if start_index < 0:
+        raise ValueError("--start_index must be non-negative")
+    rows = rows[start_index:]
     return rows if num_samples < 0 else rows[:num_samples]
 
 
@@ -126,7 +129,7 @@ def run(args: argparse.Namespace) -> None:
         model = model.to("cuda")
     model.eval()
 
-    examples = load_examples(Path(args.data_dir), args.data_name, args.num_test_sample)
+    examples = load_examples(Path(args.data_dir), args.data_name, args.num_test_sample, args.start_index)
     samples = []
 
     for q_idx, example in enumerate(tqdm(examples, desc="fractured sampling")):
@@ -209,6 +212,7 @@ def run(args: argparse.Namespace) -> None:
         "model_name_or_path": args.model_name_or_path,
         "data_name": args.data_name,
         "num_test_sample": args.num_test_sample,
+        "start_index": args.start_index,
         "n_sampling": args.n_sampling,
         "num_think_chunks": args.num_think_chunks,
         "num_solutions_per_chunk": args.num_solutions_per_chunk,
@@ -230,6 +234,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--data_dir", default="data/benchmarks")
     parser.add_argument("--data_name", default="math500_level5")
     parser.add_argument("--num_test_sample", type=int, default=8)
+    parser.add_argument("--start_index", type=int, default=0)
     parser.add_argument("--model_name_or_path", default="data/downloads/Qwen3-1.7B")
     parser.add_argument("--output_dir", default="outputs/fractured")
     parser.add_argument("--output_name", default="results.json")
