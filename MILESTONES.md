@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,3 +22,7 @@
 ### [2026-06-19 08:16] - core_claim
 - AIME25 retry completed successfully but both vanilla full-CoT and fractured sampling scored 0/8, so it is a valid negative result rather than support for `core_claim_plus`.
 - Added a second MATH500 slice as the next official extension target and prepared a CPU-only evaluation job to regenerate all scores through the evaluator.
+
+### [2026-06-19 16:45] - core_claim_plus
+- CPU evaluation regenerated `scores.json` through `scripts/evaluate.sh` for both MATH500 slices and AIME25, and `python validate.py --compare` passed.
+- The second MATH500 slice independently supports the paper's core accuracy-cost claim: fractured sampling improved success from 0.1667 to 0.4167 while reducing average generated tokens from 5822.0 to 3775.25.

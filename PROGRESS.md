@@ -23,9 +23,9 @@ The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples
 
 ## Remaining
 
-- The next submitted CPU job regenerates `scores.json` through `scripts/evaluate.sh` for the main MATH500 slice, the second MATH500 slice, and the completed AIME25 run. If validation passes, the second MATH500 slice supports `core_claim_plus` while the AIME25 result remains a documented negative extension.
+- `core_claim_plus` is reached: the final `scores.json` was regenerated through `scripts/evaluate.sh` and validates for the main MATH500 slice, the second MATH500 slice, and AIME25.
 - Higher milestones require more paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
-- The current environment is packaged and validated for the scaled core claim.
+- AIME25 remains a negative extension at this scale; improving that result would require more capable models, longer token budgets, or larger sampling grids while preserving the fractured-sampling procedure.
 
 ## Issues
 

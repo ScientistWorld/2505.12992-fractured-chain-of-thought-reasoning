@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Regenerate scores.json through scripts/evaluate.sh for the main MATH500 slice, second MATH500 slice, and completed AIME25 artifact; validate the expanded scoring target set."
+milestone: core_claim_plus
+notes: "Reached core_claim_plus: two MATH500 slices validate the fractured-sampling accuracy-cost claim, AIME25 is recorded as a negative extension, and the environment/scripts are packaged."
