@@ -11,6 +11,18 @@
           "avg_generated_tokens": 3495.94
         }
       }
+    },
+    "scaled_aime25_passk_cost": {
+      "results": {
+        "vanilla_full_cot": {
+          "success_rate": 0.0,
+          "avg_generated_tokens": 6144.0
+        },
+        "fractured_sampling_h": {
+          "success_rate": 0.0,
+          "avg_generated_tokens": 4224.0
+        }
+      }
     }
   }
 }
