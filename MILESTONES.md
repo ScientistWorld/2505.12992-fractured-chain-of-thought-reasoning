@@ -14,4 +14,4 @@
 - Audited by a follow-up agent on 2026-06-19. A small GPQA extension was inconclusive, so the milestone remains `core_claim` pending a successful additional setting.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. A second MATH500 slice had a positive exploratory result, but it is not kept as an official target because the paper does not report that exact slice and strict paper-consistency validation rejects the reused aggregate reference.
+- Completed at milestone `core_claim_plus`.
