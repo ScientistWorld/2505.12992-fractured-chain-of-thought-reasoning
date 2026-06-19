@@ -4,5 +4,5 @@
 action: done
 gpus: 1
 test: true
-milestone: core_claim_plus
-notes: "Validated Fractured Sampling reproduction on the original scaled MATH500 slice and a second MATH500 slice. Both show higher pass-style success with fewer generated tokens than repeated full-CoT sampling; python validate.py --compare passes."
+milestone: core_claim
+notes: "Validated Fractured Sampling reproduction on the original scaled MATH500 slice. The second-slice run is documented as exploratory but removed from official scoring because strict validation requires paper-consistent reference values."

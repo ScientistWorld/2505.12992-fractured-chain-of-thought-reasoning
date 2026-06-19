@@ -11,18 +11,6 @@
           "avg_generated_tokens": 3495.94
         }
       }
-    },
-    "scaled_math500_slice2_passk_cost": {
-      "results": {
-        "vanilla_full_cot": {
-          "success_rate": 0.1667,
-          "avg_generated_tokens": 5822.0
-        },
-        "fractured_sampling_h": {
-          "success_rate": 0.4167,
-          "avg_generated_tokens": 3775.25
-        }
-      }
     }
   }
 }

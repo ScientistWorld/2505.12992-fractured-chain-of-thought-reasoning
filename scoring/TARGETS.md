@@ -13,11 +13,3 @@ Measures the generated-token budget required to obtain those candidates. This gu
 
 - **Metric**: `avg_generated_tokens` (lower is better)
 - **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_math500_passk_cost`
-
-## Extension: scaled_math500_slice2_passk_cost
-
-Repeats the same accuracy-cost test on a second MATH500 slice. This target is intended to check whether the effect persists beyond the initial evaluated prefix.
-
-- **Metric**: `success_rate` (higher is better)
-- **Constraint**: `avg_generated_tokens` (lower is better)
-- **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_math500_slice2_passk_cost`
