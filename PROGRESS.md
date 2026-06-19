@@ -17,10 +17,12 @@ The final larger-slice run used the same protocol on 16 mixed-difficulty MATH500
 
 A GPQA extension job completed on 2026-06-19 using 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1024`, and `max_tokens_per_solution=256`. It was a negative/inconclusive result: fractured sampling used fewer generated tokens (`2784.75` versus `4096.0`) but had lower success (`0.25` versus `0.375`). Because it does not support the paper's accuracy-cost claim on that small slice, it is documented here but not listed as an official scoring target.
 
+The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12 examples starting at index 16, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.1667` with `avg_generated_tokens=5822.0`; fractured sampling reached `success_rate=0.4167` with `avg_generated_tokens=3775.25`. This extends the core claim to an additional MATH500 setting and supports `core_claim_plus`.
+
 ## Remaining
 
-- Higher milestones require successful additional settings beyond the first MATH500 slice, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
-- The current environment is packaged and validated for the scaled core claim.
+- Higher milestones require more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
+- The current environment is packaged and validated for the scaled core claim and one additional MATH500 setting.
 
 ## Issues
 
