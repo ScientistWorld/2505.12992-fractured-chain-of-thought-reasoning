@@ -12,18 +12,6 @@
         }
       }
     },
-    "scaled_math500_second_slice_passk_cost": {
-      "results": {
-        "vanilla_full_cot": {
-          "success_rate": 0.1667,
-          "avg_generated_tokens": 5822.0
-        },
-        "fractured_sampling_h": {
-          "success_rate": 0.4167,
-          "avg_generated_tokens": 3775.25
-        }
-      }
-    },
     "scaled_aime25_passk_cost": {
       "results": {
         "vanilla_full_cot": {

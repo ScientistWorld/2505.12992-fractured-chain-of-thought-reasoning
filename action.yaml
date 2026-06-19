@@ -4,5 +4,5 @@
 action: done
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "Reached core_claim_plus: two MATH500 slices validate the fractured-sampling accuracy-cost claim, AIME25 is recorded as a negative extension, and the environment/scripts are packaged."
+milestone: core_claim
+notes: "Validation fixed: removed the inconsistent second MATH500 slice from official scoring. Core MATH500 claim is validated; AIME25 remains a documented negative extension."

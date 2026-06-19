@@ -2,34 +2,7 @@
   "experiments": {
     "scaled_math500_passk_cost": {
       "description": "Scaled reproduction of the paper's MATH500 reasoning accuracy-cost claim using the released benchmark format. Reference values use the closest reported MATH500 DeepSeek-R1-Distill-Qwen-1.5B early-stop result from Table 2.",
-      "weight": 0.45,
-      "primary_metric": "success_rate",
-      "metrics": {
-        "success_rate": {
-          "higher_is_better": true,
-          "coefficient": 1.0
-        },
-        "avg_generated_tokens": {
-          "higher_is_better": false,
-          "coefficient": -0.4
-        }
-      },
-      "results": {
-        "vanilla_full_cot": {
-          "type": "baseline",
-          "success_rate": 0.708,
-          "avg_generated_tokens": 8800
-        },
-        "fractured_sampling_h": {
-          "type": "proposed",
-          "success_rate": 0.72,
-          "avg_generated_tokens": 7400
-        }
-      }
-    },
-    "scaled_math500_second_slice_passk_cost": {
-      "description": "Additional scaled MATH500 slice using the same released benchmark and accuracy-cost contract. Reference values use the paper's aggregate MATH500 DeepSeek-R1-Distill-Qwen-1.5B early-stop row from Table 2 because per-slice values are not reported.",
-      "weight": 0.25,
+      "weight": 0.65,
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {
@@ -56,7 +29,7 @@
     },
     "scaled_aime25_passk_cost": {
       "description": "Scaled AIME25 accuracy-cost extension. Reference values use the paper's DeepSeek-R1-Distill-Qwen-1.5B AIME25 early-stop row from Table 2: vanilla 27.5% at 17.4K tokens and early stop preserving accuracy while saving 2.3K tokens.",
-      "weight": 0.3,
+      "weight": 0.35,
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {

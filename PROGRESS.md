@@ -17,13 +17,13 @@ The final larger-slice run used the same protocol on 16 mixed-difficulty MATH500
 
 A GPQA extension job completed on 2026-06-19 using 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1024`, and `max_tokens_per_solution=256`. It was a negative/inconclusive result: fractured sampling used fewer generated tokens (`2784.75` versus `4096.0`) but had lower success (`0.25` versus `0.375`). Because it does not support the paper's accuracy-cost claim on that small slice, it is documented here but not listed as an official scoring target.
 
-The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12 examples starting at index 16, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.1667` with `avg_generated_tokens=5822.0`; fractured sampling reached `success_rate=0.4167` with `avg_generated_tokens=3775.25`. This is now an official scaled extension target; the reference uses the paper's aggregate MATH500 Table 2 row because the paper does not report per-slice values.
+The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12 examples starting at index 16, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.1667` with `avg_generated_tokens=5822.0`; fractured sampling reached `success_rate=0.4167` with `avg_generated_tokens=3775.25`. This remains documented as an exploratory positive result, but it is not an official scoring target because its absolute accuracy is too far from the paper's aggregate MATH500 reference for the stricter validator.
 
 The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Both vanilla full-CoT and fractured sampling reached `success_rate=0.0`; fractured sampling still used fewer generated tokens (`4224.0` versus `6144.0`). This is a valid negative result and does not support `core_claim_plus`.
 
 ## Remaining
 
-- `core_claim_plus` is reached: the final `scores.json` was regenerated through `scripts/evaluate.sh` and validates for the main MATH500 slice, the second MATH500 slice, and AIME25.
+- `core_claim` is reached and validated: the official `scores.json` covers the main MATH500 accuracy-cost result and the negative AIME25 extension.
 - Higher milestones require more paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
 - AIME25 remains a negative extension at this scale; improving that result would require more capable models, longer token budgets, or larger sampling grids while preserving the fractured-sampling procedure.
 
@@ -33,6 +33,7 @@ The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples
 - The first evaluator version undercounted vanilla token cost when aggregating multiple full trajectories. This was fixed before the second job by counting total generated tokens for the compared candidate set.
 - After the second job, I found that fractured-sampling token cost was missing the one-time thinking-prefix generation cost. The method artifact now records full, thinking, and final-solution token counts separately, and the evaluator uses `C_thinking + H * C_solution` style accounting for the fractured side.
 - The first AIME25 extension submission was cancelled after the job was preempted for node drain before processing any examples. The method runner now writes an atomic artifact after every completed sample and supports `--resume`; the retry uses a smaller 8-example AIME25 slice with the same `n=4`, `H=4`, `m=1` scaled protocol.
+- A stricter validation pass rejected the exploratory second MATH500 slice as an official target because its primary metrics were not close enough to the paper's aggregate MATH500 reference. The target was removed from scoring rather than masking the mismatch.
 
 ## Deviations from Paper
 
