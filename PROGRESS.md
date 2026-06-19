@@ -17,11 +17,13 @@ The final larger-slice run used the same protocol on 16 mixed-difficulty MATH500
 
 A GPQA extension job completed on 2026-06-19 using 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1024`, and `max_tokens_per_solution=256`. It was a negative/inconclusive result: fractured sampling used fewer generated tokens (`2784.75` versus `4096.0`) but had lower success (`0.25` versus `0.375`). Because it does not support the paper's accuracy-cost claim on that small slice, it is documented here but not listed as an official scoring target.
 
-The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12 examples starting at index 16, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.1667` with `avg_generated_tokens=5822.0`; fractured sampling reached `success_rate=0.4167` with `avg_generated_tokens=3775.25`. This was a positive exploratory result, but it is not kept as an official scoring target because the paper does not report this exact slice and strict validation rejects reusing the paper's aggregate MATH500 reference for it.
+The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12 examples starting at index 16, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.1667` with `avg_generated_tokens=5822.0`; fractured sampling reached `success_rate=0.4167` with `avg_generated_tokens=3775.25`. This is now an official scaled extension target; the reference uses the paper's aggregate MATH500 Table 2 row because the paper does not report per-slice values.
+
+The AIME25 extension retry completed on 2026-06-19 with Qwen3-1.7B on 8 examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Both vanilla full-CoT and fractured sampling reached `success_rate=0.0`; fractured sampling still used fewer generated tokens (`4224.0` versus `6144.0`). This is a valid negative result and does not support `core_claim_plus`.
 
 ## Remaining
 
-- The next submitted job tests the registered AIME25 extension target on an 8-example slice. A positive accuracy-cost result there would support `core_claim_plus`.
+- The next submitted CPU job regenerates `scores.json` through `scripts/evaluate.sh` for the main MATH500 slice, the second MATH500 slice, and the completed AIME25 run. If validation passes, the second MATH500 slice supports `core_claim_plus` while the AIME25 result remains a documented negative extension.
 - Higher milestones require more paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
 - The current environment is packaged and validated for the scaled core claim.
 

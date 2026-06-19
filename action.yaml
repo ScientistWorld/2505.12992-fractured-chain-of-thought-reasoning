@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
-test: false
+gpus: 0
+test: true
 milestone: core_claim
-notes: "Retry the registered AIME25 fractured-sampling extension on an 8-example slice with checkpoint/resume enabled after the previous job was preempted before processing examples."
+notes: "Regenerate scores.json through scripts/evaluate.sh for the main MATH500 slice, second MATH500 slice, and completed AIME25 artifact; validate the expanded scoring target set."

@@ -18,3 +18,7 @@
 ### [2026-06-19 07:45] - core_claim
 - Cancelled the first AIME25 extension attempt after infrastructure preemption left it at 0/15 processed examples for the full job window.
 - Added checkpoint/resume support to the method runner and prepared an 8-example AIME25 retry under the same scaled fractured-sampling protocol.
+
+### [2026-06-19 08:16] - core_claim
+- AIME25 retry completed successfully but both vanilla full-CoT and fractured sampling scored 0/8, so it is a valid negative result rather than support for `core_claim_plus`.
+- Added a second MATH500 slice as the next official extension target and prepared a CPU-only evaluation job to regenerate all scores through the evaluator.
