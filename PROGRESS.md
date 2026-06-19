@@ -21,7 +21,7 @@ The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12
 
 ## Remaining
 
-- The next submitted job tests the registered AIME25 extension target. A positive accuracy-cost result there would support `core_claim_plus`.
+- The next submitted job tests the registered AIME25 extension target on an 8-example slice. A positive accuracy-cost result there would support `core_claim_plus`.
 - Higher milestones require more paper-reported settings, more benchmark families, more model families, or closer-to-paper settings such as DeepSeek-R1-Distill-Qwen and larger `n`, `H`, and `m`.
 - The current environment is packaged and validated for the scaled core claim.
 
@@ -30,6 +30,7 @@ The second MATH500-slice extension completed on 2026-06-19 with Qwen3-1.7B on 12
 - The exact main-figure pass@k values are plotted rather than tabulated in the paper markdown. `scoring/reference.json` therefore uses the closest tabulated MATH500 accuracy-token reference from Table 2 while the reproduction records scaled results separately under the same accuracy-cost metric contract.
 - The first evaluator version undercounted vanilla token cost when aggregating multiple full trajectories. This was fixed before the second job by counting total generated tokens for the compared candidate set.
 - After the second job, I found that fractured-sampling token cost was missing the one-time thinking-prefix generation cost. The method artifact now records full, thinking, and final-solution token counts separately, and the evaluator uses `C_thinking + H * C_solution` style accounting for the fractured side.
+- The first AIME25 extension submission was cancelled after the job was preempted for node drain before processing any examples. The method runner now writes an atomic artifact after every completed sample and supports `--resume`; the retry uses a smaller 8-example AIME25 slice with the same `n=4`, `H=4`, `m=1` scaled protocol.
 
 ## Deviations from Paper
 

@@ -113,10 +113,18 @@ def answer_prompt_from_think(tokenizer: Any, prompt: str, think_text: str, token
     return prompt + tokenizer.decode(prefix_ids, skip_special_tokens=False) + "</think>\n\n"
 
 
+def write_payload(output_file: Path, metadata: Dict[str, Any], samples: List[Dict[str, Any]]) -> None:
+    tmp_file = output_file.with_suffix(output_file.suffix + ".tmp")
+    with tmp_file.open("w", encoding="utf-8") as f:
+        json.dump({"metadata": metadata, "samples": samples}, f, indent=2)
+    os.replace(tmp_file, output_file)
+
+
 def run(args: argparse.Namespace) -> None:
     set_seed(args.seed)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    output_file = out_dir / args.output_name
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name_or_path, trust_remote_code=True, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
@@ -129,10 +137,33 @@ def run(args: argparse.Namespace) -> None:
         model = model.to("cuda")
     model.eval()
 
+    metadata = {
+        "model_name_or_path": args.model_name_or_path,
+        "data_name": args.data_name,
+        "num_test_sample": args.num_test_sample,
+        "start_index": args.start_index,
+        "n_sampling": args.n_sampling,
+        "num_think_chunks": args.num_think_chunks,
+        "num_solutions_per_chunk": args.num_solutions_per_chunk,
+        "max_tokens_per_call": args.max_tokens_per_call,
+        "max_tokens_per_solution": args.max_tokens_per_solution,
+        "temperature": args.temperature,
+        "top_p": args.top_p,
+        "seed": args.seed,
+    }
+
     examples = load_examples(Path(args.data_dir), args.data_name, args.num_test_sample, args.start_index)
-    samples = []
+    samples: List[Dict[str, Any]] = []
+    if args.resume and output_file.exists():
+        with output_file.open("r", encoding="utf-8") as f:
+            existing = json.load(f)
+        samples = existing["samples"] if isinstance(existing, dict) and "samples" in existing else existing
+        print(f"Resuming from {output_file} with {len(samples)} completed samples")
+    completed_idxs = {sample["idx"] for sample in samples}
 
     for q_idx, example in enumerate(tqdm(examples, desc="fractured sampling")):
+        if example["idx"] in completed_idxs:
+            continue
         question = parse_question(example, args.data_name)
         prompt = build_prompt(tokenizer, question, args.data_name)
         sample = {
@@ -207,25 +238,10 @@ def run(args: argparse.Namespace) -> None:
             sample["token_counts"].append(h_token_counts)
 
         samples.append(sample)
+        completed_idxs.add(sample["idx"])
+        write_payload(output_file, metadata, samples)
 
-    metadata = {
-        "model_name_or_path": args.model_name_or_path,
-        "data_name": args.data_name,
-        "num_test_sample": args.num_test_sample,
-        "start_index": args.start_index,
-        "n_sampling": args.n_sampling,
-        "num_think_chunks": args.num_think_chunks,
-        "num_solutions_per_chunk": args.num_solutions_per_chunk,
-        "max_tokens_per_call": args.max_tokens_per_call,
-        "max_tokens_per_solution": args.max_tokens_per_solution,
-        "temperature": args.temperature,
-        "top_p": args.top_p,
-        "seed": args.seed,
-    }
-    payload = {"metadata": metadata, "samples": samples}
-    output_file = out_dir / args.output_name
-    with output_file.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+    write_payload(output_file, metadata, samples)
     print(f"Wrote {output_file}")
 
 
@@ -246,6 +262,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temperature", type=float, default=0.6)
     parser.add_argument("--top_p", type=float, default=0.95)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
 
 

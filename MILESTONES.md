@@ -14,3 +14,7 @@
 
 ### [2026-06-19 06:34] - core_claim
 - Prepared a registered AIME25 extension job to test whether the accuracy-cost result transfers beyond the current MATH500 target.
+
+### [2026-06-19 07:45] - core_claim
+- Cancelled the first AIME25 extension attempt after infrastructure preemption left it at 0/15 processed examples for the full job window.
+- Added checkpoint/resume support to the method runner and prepared an 8-example AIME25 retry under the same scaled fractured-sampling protocol.
