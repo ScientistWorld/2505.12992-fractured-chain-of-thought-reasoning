@@ -21,8 +21,27 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/Qwen3-1.7B ]; then
-  huggingface-cli download Qwen/Qwen3-1.7B \
-    --local-dir data/downloads/Qwen3-1.7B \
-    --local-dir-use-symlinks False
-fi
+MODEL_DIR="data/downloads/Qwen3-1.7B"
+MODEL_URL="https://huggingface.co/Qwen/Qwen3-1.7B/resolve/main"
+MODEL_FILES=(
+  config.json
+  generation_config.json
+  merges.txt
+  model-00001-of-00002.safetensors
+  model-00002-of-00002.safetensors
+  model.safetensors.index.json
+  tokenizer.json
+  tokenizer_config.json
+  vocab.json
+)
+
+mkdir -p "$MODEL_DIR"
+for file in "${MODEL_FILES[@]}"; do
+  target="$MODEL_DIR/$file"
+  if [ ! -s "$target" ]; then
+    tmp_target="$target.partial"
+    rm -f "$tmp_target"
+    curl -L --fail --retry 3 --output "$tmp_target" "$MODEL_URL/$file"
+    mv "$tmp_target" "$target"
+  fi
+done
