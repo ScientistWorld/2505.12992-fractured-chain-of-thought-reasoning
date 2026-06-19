@@ -1,6 +1,7 @@
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
@@ -9,7 +10,11 @@ from math_verify import LatexExtractionConfig, StringExtractionConfig, parse, ve
 
 def extract_pred(solution: str, data_name: str) -> Any:
     if data_name == "gpqa":
-        return parse(solution, extraction_config=[StringExtractionConfig(lowercase=False)])
+        answer_match = re.search(r"ANSWER\s*:\s*\$?\s*([ABCD])\s*\$?", solution, flags=re.IGNORECASE)
+        if answer_match:
+            return answer_match.group(1).upper()
+        fallback_matches = re.findall(r"\b([ABCD])\b", solution.upper())
+        return fallback_matches[-1] if fallback_matches else ""
     return parse(
         solution,
         extraction_config=[
@@ -21,7 +26,7 @@ def extract_pred(solution: str, data_name: str) -> Any:
 def parse_ground_truth(sample: Dict[str, Any]) -> Any:
     data_name = sample.get("data_name", "")
     if data_name == "gpqa":
-        answer = "$" + "ABCD"[int(sample["answer"])] + "$"
+        return "ABCD"[int(sample["answer"])]
     else:
         answer = "$" + str(sample["answer"]) + "$"
     return parse(answer)
@@ -51,7 +56,10 @@ def correctness_grid(sample: Dict[str, Any]) -> List[List[List[bool]]]:
     for n_solutions in sample["solution"]:
         h_grid = []
         for h_solutions in n_solutions:
-            h_grid.append([bool(verify(gt, extract_pred(solution, sample.get("data_name", "")))) for solution in h_solutions])
+            if sample.get("data_name", "") == "gpqa":
+                h_grid.append([extract_pred(solution, "gpqa") == gt for solution in h_solutions])
+            else:
+                h_grid.append([bool(verify(gt, extract_pred(solution, sample.get("data_name", "")))) for solution in h_solutions])
         grid.append(h_grid)
     return grid
 

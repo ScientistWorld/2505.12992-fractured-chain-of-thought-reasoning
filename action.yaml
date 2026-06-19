@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: "Validated and packaged scaled Fractured Sampling reproduction. The latest run supports the core accuracy-cost claim on MATH500 with Qwen3-1.7B; python validate.py --compare passes."
+notes: "Audit passed for the existing core claim. This job runs the same Fractured Sampling implementation on an 8-example GPQA slice to test whether we can extend to core_claim_plus."
