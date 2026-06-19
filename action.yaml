@@ -1,6 +1,6 @@
-# Run the split evaluators on compute; the system dispatches this after the turn ends.
-action: submit
+# Split evaluation complete.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun split scoring after switching indexed datasets to even/odd slice selection to avoid saturated AIME train metrics."
+notes: "Even/odd indexed train-test split over combined saved artifacts; 20 train metric values, 20 test metric values; Math500 gaps are modest and efficiency benefit holds, AIME25 is noisy with fractured_sampling_h at 0/4 held-out success."
