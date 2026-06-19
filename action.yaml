@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Odd/even indexed train-test split over combined saved artifacts; 20 train metric values, 20 test metric values; primary success_rate now discriminates methods on train for both experiments, with modest Math500 gaps and noisy AIME25 held-out success."
+notes: "Made scripts/download.sh fetch Qwen3-1.7B via public curl URLs without host-side Hugging Face CLI or shared paths."
