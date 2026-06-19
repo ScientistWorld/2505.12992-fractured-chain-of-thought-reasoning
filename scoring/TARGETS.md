@@ -2,9 +2,10 @@
 
 ## Primary: scaled_math500_passk_cost
 
-Measures whether the evaluated system produces at least one correct answer among the compared candidates on the MATH500 slice.
+Measures the accuracy-cost trade-off on the MATH500 slice. The primary score is token-normalized success, because the paper's central claim is better Pass@k per generated-token budget rather than raw accuracy alone.
 
-- **Metric**: `success_rate` (higher is better)
+- **Primary metric**: `success_per_10k_tokens` (higher is better)
+- **Raw success metric**: `success_rate` (higher is better)
 - **Supporting metric**: `candidate_correct_rate` (higher is better)
 - **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_math500_passk_cost`
 
@@ -20,7 +21,8 @@ Measures the generated-token budget required to obtain those candidates. This gu
 
 Applies the same success-rate and generated-token accounting to AIME25, a harder olympiad-style benchmark reported in the paper's early-stopping table.
 
-- **Metric**: `success_rate` (higher is better)
+- **Primary metric**: `success_per_10k_tokens` (higher is better)
+- **Raw success metric**: `success_rate` (higher is better)
 - **Constraint**: `avg_generated_tokens` (lower is better)
 - **Efficiency metric**: `success_per_10k_tokens` (higher is better)
 - **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_aime25_passk_cost`

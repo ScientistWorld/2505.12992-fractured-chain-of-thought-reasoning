@@ -4,7 +4,7 @@
 
 The workspace contained a working reproduction of Fractured Chain-of-Thought reasoning with saved method artifacts, independent evaluation code, train/test score files, and a passing `validate.py --compare` check. The code implements the paper's actual inference-time procedure at reduced scale: generate reasoning traces, evaluate answers from partial reasoning prefixes, and compare pass-style success against generated-token cost.
 
-The claimed `core_claim_plus` milestone is justified, but with a narrow interpretation: the main MATH500 result supports the central accuracy-cost claim, and the AIME25 extension matches pass-style success while reducing token cost rather than clearly improving raw success.
+The claimed `core_claim_plus` milestone is justified, but with a narrow interpretation: the main MATH500 result supports the central accuracy-cost claim through token-normalized success rather than higher raw held-out pass rate, and the AIME25 extension matches pass-style success while reducing token cost rather than clearly improving raw success.
 
 ## Issues Found
 
