@@ -24,18 +24,18 @@
       },
       "results": {
         "vanilla_full_cot": {
-          "success_rate": 0.2857,
-          "candidate_correct_rate": 0.1964,
+          "success_rate": 0.6429,
+          "candidate_correct_rate": 0.5714,
           "answer_diversity": 0.5357,
           "avg_generated_tokens": 5957.21,
-          "success_per_10k_tokens": 0.4796
+          "success_per_10k_tokens": 1.0791
         },
         "fractured_sampling_h": {
-          "success_rate": 0.4286,
-          "candidate_correct_rate": 0.25,
+          "success_rate": 0.6429,
+          "candidate_correct_rate": 0.5714,
           "answer_diversity": 0.7857,
           "avg_generated_tokens": 3791.36,
-          "success_per_10k_tokens": 1.1304
+          "success_per_10k_tokens": 1.6956
         }
       }
     },
