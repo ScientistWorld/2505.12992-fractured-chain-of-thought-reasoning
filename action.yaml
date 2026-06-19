@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim
-notes: "Run the same corrected Qwen3-1.7B MATH500 n=4,H=4 comparison on 16 examples to reduce variance before wrap-up."
+notes: "Reproduced the scaled core claim: fractured sampling improves pass-style success while reducing generated-token cost on MATH500 with Qwen3-1.7B. Environment, scoring, and docs are packaged."

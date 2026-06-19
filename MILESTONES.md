@@ -35,5 +35,10 @@
 - Fractured sampling reached higher success than vanilla full-CoT sampling while using fewer generated tokens under corrected token accounting.
 - This supports the paper's central accuracy-cost trade-off claim at scaled-down inference settings.
 
+### [2026-06-19 05:16] - core_claim
+- Re-ran the corrected scaled MATH500 comparison on 16 examples.
+- Fractured sampling again achieved higher success than vanilla full-CoT sampling while using fewer generated tokens.
+- Keeping the milestone at `core_claim`: this strengthens the central claim reproduction, but it is not a distinct benchmark or model setting.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim` after validating the central accuracy-cost trade-off on a larger scaled MATH500 slice. Higher milestones would require broader benchmark/model coverage or closer-to-paper sampling scale.
