@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh over combined saved artifacts; populate scores_train.json and scores_test.json."
+notes: "Rerun split scoring after fixing math answer extraction fallback for unboxed truncated outputs."

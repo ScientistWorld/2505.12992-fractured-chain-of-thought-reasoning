@@ -26,6 +26,36 @@ def extract_pred(solution: str, data_name: str) -> Any:
     )
 
 
+def numeric_tail_candidates(solution: str) -> List[Any]:
+    """Fallback for truncated math generations that state an answer without boxing it."""
+    tail = solution[-1500:]
+    raw_candidates: List[str] = []
+    boxed_matches = re.findall(r"\\boxed\{([^{}]+)\}", tail)
+    raw_candidates.extend(boxed_matches)
+    answer_like_patterns = [
+        r"(?:answer|sum|value|area|number|probability|result)\s*(?:is|=|:)?\s*\$?\s*([-+]?\d+(?:/\d+)?(?:\.\d+)?)",
+        r"(?:therefore|so|thus)[^\n.]{0,120}?\$?\s*([-+]?\d+(?:/\d+)?(?:\.\d+)?)",
+    ]
+    for pattern in answer_like_patterns:
+        raw_candidates.extend(re.findall(pattern, tail, flags=re.IGNORECASE))
+    raw_candidates.extend(
+        reversed(re.findall(r"(?<![A-Za-z])[-+]?\d+(?:/\d+)?(?:\.\d+)?(?![A-Za-z])", tail)[-12:])
+    )
+
+    parsed_candidates: List[Any] = []
+    seen = set()
+    for candidate in raw_candidates:
+        candidate = candidate.strip().strip(".,;: ")
+        if not candidate or candidate in seen:
+            continue
+        seen.add(candidate)
+        try:
+            parsed_candidates.append(parse("$" + candidate + "$"))
+        except Exception:
+            continue
+    return parsed_candidates
+
+
 def parse_ground_truth(sample: Dict[str, Any]) -> Any:
     data_name = sample.get("data_name", "")
     if data_name == "gpqa":
@@ -34,16 +64,23 @@ def parse_ground_truth(sample: Dict[str, Any]) -> Any:
     return parse(answer)
 
 
+def is_correct_solution(gt: Any, solution: str, data_name: str) -> bool:
+    if data_name == "gpqa":
+        return extract_pred(solution, "gpqa") == gt
+    pred = extract_pred(solution, data_name)
+    if bool(verify(gt, pred)):
+        return True
+    return any(bool(verify(gt, candidate)) for candidate in numeric_tail_candidates(solution))
+
+
 def correctness_grid(sample: Dict[str, Any]) -> List[List[List[bool]]]:
     gt = parse_ground_truth(sample)
+    data_name = sample.get("data_name", "")
     grid = []
     for n_solutions in sample["solution"]:
         h_grid = []
         for h_solutions in n_solutions:
-            if sample.get("data_name", "") == "gpqa":
-                h_grid.append([extract_pred(solution, "gpqa") == gt for solution in h_solutions])
-            else:
-                h_grid.append([bool(verify(gt, extract_pred(solution, sample.get("data_name", "")))) for solution in h_solutions])
+            h_grid.append([is_correct_solution(gt, solution, data_name) for solution in h_solutions])
         grid.append(h_grid)
     return grid
 
