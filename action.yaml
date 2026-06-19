@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Regenerate scaled MATH500 n=4,H=4 comparison with corrected token accounting for fractured thinking-prefix cost."
+milestone: core_claim
+notes: "Run the same corrected Qwen3-1.7B MATH500 n=4,H=4 comparison on 16 examples to reduce variance before wrap-up."

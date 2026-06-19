@@ -60,7 +60,7 @@ def mean(values: List[float]) -> float:
     return float(sum(values) / len(values)) if values else 0.0
 
 
-def evaluate(input_file: Path, output_file: Path, experiment_name: str) -> None:
+def evaluate(input_file: Path, output_file: Path, experiment_name: str, merge_existing: bool) -> None:
     with input_file.open("r", encoding="utf-8") as f:
         payload = json.load(f)
     samples = payload["samples"] if isinstance(payload, dict) and "samples" in payload else payload
@@ -97,7 +97,7 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str) -> None:
                 vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
                 fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
 
-    scores = {
+    experiment_scores = {
         "experiments": {
             experiment_name: {
                 "results": {
@@ -114,6 +114,12 @@ def evaluate(input_file: Path, output_file: Path, experiment_name: str) -> None:
         }
     }
     output_file.parent.mkdir(parents=True, exist_ok=True)
+    if merge_existing and output_file.exists():
+        with output_file.open("r", encoding="utf-8") as f:
+            scores = json.load(f)
+        scores.setdefault("experiments", {}).update(experiment_scores["experiments"])
+    else:
+        scores = experiment_scores
     with output_file.open("w", encoding="utf-8") as f:
         json.dump(scores, f, indent=2)
     print(json.dumps(scores, indent=2))
@@ -124,9 +130,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", default="outputs/fractured/results.json")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--experiment-name", default="scaled_math500_passk_cost")
+    parser.add_argument("--no-merge-existing", action="store_true")
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
-    evaluate(Path(args.input), Path(args.output), args.experiment_name)
+    evaluate(Path(args.input), Path(args.output), args.experiment_name, not args.no_merge_existing)

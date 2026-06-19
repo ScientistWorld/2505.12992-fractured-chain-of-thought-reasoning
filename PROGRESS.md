@@ -11,11 +11,13 @@
 
 First GPU test job completed successfully on 2026-06-12. On 6 MATH500 Level 5 questions with Qwen3-1.7B, `n=2`, `H=4`, `m=1`, both vanilla full-CoT and fractured sampling reached 0.1667 success. This establishes that the actual method runs end to end, but it does not support the core claim because fractured sampling did not improve success on that tiny, hard subset.
 
+The corrected scaled MATH500 run completed on 2026-06-19 with Qwen3-1.7B on 12 mixed-difficulty examples, `n=4`, `H=4`, `m=1`, `max_tokens_per_call=1536`, and `max_tokens_per_solution=384`. Vanilla full-CoT sampling reached `success_rate=0.5` with `avg_generated_tokens=6012.25`; fractured sampling reached `success_rate=0.6667` with `avg_generated_tokens=3610.75`. This supports the core claim: the paper's sampling allocation improved pass-style success while reducing generated-token cost.
+
 ## Remaining
 
-- Re-run the more informative single-axis comparison with corrected token accounting: `n=4`, `H=4` on mixed MATH500 examples, comparing four full trajectories against four depth candidates from one trajectory.
-- If the scaled core claim is not supported, increase sample count, token limit, or switch to the closer DeepSeek-R1-Distill-Qwen-1.5B model.
-- Add more settings after the core claim works.
+- Run a larger mixed MATH500 slice with the same protocol to reduce variance.
+- If the larger slice weakens the effect, increase sample count, token limit, or switch to the closer DeepSeek-R1-Distill-Qwen-1.5B model.
+- Add additional benchmarks or settings if the larger slice remains supportive.
 
 ## Issues
 

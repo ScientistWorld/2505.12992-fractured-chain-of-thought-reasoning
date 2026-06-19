@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -29,6 +29,11 @@
 - A later scaled MATH500 run showed higher success and lower apparent token cost for fractured sampling than vanilla full-CoT sampling, but the evaluator undercounted the fractured thinking-prefix budget.
 - Updated the method artifact and evaluator to record and score full, thinking, and final-solution token counts separately.
 - Submitting a new GPU test job before claiming `core_claim`.
+
+### [2026-06-19 04:17] - core_claim
+- Completed the corrected Qwen3-1.7B scaled MATH500 run on 12 examples with `n=4`, `H=4`, `m=1`.
+- Fractured sampling reached higher success than vanilla full-CoT sampling while using fewer generated tokens under corrected token accounting.
+- This supports the paper's central accuracy-cost trade-off claim at scaled-down inference settings.
 
 ## Stop Justification
 - Not stopped.

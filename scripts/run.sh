@@ -15,7 +15,7 @@ cd /home/user
 
 python method/fractured_sampling.py \
   --data_name math500 \
-  --num_test_sample 12 \
+  --num_test_sample 16 \
   --model_name_or_path data/downloads/Qwen3-1.7B \
   --output_dir outputs/fractured \
   --output_name results.json \
