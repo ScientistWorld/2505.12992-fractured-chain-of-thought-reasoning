@@ -8,19 +8,15 @@ The claimed `core_claim_plus` milestone is justified, but with a narrow interpre
 
 ## Issues Found
 
-- **Minor**: `MILESTONES.md`, `PROGRESS.md`, and `action.yaml` still described the state as `core_claim`, while the final workflow claim and current scored artifacts support `core_claim_plus`.
-- **Minor**: `answer_diversity` had positive scoring weight even though diversity without correctness is easy to game.
-- **Minor**: `reference.json` did not explicitly note that several gym metrics are diagnostics or derived quantities rather than paper-tabulated values.
-- **Cosmetic**: `scoring/TARGETS.md` did not mention all scored supporting and efficiency metrics.
+- **Minor**: `briefing/evaluation.md` and `scoring/CONSTRAINTS.md` described the accuracy-cost target through raw `success_rate` and `avg_generated_tokens`, but the finalized scoring correctly uses `success_per_10k_tokens` as the primary metric.
 - **Cosmetic**: The repository had pre-existing unrelated dirty files (`README.md`, `manifest.json`, and tracked `trajectory/` deletions). I did not modify or revert them.
 
 ## Fixes Applied
 
-- Updated `MILESTONES.md` to `core_claim_plus` and added a final verification progress entry.
-- Updated `PROGRESS.md` to distinguish the earlier inconclusive AIME25 run from the current official split-scored AIME25 result.
-- Set `answer_diversity` coefficient to `0.0` in both scored experiments and documented it as diagnostic only.
-- Added `notes` fields to `reference.json` explaining which metrics are paper-reported versus gym-derived.
-- Expanded `scoring/TARGETS.md` to include `candidate_correct_rate`, `success_per_10k_tokens`, and diagnostic `answer_diversity`.
+- Updated `briefing/evaluation.md` to name `success_per_10k_tokens` as the primary metric and to list all metrics written by the evaluator.
+- Updated `scoring/CONSTRAINTS.md` so future scientist agents optimize the same token-normalized success metric used by the official scoring.
+- Rechecked every Hugging Face URL in `scripts/download.sh` with `curl -I -L`; all model files returned HTTP 200.
+- Re-ran `python validate.py --compare`; all structural, scoring, train/test, and import-separation checks pass.
 
 ## Final Judgment
 

@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verified gym readiness and made success_per_10k_tokens the primary metric for the accuracy-cost claim, with raw success and generated-token cost still scored separately."
+notes: "Final verification passed; docs now align with success_per_10k_tokens as the primary accuracy-cost metric and validate.py passes."

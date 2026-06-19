@@ -10,16 +10,16 @@ Use the tracked benchmark files under `data/benchmarks/` and the same split sele
 
 ## Inference Budget
 
-Report generated-token cost using `scripts/evaluate.sh`. Any improvement must be judged jointly by `success_rate` and `avg_generated_tokens`; increasing candidate count, maximum tokens, or response length is only valid if the resulting token metric remains competitive.
+Report generated-token cost using `scripts/evaluate.sh`. Any improvement is judged primarily by `success_per_10k_tokens`, with raw `success_rate` and `avg_generated_tokens` retained as supporting metrics. Increasing candidate count, maximum tokens, or response length is only valid if the token-normalized success metric remains competitive.
 
 ## Output Contract
 
-Methods must write artifacts in the same structure consumed by `eval/evaluate_fractured.py`: per-example candidate answers, ground-truth answer, and token counts. The evaluator must remain independent of `method/`.
+Methods must write artifacts in the JSON structure consumed by `scripts/evaluate.sh`: per-example candidate answers, ground-truth answer, and token counts. The evaluator must remain independent of `method/`.
 
 ## Compliance Checklist
 
 - [ ] Uses `data/downloads/Qwen3-1.7B` for `scaled_math500_passk_cost`
 - [ ] Uses only the tracked benchmark split for evaluation
 - [ ] Does not train or tune on evaluated examples
-- [ ] Reports both `success_rate` and `avg_generated_tokens`
+- [ ] Reports `success_per_10k_tokens`, `success_rate`, and `avg_generated_tokens`
 - [ ] Evaluation runs through `scripts/evaluate.sh`
