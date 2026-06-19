@@ -2,15 +2,15 @@
 
 ## Metrics
 
-- **success_per_10k_tokens**: task success normalized by generated-token cost, computed as `success_rate / avg_generated_tokens * 10000`. This is the primary gym metric because the benchmark rewards solving questions with fewer generated tokens.
-- **success_rate**: fraction of benchmark questions for which at least one candidate answer in the evaluated candidate set is correct. Higher is better.
+- **success_rate**: fraction of benchmark questions for which at least one candidate answer in the evaluated candidate set is correct. This is the primary paper-consistency metric. Higher is better.
 - **avg_generated_tokens**: average number of generated tokens consumed per question for the evaluated candidate set. Lower is better.
+- **success_per_10k_tokens**: task success normalized by generated-token cost, computed as `success_rate / avg_generated_tokens * 10000`. This is the main efficiency metric because the benchmark rewards solving questions with fewer generated tokens.
 - **candidate_correct_rate**: fraction of generated candidates whose final answer is correct. Higher is better, but it is a supporting metric rather than the headline pass-style metric.
 - **answer_diversity**: fraction of distinct normalized final answers among candidates. This is diagnostic only in the default scoring because diversity without correctness can be gamed.
 
 ## Baselines and Targets
 
-The reference baseline is standard full-reasoning sampling. The target is an inference procedure that improves `success_per_10k_tokens` on the same questions with the same model family and decoding settings, while preserving competitive raw `success_rate`.
+The reference baseline is standard full-reasoning sampling. The target is an inference procedure that preserves or improves `success_rate` on the same questions with the same model family and decoding settings while reducing generated-token cost.
 
 ## Evaluation Protocol
 

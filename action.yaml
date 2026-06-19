@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed; docs now align with success_per_10k_tokens as the primary accuracy-cost metric and validate.py passes."
+notes: "Final verification passed; primary metric restored to paper-reported success_rate while token-cost metrics remain scored constraints."

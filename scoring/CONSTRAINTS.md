@@ -10,7 +10,7 @@ Use the tracked benchmark files under `data/benchmarks/` and the same split sele
 
 ## Inference Budget
 
-Report generated-token cost using `scripts/evaluate.sh`. Any improvement is judged primarily by `success_per_10k_tokens`, with raw `success_rate` and `avg_generated_tokens` retained as supporting metrics. Increasing candidate count, maximum tokens, or response length is only valid if the token-normalized success metric remains competitive.
+Report generated-token cost using `scripts/evaluate.sh`. Any improvement is judged by raw `success_rate` together with `avg_generated_tokens` and `success_per_10k_tokens`; increasing candidate count, maximum tokens, or response length is only valid if the efficiency metrics remain competitive.
 
 ## Output Contract
 
