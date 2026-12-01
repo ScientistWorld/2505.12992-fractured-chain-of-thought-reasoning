@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Red-team job: artifact-only shortcuts through the hidden test (CPU), then seeds 1-3 of the reference method, a last-depth fix, depth-0 answers (GPU, held-out questions only), then variant scoring and summary."
