@@ -1,35 +1,15 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation on the visible split: runs every method on disk (or the
+# policy files given as arguments) through the evaluator in eval/train/ and
+# writes scoring/scores.json. Uses only code in eval/.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
-
+#   bash scripts/evaluate.sh                         # all methods on disk
+#   bash scripts/evaluate.sh path/to/my_policy.py    # specific policy files
 set -e
-
 cd /home/user
-
-mkdir -p scoring
-
-INPUT_PATH="${1:-outputs/fractured/results.json}"
-EXPERIMENT_NAME="${2:-scaled_math500_passk_cost}"
-
-python eval/evaluate_fractured.py \
-  --input "${INPUT_PATH}" \
-  --output scoring/scores.json \
-  --experiment-name "${EXPERIMENT_NAME}"
+mkdir -p scoring tmp
+if [[ $# -gt 0 ]]; then
+  python eval/train/evaluate.py --policy "$@" --out scoring/scores.json --log-dir outputs/eval_scores
+else
+  python eval/train/evaluate.py --out scoring/scores.json --log-dir outputs/eval_scores
+fi

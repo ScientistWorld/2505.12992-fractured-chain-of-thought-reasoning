@@ -231,3 +231,11 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Fractured-CoT gym: frozen sampling trees are tracked (agent-generated, not
+# reproducible bit-for-bit); raw generations and evaluator logs are not.
+!data/trees/*.json.gz
+!eval/test/data/*.json.gz
+data/_raw/
+eval/test/_raw/
+eval/test/_logs/

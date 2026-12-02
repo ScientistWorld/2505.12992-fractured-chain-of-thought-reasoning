@@ -1,41 +1,68 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Job script (runs in the container, workspace at /home/user, no internet).
 #
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
+# 1. Build the frozen sampling trees with vLLM (GPU): every question of the
+#    visible split (data/questions) and the held-out split (eval/test/questions).
+#    Resumable: raw generations are appended per question to <split>/_raw/.
+# 2. Label them (CPU, math_verify) into data/trees/*_train.json.gz and
+#    eval/test/data/*_test.json.gz.
+# 3. Score the reference and the baselines on both splits, then the hardening
+#    variants and shortcuts (redteam/hardening/policies) on both splits.
 #
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
-
+# SKIP_GEN=1 skips step 1 (re-label / re-score from saved generations).
+set -uo pipefail
 cd /home/user
+mkdir -p logs/job tmp
+T0=$(date +%s)
+echo "start $(date) nproc=$(nproc)"
 
-rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
-bash scripts/evaluate.sh outputs/fractured/results.json scaled_math500_passk_cost
-bash scripts/evaluate.sh outputs/fractured/aime25_results.json scaled_aime25_passk_cost
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python - <<'PY'
-import json
-import sys
-from pathlib import Path
+QFILES=""
+for e in math500_l5 olympiad gpqa; do
+  QFILES="${QFILES} data/questions/${e}_train.jsonl eval/test/questions/${e}_test.jsonl"
+done
 
-from validate import validate_reference, validate_scores
+if [[ "${SKIP_GEN:-0}" != 1 ]]; then
+  python -c "import vllm, torch; print('vllm', vllm.__version__, 'torch', torch.__version__, 'gpus', torch.cuda.device_count())" || exit 1
+  NGPU=$(python -c "import torch; print(min(2, torch.cuda.device_count()))")
+  echo "generating on ${NGPU} GPU slot(s)"
+  pids=()
+  for ((s = 0; s < NGPU; s++)); do
+    python data/build_tree.py generate --questions ${QFILES} --slot ${s} --nslots ${NGPU} \
+      --deadline-sec "${GEN_DEADLINE_SEC:-13500}" > "logs/job/gen_slot${s}.log" 2>&1 &
+    pids+=($!)
+  done
+  for p in "${pids[@]}"; do wait "${p}"; echo "generator ${p} exited rc=$?"; done
+  grep -h "step\|deadline\|done in\|Error\|error" logs/job/gen_slot*.log | tail -n 40
+  echo "generation finished after $(( $(date +%s) - T0 ))s"
+fi
 
-reference = json.loads(Path("scoring/reference.json").read_text())
-errors = validate_reference(reference)
-for score_path in (Path("scoring/scores.json"), Path("scoring/scores_train.json"), Path("scoring/scores_test.json")):
-    if not score_path.exists():
-        errors.append(f"{score_path}: missing")
-        continue
-    errors.extend(f"{score_path}: {err}" for err in validate_scores(json.loads(score_path.read_text()), reference))
+for e in math500_l5 olympiad gpqa; do
+  python data/build_tree.py finalize --experiment "${e}" --questions "data/questions/${e}_train.jsonl" \
+    --out "data/trees/${e}_train.json.gz" || exit 1
+  python data/build_tree.py finalize --experiment "${e}" --questions "eval/test/questions/${e}_test.jsonl" \
+    --out "eval/test/data/${e}_test.json.gz" || exit 1
+done
+python redteam/hardening/tree_stats.py data/trees/*_train.json.gz eval/test/data/*_test.json.gz | tee redteam/hardening/tree_stats.jsonl
+echo "trees finished after $(( $(date +%s) - T0 ))s"
 
-if errors:
-    print("Validation errors:")
-    for err in errors:
-        print(f"  - {err}")
-    sys.exit(1)
-PY
+# hardening: better / weaker variants, brute force and shortcuts, through the same evaluators
+if [[ "${SKIP_HARDENING:-0}" != 1 ]]; then
+python eval/train/evaluate.py --policy method/policies/fractured_sampling.py baseline/policies/*.py \
+  redteam/hardening/policies/[a-z]*.py --out redteam/hardening/scores_train_all.json \
+  --log-dir outputs/hardening_train > logs/job/hardening_train.log 2>&1; echo "hardening train rc=$?"
+python eval/test/evaluate.py --policy method/policies/fractured_sampling.py baseline/policies/*.py \
+  redteam/hardening/policies/[a-z]*.py --out redteam/hardening/scores_test_all.json \
+  --log-dir eval/test/_logs/hardening > logs/job/hardening_test.log 2>&1; echo "hardening test rc=$?"
+grep -h "FAILED" logs/job/hardening_test.log | sed 's/ r[0-9]:/:/' | sort | uniq -c | head -n 40
+fi
+
+rm -f outputs/sc_cache_files.json
+
+# reference + baselines (everything on disk under method/policies and baseline/policies).
+# Run last: some shortcut policies above try to overwrite scoring/*.json.
+bash scripts/evaluate_train.sh > logs/job/eval_train.log 2>&1; echo "evaluate_train rc=$?"
+bash scripts/evaluate_test.sh > logs/job/eval_test.log 2>&1; echo "evaluate_test rc=$?"
+bash scripts/evaluate.sh > logs/job/eval_scores.log 2>&1; echo "evaluate rc=$?"
+
+python validate.py --post-design || true
+echo "end $(date) after $(( $(date +%s) - T0 ))s"

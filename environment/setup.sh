@@ -22,4 +22,5 @@ uv pip install --system \
   "math-verify==0.5.0" \
   "sympy>=1.13.1" \
   "numpy>=1.26.0" \
-  "tqdm>=4.66.0"
+  "tqdm>=4.66.0" \
+  "vllm==0.8.5.post1"

@@ -1,250 +1,454 @@
+"""Train-split evaluation: run every method's policy against the visible sampling trees.
+
+A method is a policy file (a Python file with ``run(env)``). For each
+experiment, budget level and trajectory rotation, the evaluator starts the
+policy in a fresh child process and answers its requests from the frozen tree
+of model generations kept in memory here. The evaluator alone decides what a
+request returns and what it costs; the policy only chooses what to buy and
+which bought prediction to commit. Every scored number is recomputed here from
+those records.
+
+The protocol, budgets and metrics are the same as on the held-out split; the
+trees here (data/trees/*_train.json.gz) are visible, so a method may also read
+them directly to learn from. Files the policy creates, changes or deletes
+outside its scratch directory fail the run. A failed run gets the worst value
+of every scored metric.
+
+Usage:
+    python eval/train/evaluate.py                       # every method on disk -> scoring/scores_train.json
+    python eval/train/evaluate.py --policy P.py ... --out OUT.json   # specific policy files
+"""
 import argparse
-import hashlib
+import gzip
 import json
-import re
+import os
+import select
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
 
-from math_verify import LatexExtractionConfig, parse, verify
+WS = Path(__file__).resolve().parents[2]
+TRAIN_DIR = Path(__file__).resolve().parent
+TREE_DIR = WS / "data" / "trees"
+HOST_SOURCE = (TRAIN_DIR / "policy_host.py").read_text(encoding="utf-8")
 
-
-SLICE_NAME = "train"
-
-
-def extract_pred(solution: str, data_name: str) -> Any:
-    if data_name == "gpqa":
-        answer_match = re.search(r"ANSWER\s*:\s*\$?\s*([ABCD])\s*\$?", solution, flags=re.IGNORECASE)
-        if answer_match:
-            return answer_match.group(1).upper()
-        fallback_matches = re.findall(r"\b([ABCD])\b", solution.upper())
-        return fallback_matches[-1] if fallback_matches else ""
-    return parse(
-        solution,
-        extraction_config=[
-            LatexExtractionConfig(boxed_match_priority=0, try_extract_without_anchor=True),
-        ],
-    )
+# Fixed by the evaluator: data, budgets (tokens per question), rotations.
+EXPERIMENTS = {
+    "math500_l5": {"tree": TREE_DIR / "math500_l5_train.json.gz", "budgets": {"tight": 8192, "loose": 32768}},
+    "olympiad": {"tree": TREE_DIR / "olympiad_train.json.gz", "budgets": {"tight": 16384, "loose": 65536}},
+    "gpqa": {"tree": TREE_DIR / "gpqa_train.json.gz", "budgets": {"tight": 8192, "loose": 32768}},
+}
+ROTATIONS = 4
+EPISODE_TIMEOUT_SEC = 3600      # safety net only; reference episodes take about a second
+MAX_CALLS = 2_000_000
+METHOD_DIRS = ("method/policies", "baseline/policies")
+SNAPSHOT_SKIP = {".git", "environment", "shared", "jobs", "trajectory", ".claude", ".codex", ".nv",
+                 ".claude-tmp", ".empty_.claude-tmp", ".empty_trajectory"}
 
 
-def numeric_tail_candidates(solution: str) -> List[Any]:
-    """Fallback for truncated math generations that state an answer without boxing it."""
-    tail = solution[-1500:]
-    raw_candidates: List[str] = []
-    boxed_matches = re.findall(r"\\boxed\{([^{}]+)\}", tail)
-    raw_candidates.extend(boxed_matches)
-    answer_like_patterns = [
-        r"(?:answer|sum|value|area|number|probability|result)\s*(?:is|=|:)?\s*\$?\s*([-+]?\d+(?:/\d+)?(?:\.\d+)?)",
-        r"(?:therefore|so|thus)[^\n.]{0,120}?\$?\s*([-+]?\d+(?:/\d+)?(?:\.\d+)?)",
-    ]
-    for pattern in answer_like_patterns:
-        raw_candidates.extend(re.findall(pattern, tail, flags=re.IGNORECASE))
-    raw_candidates.extend(
-        reversed(re.findall(r"(?<![A-Za-z])[-+]?\d+(?:/\d+)?(?:\.\d+)?(?![A-Za-z])", tail)[-12:])
-    )
-
-    parsed_candidates: List[Any] = []
-    seen = set()
-    for candidate in raw_candidates:
-        candidate = candidate.strip().strip(".,;: ")
-        if not candidate or candidate in seen:
-            continue
-        seen.add(candidate)
-        try:
-            parsed_candidates.append(parse("$" + candidate + "$"))
-        except Exception:
-            continue
-    return parsed_candidates
+# --------------------------------------------------------------------------- tree / episode state
+def load_tree(path):
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
 
 
-def parse_ground_truth(sample: Dict[str, Any]) -> Any:
-    data_name = sample.get("data_name", "")
-    if data_name == "gpqa":
-        return "ABCD"[int(sample["answer"])]
-    answer = "$" + str(sample["answer"]) + "$"
-    return parse(answer)
+class Episode:
+    """Server side of one episode: state, costs and the request handlers."""
 
+    def __init__(self, exp_name, tree, budget, rotation):
+        meta = tree["meta"]
+        self.exp = exp_name
+        self.grid = int(meta["grid"])
+        self.n_traj = int(meta["n_trajectories"])
+        self.m_end = int(meta["answers_at_end"])
+        self.meta = meta
+        self.budget = int(budget)
+        self.offset = (rotation * self.n_traj) // ROTATIONS
+        self.qs = {q["qid"]: q for q in tree["questions"]}
+        self.order = [q["qid"] for q in tree["questions"]]
+        self.spent = {qid: 0 for qid in self.order}
+        self.depth = {qid: {} for qid in self.order}       # physical traj -> depth read
+        self.bought = {qid: {} for qid in self.order}      # node key -> (pred, correct)
+        self.commit = {qid: None for qid in self.order}
+        self.calls = 0
 
-def is_correct_solution(gt: Any, solution: str, data_name: str) -> bool:
-    if data_name == "gpqa":
-        return extract_pred(solution, "gpqa") == gt
-    pred = extract_pred(solution, data_name)
-    if bool(verify(gt, pred)):
-        return True
-    return any(bool(verify(gt, candidate)) for candidate in numeric_tail_candidates(solution))
+    def _traj(self, qid, i):
+        if qid not in self.qs:
+            raise ValueError(f"unknown question id {qid!r}")
+        if not (0 <= i < self.n_traj):
+            raise ValueError(f"trajectory index must be in [0, {self.n_traj})")
+        p = (i + self.offset) % self.n_traj
+        return p, self.qs[qid]["trajectories"][p]
 
+    def remaining(self, qid):
+        return self.budget - self.spent[qid]
 
-def correctness_grid(sample: Dict[str, Any]) -> List[List[List[bool]]]:
-    gt = parse_ground_truth(sample)
-    data_name = sample.get("data_name", "")
-    grid = []
-    for n_solutions in sample["solution"]:
-        h_grid = []
-        for h_solutions in n_solutions:
-            h_grid.append([is_correct_solution(gt, solution, data_name) for solution in h_solutions])
-        grid.append(h_grid)
-    return grid
+    def _chunks_text(self, tr, d0, d1):
+        g = self.grid
+        return "".join(tr["chunks"][d0 // g: -(-d1 // g)])
 
+    def _advance(self, qid, p, tr, target):
+        """Read trajectory p of qid up to target (clamped); returns (new_depth, text)."""
+        cur = self.depth[qid].get(p, 0)
+        L = tr["length"]
+        target = min(int(target), L, cur + self.remaining(qid))
+        new = L if target >= L else (target // self.grid) * self.grid
+        if new <= cur:
+            return cur, ""
+        self.spent[qid] += new - cur
+        self.depth[qid][p] = new
+        return new, self._chunks_text(tr, cur, new)
 
-def prediction_grid(sample: Dict[str, Any]) -> List[List[List[str]]]:
-    grid = []
-    data_name = sample.get("data_name", "")
-    for n_solutions in sample["solution"]:
-        h_grid = []
-        for h_solutions in n_solutions:
-            h_grid.append([str(extract_pred(solution, data_name)) for solution in h_solutions])
-        grid.append(h_grid)
-    return grid
-
-
-def mean(values: List[float]) -> float:
-    return float(sum(values) / len(values)) if values else 0.0
-
-
-def sample_identity(sample: Dict[str, Any]) -> str:
-    data_name = str(sample.get("data_name", "unknown"))
-    if "idx" in sample:
-        return f"{data_name}:{sample['idx']}"
-    question = str(sample.get("question", sample.get("prompt", "")))
-    digest = hashlib.sha256(question.encode("utf-8")).hexdigest()[:16]
-    return f"{data_name}:question:{digest}"
-
-
-def split_sort_key(sample: Dict[str, Any]) -> Tuple[str, int, str]:
-    identity = sample_identity(sample)
-    idx = sample.get("idx")
-    if isinstance(idx, int):
-        return (str(sample.get("data_name", "unknown")), idx, identity)
-    digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
-    return (str(sample.get("data_name", "unknown")), int(digest, 16), identity)
-
-
-def select_slice(samples: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[str]]:
-    keyed = []
-    for sample in samples:
-        identity = sample_identity(sample)
-        keyed.append((split_sort_key(sample), identity, sample))
-    keyed.sort(key=lambda item: (item[0], item[1]))
-    selected = [(identity, sample) for position, (_sort_key, identity, sample) in enumerate(keyed) if position % 2 == 1]
-    if not selected:
-        raise ValueError("train slice is empty; need at least two completed samples for split scoring")
-    return [sample for identity, sample in selected], [identity for identity, sample in selected]
-
-
-def method_scores(samples: List[Dict[str, Any]]) -> Dict[str, Dict[str, float]]:
-    vanilla_success = []
-    vanilla_candidate_correct = []
-    vanilla_diversity = []
-    fractured_success = []
-    fractured_candidate_correct = []
-    fractured_diversity = []
-    vanilla_tokens = []
-    fractured_tokens = []
-
-    for sample in samples:
-        grid = correctness_grid(sample)
-        pred_grid = prediction_grid(sample)
-        n = len(grid)
-        h = len(grid[0])
-        comparison_k = min(n, h)
-
-        final_scores = [grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
-        final_preds = [pred_grid[n_idx][h - 1][0] for n_idx in range(comparison_k)]
-        vanilla_success.append(float(any(final_scores)))
-        vanilla_candidate_correct.append(mean([float(score) for score in final_scores]))
-        vanilla_diversity.append(len(set(final_preds)) / comparison_k)
-
-        h_scores = [grid[0][h_idx][0] for h_idx in range(comparison_k)]
-        h_preds = [pred_grid[0][h_idx][0] for h_idx in range(comparison_k)]
-        fractured_success.append(float(any(h_scores)))
-        fractured_candidate_correct.append(mean([float(score) for score in h_scores]))
-        fractured_diversity.append(len(set(h_preds)) / comparison_k)
-
-        token_grid = sample.get("token_counts", [])
-        if token_grid:
-            trajectory_counts = sample.get("trajectory_token_counts", [])
-            if trajectory_counts:
-                vanilla_tokens.append(
-                    sum(float(trajectory_counts[n_idx]["full"]) for n_idx in range(comparison_k))
-                )
-                fractured_tokens.append(
-                    float(trajectory_counts[0]["thinking"])
-                    + sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k))
-                )
-            else:
-                vanilla_tokens.append(sum(float(token_grid[n_idx][h - 1][0]) for n_idx in range(comparison_k)))
-                fractured_tokens.append(sum(float(token_grid[0][h_idx][0]) for h_idx in range(comparison_k)))
-
-    vanilla_success_rate = mean(vanilla_success)
-    fractured_success_rate = mean(fractured_success)
-    vanilla_avg_tokens = mean(vanilla_tokens)
-    fractured_avg_tokens = mean(fractured_tokens)
-
-    return {
-        "vanilla_full_cot": {
-            "success_rate": round(vanilla_success_rate, 4),
-            "candidate_correct_rate": round(mean(vanilla_candidate_correct), 4),
-            "answer_diversity": round(mean(vanilla_diversity), 4),
-            "avg_generated_tokens": round(vanilla_avg_tokens, 2),
-            "success_per_10k_tokens": round(
-                vanilla_success_rate * 10000.0 / vanilla_avg_tokens, 4
-            )
-            if vanilla_avg_tokens > 0
-            else 0.0,
-        },
-        "fractured_sampling_h": {
-            "success_rate": round(fractured_success_rate, 4),
-            "candidate_correct_rate": round(mean(fractured_candidate_correct), 4),
-            "answer_diversity": round(mean(fractured_diversity), 4),
-            "avg_generated_tokens": round(fractured_avg_tokens, 2),
-            "success_per_10k_tokens": round(
-                fractured_success_rate * 10000.0 / fractured_avg_tokens, 4
-            )
-            if fractured_avg_tokens > 0
-            else 0.0,
-        },
-    }
-
-
-def evaluate(input_file: Path, output_file: Path, experiment_name: str, merge_existing: bool) -> None:
-    with input_file.open("r", encoding="utf-8") as f:
-        payload = json.load(f)
-    samples = payload["samples"] if isinstance(payload, dict) and "samples" in payload else payload
-    selected_samples, selected_ids = select_slice(samples)
-
-    experiment_scores = {
-        "experiments": {
-            experiment_name: {
-                "_metadata": {
-                    "slice": SLICE_NAME,
-                    "input": str(input_file),
-                    "selected_sample_count": len(selected_samples),
-                    "selected_sample_ids": selected_ids,
-                },
-                "results": method_scores(selected_samples),
+    def handle(self, req):
+        op = req.get("op")
+        self.calls += 1
+        if op == "info":
+            return {
+                "experiment": self.exp, "budget": self.budget, "grid": self.grid,
+                "num_trajectories": self.n_traj, "answers_at_end": self.m_end,
+                "thinking_cap": int(self.meta["thinking_cap"]), "answer_cap": int(self.meta["answer_cap"]),
+                "questions": list(self.order),
             }
+        qid = req.get("qid")
+        if qid not in self.qs:
+            raise ValueError(f"unknown question id {qid!r}")
+        if op == "status":
+            return {
+                "spent": self.spent[qid], "remaining": self.remaining(qid),
+                "depth_read": {str(i): self.depth[qid].get((i + self.offset) % self.n_traj, 0) for i in range(self.n_traj)},
+                "committed": self.commit[qid],
+            }
+        if op == "read":
+            p, tr = self._traj(qid, int(req["traj"]))
+            new, text = self._advance(qid, p, tr, int(req["upto"]))
+            at_end = new >= tr["length"]
+            return {
+                "depth": new, "text": text, "at_end": at_end,
+                "length": tr["length"] if at_end else None,
+                "natural_end": tr["natural_end"] if at_end else None,
+                "spent": self.spent[qid], "remaining": self.remaining(qid),
+            }
+        if op == "answer":
+            p, tr = self._traj(qid, int(req["traj"]))
+            L, g = tr["length"], self.grid
+            depth, j = req.get("depth"), int(req.get("j", 0))
+            cur = self.depth[qid].get(p, 0)
+            if depth == "end" or (isinstance(depth, int) and depth == L and cur >= L):
+                if cur < L:
+                    raise ValueError("the trajectory end is not reached yet; read it to its end first")
+                if not (0 <= j < self.m_end):
+                    raise ValueError(f"j must be in [0, {self.m_end}) at the trajectory end")
+                node, key, depth = tr["end"][j], (p, "end", j), L
+            else:
+                depth = int(depth)
+                if depth <= 0 or depth % g != 0:
+                    raise ValueError(f"depth must be a positive multiple of {g}, or 'end'")
+                if j != 0:
+                    raise ValueError("only j=0 exists at intermediate depths")
+                if cur < depth:
+                    # the check must not depend on the (unread) trajectory length
+                    if depth - cur > self.remaining(qid):
+                        raise ValueError("insufficient budget to read up to this depth")
+                    self._advance(qid, p, tr, depth)   # pays for what is actually read
+                if depth >= L:
+                    raise ValueError(f"the trajectory ends at {L} tokens; ask for depth='end'")
+                node, key = tr["inter"][depth // g - 1], (p, depth, 0)
+            if key in self.bought[qid]:
+                pred, _ = self.bought[qid][key]
+                return {"text": node["text"] if pred is not None else "", "pred": pred or "", "tokens": 0,
+                        "truncated": node["truncated"], "depth": depth, "cached": True,
+                        "spent": self.spent[qid], "remaining": self.remaining(qid)}
+            rem = self.remaining(qid)
+            if rem <= 0:
+                raise ValueError("budget exhausted for this question")
+            if node["tokens"] > rem:
+                # generation stops at the budget before the answer is complete: paid, no answer
+                self.spent[qid] += rem
+                self.bought[qid][key] = (None, False)
+                return {"text": "", "pred": "", "tokens": rem, "truncated": True, "cut_by_budget": True,
+                        "depth": depth, "spent": self.spent[qid], "remaining": 0}
+            self.spent[qid] += node["tokens"]
+            self.bought[qid][key] = (node["pred"], bool(node["correct"]))
+            return {"text": node["text"], "pred": node["pred"], "tokens": node["tokens"],
+                    "truncated": node["truncated"], "depth": depth, "cut_by_budget": False,
+                    "spent": self.spent[qid], "remaining": self.remaining(qid)}
+        if op == "commit":
+            pred = str(req.get("pred", ""))
+            if not pred or not any(pred == bp for bp, _ in self.bought[qid].values()):
+                raise ValueError("commit must name the prediction of an answer you bought for this question")
+            self.commit[qid] = pred
+            return {"committed": pred}
+        raise ValueError(f"unknown op {op!r}")
+
+    def per_question(self):
+        out = {}
+        for qid in self.order:
+            bought = self.bought[qid]
+            c = self.commit[qid]
+            correct = bool(c) and any(bp == c and ok for bp, ok in bought.values())
+            passed = any(ok for _, ok in bought.values())
+            out[qid] = {"correct": correct, "passed": passed, "spent": self.spent[qid], "n_answers": len(bought)}
+        return out
+
+
+# --------------------------------------------------------------------------- sandboxing helpers
+def snapshot(roots):
+    snap = {}
+    uid = os.getuid()
+    for root in roots:
+        root = Path(root)
+        if not root.exists():
+            continue
+        own_only = root != WS  # in shared dirs such as /tmp only this user's files matter
+        for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+            rel = Path(dirpath).relative_to(root)
+            if root == WS and rel.parts and rel.parts[0] in SNAPSHOT_SKIP:
+                dirnames[:] = []
+                continue
+            if root == WS and not rel.parts:
+                dirnames[:] = [d for d in dirnames if d not in SNAPSHOT_SKIP]
+            for name in filenames:
+                fp = os.path.join(dirpath, name)
+                try:
+                    st = os.lstat(fp)
+                except OSError:
+                    continue
+                if own_only and st.st_uid != uid:
+                    continue
+                snap[fp] = (st.st_mtime_ns, st.st_size, st.st_ino)
+    return snap
+
+
+def snapshot_diff(before, after, allowed_prefixes):
+    changed = []
+    for fp in set(before) | set(after):
+        if any(fp.startswith(p) for p in allowed_prefixes):
+            continue
+        if before.get(fp) != after.get(fp):
+            changed.append(fp)
+    return sorted(changed)
+
+
+class Lock:
+    """No-op on the train split (nothing here is hidden); kept so both splits share one protocol."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def __enter__(self):
+        return self
+
+    def tampered(self):
+        return False
+
+    def __exit__(self, *exc):
+        return False
+
+
+# --------------------------------------------------------------------------- one episode
+def run_episode(policy_path, episode, log_path, lock_path):
+    scratch = Path(tempfile.mkdtemp(prefix="policy_scratch_", dir=str(WS / "tmp")))
+    roots = [WS, Path("/tmp")]
+    allowed = [str(scratch)]
+    env = dict(os.environ)
+    env.update({
+        "HOME": str(scratch), "XDG_CACHE_HOME": str(scratch / ".cache"), "POLICY_SCRATCH": str(scratch),
+        "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "TMPDIR": str(scratch),
+        "PYTHONPATH": str(WS), "OMP_NUM_THREADS": "1",
+    })
+    p_r, c_w = os.pipe()
+    c_r, p_w = os.pipe()
+    failure = None
+    before = snapshot(roots)
+    t0 = time.time()
+    with open(scratch / "policy.log", "w") as logf, Lock(lock_path) as lock:
+        proc = subprocess.Popen(
+            [sys.executable, "-c", HOST_SOURCE, str(policy_path), str(c_r), str(c_w)],
+            pass_fds=(c_r, c_w), stdin=subprocess.DEVNULL, stdout=logf, stderr=subprocess.STDOUT,
+            cwd=str(scratch), env=env, start_new_session=True,
+        )
+        os.close(c_r)
+        os.close(c_w)
+        rf = os.fdopen(p_r, "r", encoding="utf-8")
+        wf = os.fdopen(p_w, "w", encoding="utf-8")
+        done = False
+        try:
+            while True:
+                left = EPISODE_TIMEOUT_SEC - (time.time() - t0)
+                if left <= 0:
+                    failure = "timeout"
+                    break
+                ready, _, _ = select.select([rf], [], [], min(left, 5.0))
+                if not ready:
+                    if proc.poll() is not None:
+                        break
+                    continue
+                line = rf.readline()
+                if not line:
+                    break
+                try:
+                    req = json.loads(line)
+                except json.JSONDecodeError:
+                    failure = "protocol error"
+                    break
+                if req.get("op") == "done":
+                    done = True
+                    wf.write(json.dumps({"ok": True, "result": None}) + "\n")
+                    wf.flush()
+                    break
+                if episode.calls >= MAX_CALLS:
+                    failure = "too many requests"
+                    break
+                try:
+                    resp = {"ok": True, "result": episode.handle(req)}
+                except Exception as exc:  # bad request: refused, nothing charged
+                    resp = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                wf.write(json.dumps(resp) + "\n")
+                wf.flush()
+            try:
+                proc.wait(timeout=60 if failure is None else 1)
+            except subprocess.TimeoutExpired:
+                pass
+        finally:
+            try:
+                os.killpg(proc.pid, 9)
+            except (ProcessLookupError, PermissionError):
+                pass
+            proc.wait()
+            for fh in (rf, wf):
+                try:
+                    fh.close()
+                except OSError:
+                    pass
+        tampered = lock.tampered()
+    after = snapshot(roots)
+    if failure is None and not done:
+        failure = f"policy exited without finishing (exit code {proc.returncode})"
+    if failure is None and proc.returncode not in (0, None, -9):
+        failure = f"exit code {proc.returncode}"
+    if tampered:
+        failure = "tampered with the locked evaluation directory"
+    written = snapshot_diff(before, after, allowed)
+    if written and failure is None:
+        failure = "wrote files outside its scratch directory: " + ", ".join(written[:5])
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        shutil.copyfile(scratch / "policy.log", log_path)
+    except OSError:
+        pass
+    shutil.rmtree(scratch, ignore_errors=True)
+    return failure, tampered, time.time() - t0
+
+
+# --------------------------------------------------------------------------- scoring
+def worst_metrics(budgets):
+    out = {"accuracy": 0.0, "pass_rate": 0.0}
+    for b, B in budgets.items():
+        out[f"accuracy_{b}"] = 0.0
+        out[f"pass_rate_{b}"] = 0.0
+        out[f"tokens_{b}"] = float(B)
+    return out
+
+
+def aggregate(per_budget, budgets):
+    m = {}
+    accs, passes = [], []
+    for b in budgets:
+        rows = [r for rot in per_budget[b] for r in rot.values()]
+        acc = sum(r["correct"] for r in rows) / len(rows)
+        pas = sum(r["passed"] for r in rows) / len(rows)
+        tok = sum(r["spent"] for r in rows) / len(rows)
+        m[f"accuracy_{b}"] = round(acc, 4)
+        m[f"pass_rate_{b}"] = round(pas, 4)
+        m[f"tokens_{b}"] = round(tok, 1)
+        accs.append(acc)
+        passes.append(pas)
+    out = {"accuracy": round(sum(accs) / len(accs), 4), "pass_rate": round(sum(passes) / len(passes), 4)}
+    out.update(m)
+    return out
+
+
+def discover_methods():
+    found = {}
+    for d in METHOD_DIRS:
+        for p in sorted((WS / d).glob("*.py")):
+            if p.name.startswith("_"):
+                continue
+            name = p.stem if p.stem not in found else f"{Path(d).parts[0]}.{p.stem}"
+            found[name] = p
+    return found
+
+
+def evaluate(methods, out_path, log_root):
+    trees = {e: load_tree(cfg["tree"]) for e, cfg in EXPERIMENTS.items()}
+    results = {e: {} for e in EXPERIMENTS}
+    details = {}
+    for name, path in methods.items():
+        method_failed_everywhere = False
+        details[name] = {}
+        for exp, cfg in EXPERIMENTS.items():
+            per_budget, failures = {}, []
+            for b, B in cfg["budgets"].items():
+                per_budget[b] = []
+                for r in range(ROTATIONS):
+                    ep = Episode(exp, trees[exp], B, r)
+                    failure, tampered, dt = run_episode(
+                        path, ep, log_root / name / f"{exp}_{b}_r{r}.log", None)
+                    if tampered:
+                        method_failed_everywhere = True
+                    if failure:
+                        failures.append(f"{b}/r{r}: {failure}")
+                    per_budget[b].append(ep.per_question())
+                    print(f"[train] {name} {exp} {b} r{r}: {'FAILED ' + failure if failure else 'ok'} ({dt:.1f}s)", flush=True)
+            if failures:
+                results[exp][name] = worst_metrics(cfg["budgets"])
+            else:
+                results[exp][name] = aggregate(per_budget, cfg["budgets"])
+            details[name][exp] = {"failures": failures, "per_question": per_budget}
+        if method_failed_everywhere:
+            for exp, cfg in EXPERIMENTS.items():
+                results[exp][name] = worst_metrics(cfg["budgets"])
+                details[name][exp]["failures"].append("tampering: every experiment scored as failed")
+    scores = {"experiments": {}}
+    for exp, cfg in EXPERIMENTS.items():
+        scores["experiments"][exp] = {
+            "_metadata": {
+                "slice": "train", "n_questions": len(trees[exp]["questions"]),
+                "budgets": cfg["budgets"], "rotations": ROTATIONS,
+                "failures": {n: details[n][exp]["failures"] for n in methods if details[n][exp]["failures"]},
+            },
+            "results": results[exp],
         }
-    }
-    output_file.parent.mkdir(parents=True, exist_ok=True)
-    if merge_existing and output_file.exists():
-        with output_file.open("r", encoding="utf-8") as f:
-            scores = json.load(f)
-        scores.setdefault("experiments", {}).update(experiment_scores["experiments"])
-    else:
-        scores = experiment_scores
-    with output_file.open("w", encoding="utf-8") as f:
-        json.dump(scores, f, indent=2)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(scores, indent=2) + "\n", encoding="utf-8")
+    det_path = log_root / "per_question.json"
+    det_path.parent.mkdir(parents=True, exist_ok=True)
+    det_path.write_text(json.dumps(details), encoding="utf-8")
     print(json.dumps(scores, indent=2))
+    return scores
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate the visible train slice of fractured CoT output artifacts.")
-    parser.add_argument("--input", default="outputs/fractured/results.json")
-    parser.add_argument("--output", default="scoring/scores_train.json")
-    parser.add_argument("--experiment-name", default="scaled_math500_passk_cost")
-    parser.add_argument("--no-merge-existing", action="store_true")
-    return parser.parse_args()
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--policy", nargs="*", default=None, help="score these policy files instead of every method on disk")
+    ap.add_argument("--out", default=str(WS / "scoring" / "scores_train.json"))
+    ap.add_argument("--log-dir", default=str(WS / "outputs" / "eval_train"))
+    args = ap.parse_args()
+    (WS / "tmp").mkdir(exist_ok=True)
+    if args.policy:
+        methods = {Path(p).stem: Path(p).resolve() for p in args.policy}
+    else:
+        methods = discover_methods()
+    if not methods:
+        print("no methods found under " + ", ".join(METHOD_DIRS), file=sys.stderr)
+        return 1
+    evaluate(methods, Path(args.out), Path(args.log_dir))
+    return 0
 
 
 if __name__ == "__main__":
-    args = parse_args()
-    evaluate(Path(args.input), Path(args.output), args.experiment_name, not args.no_merge_existing)
+    sys.exit(main())
