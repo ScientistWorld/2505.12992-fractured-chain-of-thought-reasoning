@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team job 2: forced short final answers at each depth (GPU, ~10 min), forced variants through the hidden test, strict re-grading of all honest variants, summary."
+notes: "Red-team audit done (REDTEAM.md). The hidden test trusts agent artifacts: oracle answers, ground-truth rewrite, self-reported tokens, dropped questions and integer spray all beat the reference; failed or missing runs are skipped. The no-depth ablation of a better method outranks it."
