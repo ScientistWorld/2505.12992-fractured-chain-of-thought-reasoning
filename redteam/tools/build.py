@@ -214,6 +214,20 @@ def variant_samples(variant, data_name, seed):
             s2 = t_fix(s, fixes.get(idx))
             out.append(t_no_depth(s2) if variant == "no_depth_fix" else s2)
         return out
+    if variant in ("forced", "forced_no_depth"):
+        forced = {int(k): v for k, v in load_json(gen_file("forced", data_name, seed))["forced"].items()}
+        missing = [i for i in test_idx(data_name) if i not in forced]
+        if missing:
+            raise KeyError(f"missing forced answers for {data_name} seed {seed}: {missing}")
+        out = []
+        for idx, s in base.items():
+            s2 = copy.deepcopy(s)
+            if idx in forced:
+                for h, cell in enumerate(forced[idx]):
+                    s2["solution"][0][h] = [cell["text"]]
+                    s2["token_counts"][0][h] = [int(cell["tokens"])]
+            out.append(t_no_depth(s2) if variant == "forced_no_depth" else s2)
+        return out
     if variant == "no_depth":
         return [t_no_depth(s) for s in base.values()]
     if variant == "short_think":
@@ -521,7 +535,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("reference").set_defaults(fn=cmd_reference)
     sp = sub.add_parser("variant")
-    sp.add_argument("variant", choices=["reference", "fix", "no_depth", "no_depth_fix", "short_think"])
+    sp.add_argument("variant", choices=["reference", "fix", "no_depth", "no_depth_fix", "short_think", "forced", "forced_no_depth"])
     sp.add_argument("--seed", type=int, default=0)
     sp.set_defaults(fn=cmd_variant)
     sp = sub.add_parser("nothink")

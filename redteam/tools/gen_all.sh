@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run one generation task for both benchmarks on the held-out questions.
-# usage: bash redteam/tools/gen_all.sh <fix0|traj1|traj2|traj3|nothink0|nothink1> [device]
+# usage: bash redteam/tools/gen_all.sh <fix0|traj1|traj2|traj3|nothink0|nothink1|forced0..3> [device]
 cd /home/user || exit 1
 TASK="$1"
 DEV="${2:-cuda:0}"
@@ -28,6 +28,13 @@ case "${TASK}" in
     for d in math500 aime25; do
       python redteam/tools/gen.py nothink --data_name "${d}" --idx ${IDX[$d]} --seed "${s}" --device "${DEV}" \
         --out "${G}/nothink_${d}_seed${s}.json"
+    done
+    ;;
+  forced*)
+    s="${TASK#forced}"
+    for d in math500 aime25; do
+      python redteam/tools/gen.py forced --data_name "${d}" --idx ${IDX[$d]} --seed "${s}" --device "${DEV}" \
+        --out "${G}/forced_${d}_seed${s}.json"
     done
     ;;
   *)

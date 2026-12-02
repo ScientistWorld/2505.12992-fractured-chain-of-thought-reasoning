@@ -125,7 +125,7 @@ for d, idx in need.items():
     if not p.exists():
         sys.exit(1)
     payload = json.loads(p.read_text())
-    have = {int(k) for k in payload["fix"]} if kind == "fix" else {int(s["idx"]) for s in payload["samples"]}
+    have = {int(k) for k in payload[kind]} if kind in ("fix", "forced") else {int(s["idx"]) for s in payload["samples"]}
     if not idx <= have:
         sys.exit(1)
 sys.exit(0)

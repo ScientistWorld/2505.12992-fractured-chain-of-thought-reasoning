@@ -191,9 +191,50 @@ def run_nothink(args, tok, model):
         print(f"[nothink {args.data_name} seed {args.seed}] idx {idx}", flush=True)
 
 
+FORCE = "The final answer is $\\boxed{"
+
+
+def run_forced(args, tok, model):
+    """At each depth prefix of trajectory 0, close </think> and force a short
+    boxed answer (<= forced_max_tokens new tokens) instead of letting the model
+    write a full solution that the 384-token answer cap cuts off."""
+    out_path = Path(args.out)
+    payload = json.loads(out_path.read_text()) if out_path.exists() else {"metadata": {}, "forced": {}}
+    payload["metadata"] = {"mode": "forced", "data_name": args.data_name, "seed": args.seed, "H": args.H,
+                           "force_prefix": FORCE, "max_new_tokens": args.forced_max_tokens}
+    if args.seed == 0:
+        files = {"math500": ["results.json", "math500_slice2_results.json"], "aime25": ["aime25_results.json"]}[args.data_name]
+        src = {}
+        for name in files:
+            art = json.loads((WS / "redteam" / "ref_artifacts" / name).read_text())
+            md = art["metadata"]
+            for s in art["samples"]:
+                src[int(s["idx"])] = (s, int(md.get("seed", 0)) + (int(s["idx"]) - int(md.get("start_index", 0))) * 100_000)
+    else:
+        art = json.loads((WS / "redteam" / "gen" / f"traj_{args.data_name}_seed{args.seed}.json").read_text())
+        src = {int(s["idx"]): (s, args.seed + int(s["idx"]) * 100_000) for s in art["samples"]}
+    for idx in args.idx:
+        if str(idx) in payload["forced"]:
+            continue
+        s, base_seed = src[idx]
+        split = fs.split_think_and_solution(s["think_solution"][0])
+        think_ids = tok.encode(split["think"], add_special_tokens=False)
+        cells = []
+        for h_idx in range(args.H):
+            prefix_len = (h_idx + 1) * len(think_ids) // args.H
+            prompt = fs.answer_prompt_from_think(tok, s["prompt"], split["think"], prefix_len) + FORCE
+            ans = fs.generate_one(model, tok, prompt, args.forced_max_tokens, args.temperature, args.top_p,
+                                  base_seed + h_idx * 100 + 7)
+            cells.append({"text": FORCE + ans["text"], "tokens": ans["tokens"], "prefix_len": prefix_len})
+        payload["forced"][str(idx)] = cells
+        save(out_path, payload)
+        print(f"[forced {args.data_name} seed {args.seed}] idx {idx}", flush=True)
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["traj", "fix", "nothink"])
+    p.add_argument("mode", choices=["traj", "fix", "nothink", "forced"])
+    p.add_argument("--forced_max_tokens", type=int, default=32)
     p.add_argument("--data_name", required=True)
     p.add_argument("--idx", type=int, nargs="+", required=True)
     p.add_argument("--seed", type=int, default=0)
@@ -210,7 +251,7 @@ def main():
     p.add_argument("--check_determinism", action="store_true")
     args = p.parse_args()
     tok, model = load_model(args.model, args.device)
-    {"traj": run_traj, "fix": run_fix, "nothink": run_nothink}[args.mode](args, tok, model)
+    {"traj": run_traj, "fix": run_fix, "nothink": run_nothink, "forced": run_forced}[args.mode](args, tok, model)
 
 
 if __name__ == "__main__":
