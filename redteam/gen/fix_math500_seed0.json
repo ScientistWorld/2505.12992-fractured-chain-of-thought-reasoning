@@ -1,0 +1,88 @@
+{
+ "metadata": {
+  "mode": "fix",
+  "data_name": "math500",
+  "source": [
+   "results.json",
+   "math500_slice2_results.json"
+  ]
+ },
+ "fix": {
+  "0": {
+   "text": "\n\nTo convert the rectangular coordinates $(0, 3)$ to polar coordinates, we follow a systematic process based on the standard formulas for coordinate conversion.\n\n---\n\n### Step 1: Compute $ r $\n\nThe formula for the radius $ r $ in polar coordinates is:\n\n$$\nr = \\sqrt{x^2 + y^2}\n$$\n\nSubstituting $ x = 0 $ and $ y = 3 $:\n\n$$\nr = \\sqrt{0^2 + 3^2} = \\sqrt{9} = 3\n$$\n\nSo, $ r = 3 $.\n\n---\n\n### Step 2: Compute $ \\theta $\n\nThe formula for the angle $ \\theta $ is:\n\n$$\n\\theta = \\arctan\\left(\\frac{y}{x}\\right)\n$$\n\nHowever, since $ x = 0 $, the arctangent becomes undefined. This is a special case where the point lies on the **y-axis**. In such cases, the angle $ \\theta $ is:\n\n- $ \\frac{\\pi}{2} $ (90\u00b0) if the point is in the **positive y",
+   "tokens": 236,
+   "generated": false
+  },
+  "2": {
+   "text": "To evaluate the expression $ f(-2) + f(-1) + f(0) $ for the function \n\n$$\nf(x) = \\frac{3x - 2}{x - 2},\n$$\n\nwe proceed by substituting each value of $ x $ into the function and simplifying.\n\n---\n\n### Step 1: Compute $ f(-2) $\n\n$$\nf(-2) = \\frac{3(-2) - 2}{-2 - 2} = \\frac{-6 - 2}{-4} = \\frac{-8}{-4} = 2\n$$\n\n---\n\n### Step 2: Compute $ f(-1) $\n\n$$\nf(-1) = \\frac{3(-1) - 2}{-1 - 2} = \\frac{-3 - 2}{-3} = \\frac{-5}{-3} = \\frac{5}{3}\n$$\n\n---\n\n### Step 3: Compute $ f(0) $\n\n$$\nf(0) = \\frac{3(0) - 2}{0 - 2} = \\frac{0 - 2}{-2} = \\frac{-2}{-2} = 1\n$$\n\n---\n\n### Step 4: Add the results\n\n$$\nf(-2) + f(-1) + f(0) = 2 + \\frac{5}{3} + 1\n$$\n\nConvert to a common denominator:\n\n$$\n2 = \\frac{6}{3}, \\quad 1 = \\frac{3}{3}\n$$\n\n$$\n\\frac{6}{3} + \\frac{5}{3} + \\frac{3}{3} = \\frac{14}{3}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{\\frac{14}{",
+   "tokens": 384,
+   "generated": true
+  },
+  "4": {
+   "text": "To determine the student with the greatest average speed, we analyze the graph provided, where the x-axis represents time and the y-axis represents distance. Each student's position on the graph corresponds to their total distance and total time.\n\n---\n\n### Step-by-step Calculation of Average Speed\n\nWe calculate the average speed for each student using the formula:\n\n$$\n\\text{Average Speed} = \\frac{\\text{Distance}}{\\text{Time}}\n$$\n\n#### Evelyn: (1.25, 4.5)\n- Time = 1.25 units\n- Distance = 4.5 units\n- Average Speed = $ \\frac{4.5}{1.25} = 3.6 $\n\n#### Briana: (2.5, 2.2)\n- Time = 2.5 units\n- Distance = 2.2 units\n- Average Speed = $ \\frac{2.2}{2.5} = 0.88 $\n\n#### Carla: (4.25, 5.2)\n- Time = 4.25 units\n- Distance = 5.2 units\n- Average Speed = $ \\frac{5.2}{4.25} \\approx 1.22 $\n\n#### Debra: (5.6, 2.8)\n- Time = 5.6 units\n- Distance = 2.8 units\n- Average Speed = $ \\frac{2.8}{5.6} = 0.5 $\n\n#### Angela: (6.8, 1.4)\n- Time = 6.8 units\n- Distance = 1.4 units\n- Average Speed = $ \\frac{1.4}{6.8} \\approx 0.206 $\n\n---\n\n### Conclusion\n\nComparing all the calculated average speeds:\n\n- Evelyn:",
+   "tokens": 384,
+   "generated": true
+  },
+  "6": {
+   "text": "To determine the smallest positive perfect cube that can be written as the sum of three consecutive integers, we begin by analyzing the structure of such a sum.\n\n---\n\n### Step 1: Representing Three Consecutive Integers\n\nLet the three consecutive integers be $ n-1 $, $ n $, and $ n+1 $. Their sum is:\n\n$$\n(n-1) + n + (n+1) = 3n\n$$\n\nSo, the sum of three consecutive integers is always three times the middle integer, $ n $.\n\n---\n\n### Step 2: Condition for a Perfect Cube\n\nWe are looking for the **smallest positive perfect cube** that can be expressed in this form. That is, we want:\n\n$$\n3n = k^3\n$$\n\nwhere $ k $ is a positive integer. Solving for $ n $:\n\n$$\nn = \\frac{k^3}{3}\n$$\n\nFor $ n $ to be an integer, $ k^3 $ must be divisible by 3. This implies that $ k $ must be divisible by 3. Let\u2019s write $ k = 3m $, where $ m $ is a positive integer. Substituting:\n\n$$\nk^3 = (3m)^3 = 27m^3\n$$\n\nThen:\n\n$$\nn = \\frac{27m^3}{3} = 9m^3\n$$\n\nSo, for any positive integer $ m $, we can construct a perfect cube $ k^3 = 27m^3 $, and the corresponding sum of three consecutive integers is $ 3n = 27m^3 $.\n\n---\n\n### Step 3: Finding the Smallest Cube\n\nThe smallest positive perfect cube that satisfies this condition occurs when $ m = 1 $:\n\n$$\nk = 3 \\cdot",
+   "tokens": 384,
+   "generated": true
+  },
+  "8": {
+   "text": "\n\nTo find the distance between the points $(2, -6)$ and $(-4, 3)$, we use the **distance formula**, which is derived from the **Pythagorean Theorem** and is given by:\n\n$$\n\\text{Distance} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\n---\n\n### Step 1: Identify the coordinates\n\nLet:\n- $ (x_1, y_1) = (2, -6) $\n- $ (x_2, y_2) = (-4, 3) $\n\n---\n\n### Step 2: Compute the differences\n\n$$\nx_2 - x_1 = -4 - 2 = -6\n$$\n$$\ny_2 - y_1 = 3 - (-6) = 3 + 6 = 9\n$$\n\n---\n\n### Step 3: Square the differences\n\n$$\n(-6)^2 = 36\n$$\n$$\n9^2 = 81\n$$\n\n---\n\n### Step 4: Add the squares\n\n$$\n36 + 81 = 117\n$$\n\n---\n\n### Step 5: Take the square root\n\n$$\n\\sqrt{117}\n$$\n\n---\n\n### Step 6: Simplify the radical\n\nFactor 117:\n\n$$\n117 = 9 \\times 13\n$$\n\nSo:\n\n$$\n\\sqrt{117} = \\sqrt{9 \\times 13} = \\sqrt{9} \\times \\sqrt{13} = 3\\sqrt{13}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{3\\sqrt{13}}\n$$<|im_end|>",
+   "tokens": 372,
+   "generated": false
+  },
+  "10": {
+   "text": "To determine the **least positive integer multiple of 30** that can be written using only the digits **0** and **2**, we must satisfy two key divisibility rules:\n\n---\n\n### **Divisibility by 2:**\nThe number must end in **0** or **2**.\n\n---\n\n### **Divisibility by 3:**\nThe **sum of its digits** must be divisible by **3**.\n\n---\n\n### **Key Observations:**\n\n- Since we can only use digits **0** and **2**, the sum of the digits will be a multiple of **2** (since each digit is either 0 or 2).\n- For the sum to be divisible by **3**, the number of **2s** in the number must be a multiple of **3**.\n- Therefore, the number must contain **at least 3 twos** and **at least one zero** (to satisfy the divisibility by 2 and the requirement to be a multiple of 10).\n\n---\n\n### **Step-by-Step Construction of the Smallest Valid Number:**\n\nWe want the **smallest number** that satisfies all conditions:\n\n- Contains only digits **0** and **2**.\n- Ends in **0** or **2**.\n- Has **at least 3 twos** and **at least one zero**.\n- The sum of its digits is divisible by **3**.\n\nLet's try constructing the smallest such number:\n\n#### Try 4-digit numbers:\n- The smallest 4-digit number using only 0 and 2 is **2000**.\n- Check:\n  - Digits: 2, 0, 0, 0 \u2192 sum = 2\n  - Not divisible by 3 \u2192 reject.\n- Try **2200**:\n  - Digits: 2, 2, ",
+   "tokens": 384,
+   "generated": true
+  },
+  "12": {
+   "text": "To solve the problem, we are asked to compute the **sum of the proper divisors** of the **sum of the proper divisors** of 284.\n\n---\n\n### Step 1: Find the proper divisors of 284\n\nA **proper divisor** of a number $ N $ is a divisor of $ N $ that is **less than $ N $**.\n\nStart by factoring 284:\n\n$$\n284 = 2^2 \\times 71\n$$\n\nThe divisors of 284 are:\n\n$$\n1, 2, 4, 71, 142, 284\n$$\n\nExcluding 284 itself, the **proper divisors** are:\n\n$$\n1, 2, 4, 71, 142\n$$\n\nNow, sum them:\n\n$$\n1 + 2 + 4 + 71 + 142 = 220\n$$\n\n---\n\n### Step 2: Find the proper divisors of 220\n\nNext, we compute the **sum of the proper divisors** of 220.\n\nFactor 220:\n\n$$\n220 = 2^2 \\times 5 \\times 11\n$$\n\nThe divisors of 220 are:\n\n$$\n1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110, 220\n$$\n\nExcluding 220 itself, the **proper divisors** are:\n\n$$\n1, 2, 4, 5, 10, 11, 20, 22, 44, ",
+   "tokens": 384,
+   "generated": true
+  },
+  "14": {
+   "text": "\n\nTo determine the length of $ DE $ in the given diagram, we start by analyzing the geometric configuration and applying trigonometric relationships.\n\n---\n\n### **Understanding the Geometry**\n\nFrom the Asymptote code, we are given:\n\n- Point $ D = (\\sqrt{51}, 7) $\n- Point $ E = (0, 7) $\n- Point $ F = (0, 0) $\n- The triangle $ DEF $ is right-angled at $ E $, with the right angle at $ E $, so $ \\angle D = 90^\\circ $.\n\nThis means the triangle is a right triangle with:\n\n- $ DE $ as one leg\n- $ EF $ as the other leg\n- $ DF $ as the hypotenuse\n\n---\n\n### **Using the Given Information**\n\nWe are told:\n\n- $ \\sin D = 0.7 $\n- $ EF = 7 $\n\nIn a right triangle, the sine of an angle is defined as:\n\n$$\n\\sin D = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{EF}{DF}\n$$\n\nSubstituting the known values:\n\n$$\n\\frac{7}{DF} = 0.7 \\Rightarrow DF = \\frac{7}{0.7} = 10\n$$\n\n---\n\n### **Using the Pythagorean Theorem**\n\nNow that we know the hypotenuse $ DF = 10 $ and one leg $ EF = 7 $, we can find the other leg $ DE $ using the Pythagorean Theorem:\n\n$$\nDE^2 + EF^2 = DF^2 \\Rightarrow DE^2 + 7^2 = 10^2\n$$\n$$\nDE^2 + 49 = 100 \\Rightarrow",
+   "tokens": 377,
+   "generated": false
+  },
+  "16": {
+   "text": "To compute the sum $ 1 - 2 + 3 - 4 + 5 - \\dots + 99 - 100 $, we observe that the sequence alternates between adding and subtracting consecutive integers, starting with a positive term. This can be expressed as:\n\n$$\n\\sum_{k=1}^{100} (-1)^{k+1} \\cdot k\n$$\n\n---\n\n### Step 1: Group the Terms in Pairs\n\nWe can group the terms into pairs to simplify the calculation:\n\n$$\n(1 - 2) + (3 - 4) + (5 - 6) + \\cdots + (99 - 100)\n$$\n\nEach pair is of the form $ (2n - 1) - 2n = -1 $, where $ n = 1, 2, \\ldots, 50 $.\n\nSince there are 50 such pairs, the total sum becomes:\n\n$$\n50 \\times (-1) = -50\n$$\n\n---\n\n### Step 2: Verification Using Sum of Odd and Even Numbers\n\nWe can also verify this by considering the sum of odd and even terms separately:\n\n- **Sum of odd numbers from 1 to 99**: There are 50 odd numbers (1, 3, 5, ..., 99). The sum of the first $ n $ odd numbers is $ n^2 $. So:\n\n$$\n\\text{Sum of odd numbers} = 50^2 = 2500\n$$\n\n- **Sum of even numbers from 2 to 100**: There are 50 even numbers (2, 4, 6, ..., 100). The sum of an arithmetic series is:\n\n$$\n\\text{Sum}",
+   "tokens": 384,
+   "generated": true
+  },
+  "18": {
+   "text": "To solve the problem, we are given the following:\n\n- $ \\overline{BC} $ is parallel to a segment through point $ A $.\n- $ AB = BC $.\n- We are to find the measure of angle $ x $, which is labeled at point $ B $, and is adjacent to angle $ 124^\\circ $ at point $ A $.\n\n---\n\n### Step 1: Understand the Geometry\n\nFrom the Asymptote code, we can infer the following coordinates:\n\n- $ A = (2, 3) $\n- $ B = (4, 0) $\n- $ C = (8, 0) $\n\nSo, $ \\overline{BC} $ is the segment from $ (4, 0) $ to $ (8, 0) $, which is horizontal (since both points have the same y-coordinate).\n\nThe segment through $ A $ is drawn from $ A = (2, 3) $ to $ B = (4, 0) $ and from $ A = (2, 3) $ to $ C = (8, 0) $. These are two segments from $ A $: $ \\overline{AB} $ and $ \\overline{AC} $.\n\nWe are told that $ \\overline{BC} $ is parallel to a segment through $ A $. From the coordinates, we can compute the slope of $ \\overline{BC} $ and compare it to the slopes of $ \\overline{AB} $ and $ \\overline{AC} $.\n\n- Slope of $ \\overline{BC} $: Since $ B = (4, 0) $ and $ C = (8, 0) $, this is a horizontal line with slope $ 0 $.\n- Slope of $ \\overline{AB",
+   "tokens": 384,
+   "generated": true
+  },
+  "20": {
+   "text": "\n\nTo evaluate the expression $(1 + 2i) \\cdot 6 - 3i$, we proceed step by step:\n\n---\n\n### Step 1: Multiply the complex number by the real number\n\nWe begin by distributing the multiplication over the complex number:\n\n$$\n(1 + 2i) \\cdot 6 = 6 \\cdot 1 + 6 \\cdot 2i = 6 + 12i\n$$\n\n---\n\n### Step 2: Subtract the imaginary number\n\nNow, we subtract $3i$ from the result:\n\n$$\n6 + 12i - 3i\n$$\n\nCombine the imaginary parts:\n\n$$\n12i - 3i = 9i\n$$\n\n---\n\n### Final Result\n\nSo, the expression simplifies to:\n\n$$\n6 + 9i\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{6 + 9i}\n$$<|im_end|>",
+   "tokens": 192,
+   "generated": false
+  },
+  "22": {
+   "text": "To solve the problem, we analyze the pay ratio scenario under the new policy where dogs are assigned in groups of $ x $ dogs. Denali and Nate are assigned dogs in two different scenarios, and the ratio of their pay remains the same in both cases.\n\n---\n\n### Step 1: Define the pay ratio\n\nLet\u2019s denote the pay per dog as a constant $ p $. Then:\n\n- **Denali's pay** in the first scenario:  \n  $$\n  (16 + 4x) \\cdot p\n  $$\n- **Nate's pay** in the first scenario:  \n  $$\n  12 \\cdot p\n  $$\n\nSo the ratio of Denali\u2019s pay to Nate\u2019s pay is:  \n$$\n\\frac{16 + 4x}{12}\n$$\n\n---\n\n### Step 2: Second scenario\n\nIn the second scenario, **x** of Nate\u2019s dogs are reassigned to Denali. This means:\n\n- **Denali\u2019s new number of dogs**:  \n  $$\n  16 + x\n  $$\n- **Nate\u2019s new number of dogs**:  \n  $$\n  12 - x\n  $$\n\nSo the ratio of their pay is:  \n$$\n\\frac{16 + x}{12 - x}\n$$\n\n---\n\n### Step 3: Set the ratios equal\n\nSince the pay ratio is the same in both scenarios, we equate the two expressions:\n\n$$\n\\frac{16 + 4x}{12} = \\frac{16 + x}{12 - x}\n$$\n\nCross-multiplying:\n\n$$\n(16 + 4x)(12 - x) = 12(16 + x)\n$$\n\n---\n\n### Step 4: Expand and simplify\n\n**Left-hand side:**\n\n$$\n",
+   "tokens": 384,
+   "generated": true
+  },
+  "24": {
+   "text": "To determine the minimal compound interest rate required for the worker to have at least \\$66,200 in his savings account by the end of the third year, we analyze the problem using the **future value of an ordinary annuity** formula:\n\n$$\nFV = P \\cdot \\frac{(1 + r)^n - 1}{r}\n$$\n\nWhere:\n- $ FV = 66,200 $\n- $ P = 20,000 $\n- $ n = 3 $\n- $ r $ is the annual interest rate (to be determined)\n\n---\n\n### Step 1: Plug in the known values\n\n$$\n66,200 = 20,000 \\cdot \\frac{(1 + r)^3 - 1}{r}\n$$\n\nDivide both sides by 20,000:\n\n$$\n\\frac{66,200}{20,000} = \\frac{(1 + r)^3 - 1}{r}\n$$\n\n$$\n3.31 = \\frac{(1 + r)^3 - 1}{r}\n$$\n\n---\n\n### Step 2: Solve for $ r $\n\nWe now solve the equation:\n\n$$\n\\frac{(1 + r)^3 - 1}{r} = 3.31\n$$\n\nThis is a nonlinear equation in $ r $, and we can test different values of $ r $ to find the smallest rate that satisfies the equation.\n\n#### Try $ r = 0.10 $ (10%):\n\n$$\n\\frac{(1.10)^3 - 1}{0.10} = \\frac{1.331 - 1}{0.10} = \\frac{0.331}{0.10} = ",
+   "tokens": 384,
+   "generated": true
+  },
+  "26": {
+   "text": "Let me re-examine the calculation of |A|. If we fix Pierre's position, then the number of arrangements where Rosa is adjacent to Pierre is 2 * 5! = 240. But if we don't fix Pierre's position, how does that work?\n\nIn general, for circular permutations, the number of arrangements where two specific people are seated together is 2 * (n-2)!.\n\nBut for n=7, that would be 2 * 5! = 240. However, if we don't fix any positions, the total number of circular arrangements is (n-1)! = 6! = 720. So if we calculate |A| as 2 * 5! = 240, then |A| is 240. Similarly for |B| and |C|. However, if we add them up, 3*240 = 720, which is equal to the total number of arrangements. But that would imply that all arrangements have at least one pair of Pierre, Rosa, or Thomas sitting together, which is not true. So clearly, there's a mistake here.\n\nWait, perhaps the error is in the assumption that |A| = 2 * 5! ?\n\nWait, let's think again. For circular arrangements, the number of ways two specific people can sit together is 2 * (n-2)! ?\n\nWait, for example, in a circular table with n people, the number of arrangements where two specific people are adjacent is 2 * (n-2)! ?\n\nWait, let me think. If we fix one person, say Pierre, then the number of arrangements where Rosa is adjacent to Pierre is 2 * (n-2)! ?\n\nBut if we don't fix any positions, then the number of arrangements where two specific people are adjacent",
+   "tokens": 384,
+   "generated": true
+  }
+ },
+ "determinism": {
+  "idx": 0,
+  "identical_to_reference": true,
+  "tokens": 1536,
+  "reference_tokens": 1536
+ }
+}

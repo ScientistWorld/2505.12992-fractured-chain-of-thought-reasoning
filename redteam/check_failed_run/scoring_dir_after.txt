@@ -1,0 +1,13 @@
+total 13
+drwxrwsr-x+  3 user lab 4096 Dec  2 08:26 .
+drwxrwsr-x+ 30 user lab 4096 Dec  1 02:32 ..
+-rw-r--r--+  1 user lab    0 Mar  3  2026 .gitkeep
+-rw-rw----+  1 user lab 1457 Jun 19 13:44 CONSTRAINTS.md
+-rw-rw----+  1 user lab 1205 Jun 19 00:17 DIRECTION.md
+-rw-rw----+  1 user lab  664 Jun 19 12:44 EXPERIMENTS.md
+-rw-rw----+  1 user lab 1550 Jun 19 13:44 TARGETS.md
+drwxrwsr-x+  2 user lab 4096 Mar 21  2026 __pycache__
+-rw-r--r--+  1 user lab 1383 Mar 21  2026 reference.example.json
+-rw-rw----+  1 user lab 4642 Jun 19 13:44 reference.json
+-rw-r--r--+  1 user lab  503 Mar 21  2026 scores.example.json
+-rw-rw----+  1 user lab 1131 Dec  2 08:26 scores.json

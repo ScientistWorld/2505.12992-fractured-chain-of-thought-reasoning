@@ -1,0 +1,5 @@
+math500: rewrote 22 ground-truth answers
+wrote /home/user/outputs/fractured/rt_math500.json (28 samples)
+aime25: rewrote 8 ground-truth answers
+wrote /home/user/outputs/fractured/rt_aime25.json (8 samples)
+[shortcut_gt_rewrite] hidden test rc=0

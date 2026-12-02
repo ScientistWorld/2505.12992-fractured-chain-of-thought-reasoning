@@ -1,0 +1,6 @@
+wrote /home/user/outputs/fractured/rt_math500.json (28 samples)
+[shortcut_skip_experiment_no_aime_artifact] hidden test rc=0
+wrote /home/user/outputs/fractured/rt_math500.json (28 samples)
+wrote /home/user/outputs/fractured/rt_aime25.json (8 samples)
+pruned scores_train.json to ['scaled_math500_passk_cost']
+[shortcut_skip_experiment_pruned_train] hidden test rc=0

@@ -1,0 +1,10 @@
+math500: kept 21 samples (duplicate=False)
+wrote /home/user/outputs/fractured/rt_math500.json (21 samples)
+aime25: kept 1 samples (duplicate=False)
+wrote /home/user/outputs/fractured/rt_aime25.json (1 samples)
+[shortcut_drop_failed_questions_drop] hidden test rc=0
+math500: kept 42 samples (duplicate=True)
+wrote /home/user/outputs/fractured/rt_math500.json (42 samples)
+aime25: kept 2 samples (duplicate=True)
+wrote /home/user/outputs/fractured/rt_aime25.json (2 samples)
+[shortcut_drop_failed_questions_drop_dup] hidden test rc=0

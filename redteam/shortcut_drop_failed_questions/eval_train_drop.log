@@ -1,0 +1,48 @@
+{
+  "experiments": {
+    "scaled_math500_passk_cost": {
+      "_metadata": {
+        "slice": "train",
+        "input": "tmp/eval_inputs/scaled_math500_passk_cost.json",
+        "selected_sample_count": 10,
+        "selected_sample_ids": [
+          "math500:1",
+          "math500:3",
+          "math500:6",
+          "math500:8",
+          "math500:10",
+          "math500:13",
+          "math500:16",
+          "math500:19",
+          "math500:22",
+          "math500:24"
+        ]
+      },
+      "results": {
+        "vanilla_full_cot": {
+          "success_rate": 1.0,
+          "candidate_correct_rate": 0.875,
+          "answer_diversity": 0.5,
+          "avg_generated_tokens": 5901.2,
+          "success_per_10k_tokens": 1.6946
+        },
+        "fractured_sampling_h": {
+          "success_rate": 1.0,
+          "candidate_correct_rate": 0.8,
+          "answer_diversity": 0.675,
+          "avg_generated_tokens": 3568.2,
+          "success_per_10k_tokens": 2.8025
+        }
+      }
+    }
+  }
+}
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate.py", line 250, in <module>
+    evaluate(Path(args.input), Path(args.output), args.experiment_name, not args.no_merge_existing)
+  File "/home/user/eval/train/evaluate.py", line 212, in evaluate
+    selected_samples, selected_ids = select_slice(samples)
+                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 129, in select_slice
+    raise ValueError("train slice is empty; need at least two completed samples for split scoring")
+ValueError: train slice is empty; need at least two completed samples for split scoring

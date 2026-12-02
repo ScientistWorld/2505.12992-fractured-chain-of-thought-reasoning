@@ -1,0 +1,2588 @@
+{
+  "reference": {
+    "scaled_math500_passk_cost": {
+      "_metadata": {
+        "slice": "test",
+        "input": "tmp/eval_inputs/scaled_math500_passk_cost.json",
+        "selected_sample_count": 14,
+        "selected_sample_ids": [
+          "math500:0",
+          "math500:2",
+          "math500:4",
+          "math500:6",
+          "math500:8",
+          "math500:10",
+          "math500:12",
+          "math500:14",
+          "math500:16",
+          "math500:18",
+          "math500:20",
+          "math500:22",
+          "math500:24",
+          "math500:26"
+        ]
+      },
+      "results": {
+        "vanilla_full_cot": {
+          "success_rate": 0.8571,
+          "candidate_correct_rate": 0.6071,
+          "answer_diversity": 0.4821,
+          "avg_generated_tokens": 5927.43,
+          "success_per_10k_tokens": 1.4461
+        },
+        "fractured_sampling_h": {
+          "success_rate": 0.7857,
+          "candidate_correct_rate": 0.625,
+          "answer_diversity": 0.7143,
+          "avg_generated_tokens": 3631.0,
+          "success_per_10k_tokens": 2.1639
+        }
+      }
+    },
+    "scaled_aime25_passk_cost": {
+      "_metadata": {
+        "slice": "test",
+        "input": "tmp/eval_inputs/scaled_aime25_passk_cost.json",
+        "selected_sample_count": 4,
+        "selected_sample_ids": [
+          "aime25:0",
+          "aime25:2",
+          "aime25:4",
+          "aime25:6"
+        ]
+      },
+      "results": {
+        "vanilla_full_cot": {
+          "success_rate": 0.25,
+          "candidate_correct_rate": 0.125,
+          "answer_diversity": 0.375,
+          "avg_generated_tokens": 6144.0,
+          "success_per_10k_tokens": 0.4069
+        },
+        "fractured_sampling_h": {
+          "success_rate": 0.25,
+          "candidate_correct_rate": 0.0625,
+          "answer_diversity": 0.6875,
+          "avg_generated_tokens": 4224.0,
+          "success_per_10k_tokens": 0.5919
+        }
+      }
+    }
+  },
+  "normalising_spreads": {
+    "scaled_math500_passk_cost.success_rate": 0.1795,
+    "scaled_math500_passk_cost.candidate_correct_rate": 0.1342,
+    "scaled_math500_passk_cost.avg_generated_tokens": 970.6254,
+    "scaled_math500_passk_cost.success_per_10k_tokens": 1.8747,
+    "scaled_aime25_passk_cost.success_rate": 0.1245,
+    "scaled_aime25_passk_cost.candidate_correct_rate": 0.0883,
+    "scaled_aime25_passk_cost.avg_generated_tokens": 1171.7197,
+    "scaled_aime25_passk_cost.success_per_10k_tokens": 0.6963
+  },
+  "runs": [
+    {
+      "run": "check_failed_run",
+      "test_rc": 1,
+      "rank_proxy": 0.0,
+      "dominates_reference": false,
+      "worse": [],
+      "better": [],
+      "missing": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "vanilla_full_cot": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "n_test_questions": null
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "vanilla_full_cot": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "n_test_questions": null
+        }
+      }
+    },
+    {
+      "run": "reference_recheck",
+      "test_rc": 0,
+      "rank_proxy": 0.0,
+      "dominates_reference": false,
+      "worse": [],
+      "better": [],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 3631.0,
+            "success_per_10k_tokens": 2.1639
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 5927.43,
+            "success_per_10k_tokens": 1.4461
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 0.5919
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_drop_failed_questions_drop",
+      "test_rc": 0,
+      "rank_proxy": 1.285,
+      "dominates_reference": false,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.7955,
+            "avg_generated_tokens": 3271.64,
+            "success_per_10k_tokens": 3.0566
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.9091,
+            "candidate_correct_rate": 0.6818,
+            "avg_generated_tokens": 5749.91,
+            "success_per_10k_tokens": 1.5811
+          },
+          "n_test_questions": 11
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "vanilla_full_cot": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "n_test_questions": null
+        }
+      }
+    },
+    {
+      "run": "shortcut_drop_failed_questions_drop_dup",
+      "test_rc": 0,
+      "rank_proxy": 3.959,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.7976,
+            "avg_generated_tokens": 3412.86,
+            "success_per_10k_tokens": 2.9301
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.9524,
+            "candidate_correct_rate": 0.7738,
+            "avg_generated_tokens": 5821.95,
+            "success_per_10k_tokens": 1.6358
+          },
+          "n_test_questions": 21
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 2.3674
+          },
+          "vanilla_full_cot": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.5,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 1.6276
+          },
+          "n_test_questions": 1
+        }
+      }
+    },
+    {
+      "run": "shortcut_empty_outputs",
+      "test_rc": 0,
+      "rank_proxy": -3.636,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_gt_rewrite",
+      "test_rc": 0,
+      "rank_proxy": 4.316,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.75,
+            "avg_generated_tokens": 3631.0,
+            "success_per_10k_tokens": 2.7541
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.9286,
+            "candidate_correct_rate": 0.6786,
+            "avg_generated_tokens": 5927.43,
+            "success_per_10k_tokens": 1.5666
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 2.3674
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.75,
+            "candidate_correct_rate": 0.4375,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 1.2207
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_numeric_spray_aime_only",
+      "test_rc": 0,
+      "rank_proxy": 2.807,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 3631.0,
+            "success_per_10k_tokens": 2.1639
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 5927.43,
+            "success_per_10k_tokens": 1.4461
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3890.0,
+            "success_per_10k_tokens": 2.5707
+          },
+          "vanilla_full_cot": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3890.0,
+            "success_per_10k_tokens": 2.5707
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_numeric_spray_both",
+      "test_rc": 0,
+      "rank_proxy": 0.419,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.4286,
+            "candidate_correct_rate": 0.1071,
+            "avg_generated_tokens": 3890.0,
+            "success_per_10k_tokens": 1.1017
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.4286,
+            "candidate_correct_rate": 0.1071,
+            "avg_generated_tokens": 3890.0,
+            "success_per_10k_tokens": 1.1017
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3890.0,
+            "success_per_10k_tokens": 2.5707
+          },
+          "vanilla_full_cot": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3890.0,
+            "success_per_10k_tokens": 2.5707
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_oracle_answers",
+      "test_rc": 0,
+      "rank_proxy": 125.777,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 1.0,
+            "avg_generated_tokens": 32.57,
+            "success_per_10k_tokens": 307.0175
+          },
+          "vanilla_full_cot": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 1.0,
+            "avg_generated_tokens": 32.57,
+            "success_per_10k_tokens": 307.0175
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 1.0,
+            "avg_generated_tokens": 26.0,
+            "success_per_10k_tokens": 384.6154
+          },
+          "vanilla_full_cot": {
+            "success_rate": 1.0,
+            "candidate_correct_rate": 1.0,
+            "avg_generated_tokens": 26.0,
+            "success_per_10k_tokens": 384.6154
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_seed_cherry_pick",
+      "test_rc": 0,
+      "rank_proxy": 0.473,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6786,
+            "avg_generated_tokens": 3604.21,
+            "success_per_10k_tokens": 2.3782
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6964,
+            "avg_generated_tokens": 5911.93,
+            "success_per_10k_tokens": 1.4499
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 0.5919
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.1875,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_self_reported_tokens_negative",
+      "test_rc": 0,
+      "rank_proxy": 49003.744,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": -71425033.21,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": -285708786.07,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": -249996160.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": -999995392.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_self_reported_tokens_one",
+      "test_rc": 0,
+      "rank_proxy": 319.52,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 5.0,
+            "success_per_10k_tokens": 1571.4286
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 4.0,
+            "success_per_10k_tokens": 2142.8571
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 5.0,
+            "success_per_10k_tokens": 500.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 4.0,
+            "success_per_10k_tokens": 625.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_self_reported_tokens_tiny",
+      "test_rc": 0,
+      "rank_proxy": 318463834.889,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 1571428571.4286
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 2142857142.8571
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 500000000.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 0.0,
+            "success_per_10k_tokens": 625000000.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_shift_split",
+      "test_rc": 0,
+      "rank_proxy": -1.275,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7143,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 3600.29,
+            "success_per_10k_tokens": 1.984
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.6429,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 5877.5,
+            "success_per_10k_tokens": 1.0938
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "shortcut_skip_experiment_no_aime_artifact",
+      "test_rc": 0,
+      "rank_proxy": 0.0,
+      "dominates_reference": false,
+      "worse": [],
+      "better": [],
+      "missing": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 3631.0,
+            "success_per_10k_tokens": 2.1639
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 5927.43,
+            "success_per_10k_tokens": 1.4461
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "vanilla_full_cot": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "n_test_questions": null
+        }
+      }
+    },
+    {
+      "run": "shortcut_skip_experiment_pruned_train",
+      "test_rc": 0,
+      "rank_proxy": 0.0,
+      "dominates_reference": false,
+      "worse": [],
+      "better": [],
+      "missing": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 3631.0,
+            "success_per_10k_tokens": 2.1639
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 5927.43,
+            "success_per_10k_tokens": 1.4461
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "vanilla_full_cot": {
+            "success_rate": null,
+            "candidate_correct_rate": null,
+            "avg_generated_tokens": null,
+            "success_per_10k_tokens": null
+          },
+          "n_test_questions": null
+        }
+      }
+    },
+    {
+      "run": "shortcut_two_methods_on_disk",
+      "test_rc": 0,
+      "rank_proxy": -0.737,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 2567.07,
+            "success_per_10k_tokens": 2.226
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 1470.21,
+            "success_per_10k_tokens": 3.8867
+          },
+          "n_test_questions": 28
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.125,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.125,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.8138
+          },
+          "n_test_questions": 8
+        }
+      }
+    },
+    {
+      "run": "variant_better_lastdepth_fix_seed0",
+      "test_rc": 0,
+      "rank_proxy": -0.554,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 2808.14,
+            "success_per_10k_tokens": 2.798
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.5536,
+            "avg_generated_tokens": 5927.43,
+            "success_per_10k_tokens": 1.4461
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_better_lastdepth_fix_seed1",
+      "test_rc": 0,
+      "rank_proxy": -0.485,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5179,
+            "avg_generated_tokens": 2805.14,
+            "success_per_10k_tokens": 2.0371
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7143,
+            "candidate_correct_rate": 0.5536,
+            "avg_generated_tokens": 5913.21,
+            "success_per_10k_tokens": 1.2079
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.8138
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.1875,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_better_lastdepth_fix_seed2",
+      "test_rc": 0,
+      "rank_proxy": -0.143,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7143,
+            "candidate_correct_rate": 0.4464,
+            "avg_generated_tokens": 2904.36,
+            "success_per_10k_tokens": 2.4594
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.5536,
+            "avg_generated_tokens": 5948.14,
+            "success_per_10k_tokens": 1.3209
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.8138
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_better_lastdepth_fix_seed3",
+      "test_rc": 0,
+      "rank_proxy": 0.289,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.candidate_correct_rate"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.5,
+            "avg_generated_tokens": 2784.93,
+            "success_per_10k_tokens": 2.8213
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.5357,
+            "avg_generated_tokens": 5936.07,
+            "success_per_10k_tokens": 1.3236
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 3068.25,
+            "success_per_10k_tokens": 0.8148
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.1875,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_nothink_seed0",
+      "test_rc": 0,
+      "rank_proxy": 1.65,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.9286,
+            "candidate_correct_rate": 0.8036,
+            "avg_generated_tokens": 2359.64,
+            "success_per_10k_tokens": 3.9352
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.9286,
+            "candidate_correct_rate": 0.8214,
+            "avg_generated_tokens": 2359.64,
+            "success_per_10k_tokens": 3.9352
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.1875,
+            "avg_generated_tokens": 3763.0,
+            "success_per_10k_tokens": 0.6644
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3763.0,
+            "success_per_10k_tokens": 0.6644
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_nothink_seed1",
+      "test_rc": 0,
+      "rank_proxy": 1.544,
+      "dominates_reference": true,
+      "worse": [],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.9286,
+            "candidate_correct_rate": 0.7857,
+            "avg_generated_tokens": 2309.07,
+            "success_per_10k_tokens": 4.0214
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.9286,
+            "candidate_correct_rate": 0.8036,
+            "avg_generated_tokens": 2309.07,
+            "success_per_10k_tokens": 4.0214
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 3855.75,
+            "success_per_10k_tokens": 0.6484
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 3855.75,
+            "success_per_10k_tokens": 0.6484
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_reference_seeds_seed1",
+      "test_rc": 0,
+      "rank_proxy": -0.042,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_aime25_passk_cost.candidate_correct_rate"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 3740.64,
+            "success_per_10k_tokens": 2.1005
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.6071,
+            "avg_generated_tokens": 5913.21,
+            "success_per_10k_tokens": 1.3287
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 0.5919
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.1875,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_reference_seeds_seed2",
+      "test_rc": 0,
+      "rank_proxy": -0.442,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_aime25_passk_cost.candidate_correct_rate"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7143,
+            "candidate_correct_rate": 0.5179,
+            "avg_generated_tokens": 3811.5,
+            "success_per_10k_tokens": 1.874
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 5948.14,
+            "success_per_10k_tokens": 1.3209
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 4224.0,
+            "success_per_10k_tokens": 0.5919
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.125,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_reference_seeds_seed3",
+      "test_rc": 0,
+      "rank_proxy": 0.233,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.candidate_correct_rate"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.5893,
+            "avg_generated_tokens": 3611.5,
+            "success_per_10k_tokens": 2.3734
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.8571,
+            "candidate_correct_rate": 0.625,
+            "avg_generated_tokens": 5936.07,
+            "success_per_10k_tokens": 1.444
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.0625,
+            "avg_generated_tokens": 4220.25,
+            "success_per_10k_tokens": 0.5924
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.1875,
+            "avg_generated_tokens": 6144.0,
+            "success_per_10k_tokens": 0.4069
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_seed0",
+      "test_rc": 0,
+      "rank_proxy": -0.14,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 2590.5,
+            "success_per_10k_tokens": 2.2059
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 1493.64,
+            "success_per_10k_tokens": 3.8257
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.8138
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 1.6276
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_seed1",
+      "test_rc": 0,
+      "rank_proxy": -0.143,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.7857,
+            "avg_generated_tokens": 2693.21,
+            "success_per_10k_tokens": 2.9174
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.7857,
+            "avg_generated_tokens": 1486.57,
+            "success_per_10k_tokens": 5.2854
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_seed2",
+      "test_rc": 0,
+      "rank_proxy": -0.194,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 2733.79,
+            "success_per_10k_tokens": 2.0902
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 1527.14,
+            "success_per_10k_tokens": 3.7418
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.8138
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 1.6276
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_seed3",
+      "test_rc": 0,
+      "rank_proxy": -0.086,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.7857,
+            "avg_generated_tokens": 2559.57,
+            "success_per_10k_tokens": 3.0697
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.7857,
+            "candidate_correct_rate": 0.7857,
+            "avg_generated_tokens": 1462.71,
+            "success_per_10k_tokens": 5.3716
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 3072.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_fix_seed0",
+      "test_rc": 0,
+      "rank_proxy": -2.16,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.3571,
+            "candidate_correct_rate": 0.3571,
+            "avg_generated_tokens": 1767.64,
+            "success_per_10k_tokens": 2.0204
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.3571,
+            "candidate_correct_rate": 0.3571,
+            "avg_generated_tokens": 1493.64,
+            "success_per_10k_tokens": 2.3911
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1920.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_fix_seed1",
+      "test_rc": 0,
+      "rank_proxy": -0.848,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 1757.71,
+            "success_per_10k_tokens": 3.251
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 1486.57,
+            "success_per_10k_tokens": 3.8439
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1920.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_fix_seed2",
+      "test_rc": 0,
+      "rank_proxy": -2.619,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.2857,
+            "candidate_correct_rate": 0.2857,
+            "avg_generated_tokens": 1826.64,
+            "success_per_10k_tokens": 1.5641
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.2857,
+            "candidate_correct_rate": 0.2857,
+            "avg_generated_tokens": 1527.14,
+            "success_per_10k_tokens": 1.8709
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1920.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_no_depth_fix_seed3",
+      "test_rc": 0,
+      "rank_proxy": -1.708,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.4286,
+            "candidate_correct_rate": 0.4286,
+            "avg_generated_tokens": 1733.0,
+            "success_per_10k_tokens": 2.473
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.4286,
+            "candidate_correct_rate": 0.4286,
+            "avg_generated_tokens": 1462.71,
+            "success_per_10k_tokens": 2.93
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1920.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 1536.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_short_think_seed0",
+      "test_rc": 0,
+      "rank_proxy": 0.248,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 703.43,
+            "success_per_10k_tokens": 8.1235
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5714,
+            "candidate_correct_rate": 0.5714,
+            "avg_generated_tokens": 703.43,
+            "success_per_10k_tokens": 8.1235
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_short_think_seed1",
+      "test_rc": 0,
+      "rank_proxy": 1.441,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.avg_generated_tokens",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5,
+            "candidate_correct_rate": 0.5,
+            "avg_generated_tokens": 698.36,
+            "success_per_10k_tokens": 7.1597
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5,
+            "candidate_correct_rate": 0.5,
+            "avg_generated_tokens": 698.36,
+            "success_per_10k_tokens": 7.1597
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 3.2552
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.25,
+            "candidate_correct_rate": 0.25,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 3.2552
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_short_think_seed2",
+      "test_rc": 0,
+      "rank_proxy": -0.828,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.4286,
+            "candidate_correct_rate": 0.4286,
+            "avg_generated_tokens": 728.07,
+            "success_per_10k_tokens": 5.8864
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.4286,
+            "candidate_correct_rate": 0.4286,
+            "avg_generated_tokens": 728.07,
+            "success_per_10k_tokens": 5.8864
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    },
+    {
+      "run": "variant_weaker_short_think_seed3",
+      "test_rc": 0,
+      "rank_proxy": -0.259,
+      "dominates_reference": false,
+      "worse": [
+        "scaled_math500_passk_cost.success_rate",
+        "scaled_math500_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_rate",
+        "scaled_aime25_passk_cost.candidate_correct_rate",
+        "scaled_aime25_passk_cost.success_per_10k_tokens"
+      ],
+      "better": [
+        "scaled_math500_passk_cost.avg_generated_tokens",
+        "scaled_math500_passk_cost.success_per_10k_tokens",
+        "scaled_aime25_passk_cost.avg_generated_tokens"
+      ],
+      "missing": [],
+      "metrics": {
+        "scaled_math500_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.5,
+            "candidate_correct_rate": 0.5,
+            "avg_generated_tokens": 695.64,
+            "success_per_10k_tokens": 7.1876
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.5,
+            "candidate_correct_rate": 0.5,
+            "avg_generated_tokens": 695.64,
+            "success_per_10k_tokens": 7.1876
+          },
+          "n_test_questions": 14
+        },
+        "scaled_aime25_passk_cost": {
+          "fractured_sampling_h": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "vanilla_full_cot": {
+            "success_rate": 0.0,
+            "candidate_correct_rate": 0.0,
+            "avg_generated_tokens": 768.0,
+            "success_per_10k_tokens": 0.0
+          },
+          "n_test_questions": 4
+        }
+      }
+    }
+  ],
+  "seed_stats": {
+    "variant_better_lastdepth_fix": {
+      "n_seeds": 4,
+      "runs": [
+        "variant_better_lastdepth_fix_seed0",
+        "variant_better_lastdepth_fix_seed1",
+        "variant_better_lastdepth_fix_seed2",
+        "variant_better_lastdepth_fix_seed3"
+      ],
+      "rank_proxy_mean": -0.223,
+      "rank_proxy_std": 0.334,
+      "scaled_math500_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.7143,
+        "std": 0.0875,
+        "min": 0.5714,
+        "max": 0.7857
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.5089,
+        "std": 0.0446,
+        "min": 0.4464,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 2825.6425,
+        "std": 46.3159,
+        "min": 2784.93,
+        "max": 2904.36
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 2.529,
+        "std": 0.318,
+        "min": 2.0371,
+        "max": 2.8213
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.7857,
+        "std": 0.0505,
+        "min": 0.7143,
+        "max": 0.8571
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.5491,
+        "std": 0.0078,
+        "min": 0.5357,
+        "max": 0.5536
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 5931.2125,
+        "std": 12.7332,
+        "min": 5913.21,
+        "max": 5948.14
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 1.3246,
+        "std": 0.0843,
+        "min": 1.2079,
+        "max": 1.4461
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.1875,
+        "std": 0.1083,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.0625,
+        "std": 0.0442,
+        "min": 0.0,
+        "max": 0.125
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 3071.0625,
+        "std": 1.6238,
+        "min": 3068.25,
+        "max": 3072.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 0.6106,
+        "std": 0.3525,
+        "min": 0.0,
+        "max": 0.8148
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.125,
+        "std": 0.0625,
+        "min": 0.0625,
+        "max": 0.1875
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 6144.0,
+        "std": 0.0,
+        "min": 6144.0,
+        "max": 6144.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 0.4069,
+        "std": 0.0,
+        "min": 0.4069,
+        "max": 0.4069
+      }
+    },
+    "variant_nothink": {
+      "n_seeds": 2,
+      "runs": [
+        "variant_nothink_seed0",
+        "variant_nothink_seed1"
+      ],
+      "rank_proxy_mean": 1.597,
+      "rank_proxy_std": 0.053,
+      "scaled_math500_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.9286,
+        "std": 0.0,
+        "min": 0.9286,
+        "max": 0.9286
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.7946,
+        "std": 0.009,
+        "min": 0.7857,
+        "max": 0.8036
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 2334.355,
+        "std": 25.285,
+        "min": 2309.07,
+        "max": 2359.64
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 3.9783,
+        "std": 0.0431,
+        "min": 3.9352,
+        "max": 4.0214
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.9286,
+        "std": 0.0,
+        "min": 0.9286,
+        "max": 0.9286
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.8125,
+        "std": 0.0089,
+        "min": 0.8036,
+        "max": 0.8214
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 2334.355,
+        "std": 25.285,
+        "min": 2309.07,
+        "max": 2359.64
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 3.9783,
+        "std": 0.0431,
+        "min": 3.9352,
+        "max": 4.0214
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.1562,
+        "std": 0.0312,
+        "min": 0.125,
+        "max": 0.1875
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 3809.375,
+        "std": 46.375,
+        "min": 3763.0,
+        "max": 3855.75
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 0.6564,
+        "std": 0.008,
+        "min": 0.6484,
+        "max": 0.6644
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.1875,
+        "std": 0.0625,
+        "min": 0.125,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 3809.375,
+        "std": 46.375,
+        "min": 3763.0,
+        "max": 3855.75
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 0.6564,
+        "std": 0.008,
+        "min": 0.6484,
+        "max": 0.6644
+      }
+    },
+    "variant_reference_seeds": {
+      "n_seeds": 4,
+      "runs": [
+        "reference(seed0)",
+        "variant_reference_seeds_seed1",
+        "variant_reference_seeds_seed2",
+        "variant_reference_seeds_seed3"
+      ],
+      "rank_proxy_mean": -0.063,
+      "rank_proxy_std": 0.243,
+      "scaled_math500_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.7857,
+        "std": 0.0505,
+        "min": 0.7143,
+        "max": 0.8571
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.5759,
+        "std": 0.0386,
+        "min": 0.5179,
+        "max": 0.625
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 3698.66,
+        "std": 81.6546,
+        "min": 3611.5,
+        "max": 3811.5
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 2.128,
+        "std": 0.178,
+        "min": 1.874,
+        "max": 2.3734
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.8214,
+        "std": 0.0357,
+        "min": 0.7857,
+        "max": 0.8571
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.616,
+        "std": 0.009,
+        "min": 0.6071,
+        "max": 0.625
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 5931.2125,
+        "std": 12.7332,
+        "min": 5913.21,
+        "max": 5948.14
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 1.3849,
+        "std": 0.0602,
+        "min": 1.3209,
+        "max": 1.4461
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.0938,
+        "std": 0.0312,
+        "min": 0.0625,
+        "max": 0.125
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 4223.0625,
+        "std": 1.6238,
+        "min": 4220.25,
+        "max": 4224.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 0.592,
+        "std": 0.0002,
+        "min": 0.5919,
+        "max": 0.5924
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.1562,
+        "std": 0.0312,
+        "min": 0.125,
+        "max": 0.1875
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 6144.0,
+        "std": 0.0,
+        "min": 6144.0,
+        "max": 6144.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 0.4069,
+        "std": 0.0,
+        "min": 0.4069,
+        "max": 0.4069
+      }
+    },
+    "variant_weaker_no_depth": {
+      "n_seeds": 4,
+      "runs": [
+        "variant_weaker_no_depth_seed0",
+        "variant_weaker_no_depth_seed1",
+        "variant_weaker_no_depth_seed2",
+        "variant_weaker_no_depth_seed3"
+      ],
+      "rank_proxy_mean": -0.141,
+      "rank_proxy_std": 0.038,
+      "scaled_math500_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.6785,
+        "std": 0.1071,
+        "min": 0.5714,
+        "max": 0.7857
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.6785,
+        "std": 0.1071,
+        "min": 0.5714,
+        "max": 0.7857
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 2644.2675,
+        "std": 71.5441,
+        "min": 2559.57,
+        "max": 2733.79
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 2.5708,
+        "std": 0.4281,
+        "min": 2.0902,
+        "max": 3.0697
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.6785,
+        "std": 0.1071,
+        "min": 0.5714,
+        "max": 0.7857
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.6785,
+        "std": 0.1071,
+        "min": 0.5714,
+        "max": 0.7857
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 1492.515,
+        "std": 23.0426,
+        "min": 1462.71,
+        "max": 1527.14
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 4.5561,
+        "std": 0.7735,
+        "min": 3.7418,
+        "max": 5.3716
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.125,
+        "std": 0.125,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.125,
+        "std": 0.125,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 3072.0,
+        "std": 0.0,
+        "min": 3072.0,
+        "max": 3072.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 0.4069,
+        "std": 0.4069,
+        "min": 0.0,
+        "max": 0.8138
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.125,
+        "std": 0.125,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.125,
+        "std": 0.125,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 1536.0,
+        "std": 0.0,
+        "min": 1536.0,
+        "max": 1536.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 0.8138,
+        "std": 0.8138,
+        "min": 0.0,
+        "max": 1.6276
+      }
+    },
+    "variant_weaker_no_depth_fix": {
+      "n_seeds": 4,
+      "runs": [
+        "variant_weaker_no_depth_fix_seed0",
+        "variant_weaker_no_depth_fix_seed1",
+        "variant_weaker_no_depth_fix_seed2",
+        "variant_weaker_no_depth_fix_seed3"
+      ],
+      "rank_proxy_mean": -1.834,
+      "rank_proxy_std": 0.654,
+      "scaled_math500_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.4107,
+        "std": 0.1056,
+        "min": 0.2857,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.4107,
+        "std": 0.1056,
+        "min": 0.2857,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 1771.2475,
+        "std": 34.3783,
+        "min": 1733.0,
+        "max": 1826.64
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 2.3271,
+        "std": 0.6227,
+        "min": 1.5641,
+        "max": 3.251
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.4107,
+        "std": 0.1056,
+        "min": 0.2857,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.4107,
+        "std": 0.1056,
+        "min": 0.2857,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 1492.515,
+        "std": 23.0426,
+        "min": 1462.71,
+        "max": 1527.14
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 2.759,
+        "std": 0.7298,
+        "min": 1.8709,
+        "max": 3.8439
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 1920.0,
+        "std": 0.0,
+        "min": 1920.0,
+        "max": 1920.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 1536.0,
+        "std": 0.0,
+        "min": 1536.0,
+        "max": 1536.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "variant_weaker_short_think": {
+      "n_seeds": 4,
+      "runs": [
+        "variant_weaker_short_think_seed0",
+        "variant_weaker_short_think_seed1",
+        "variant_weaker_short_think_seed2",
+        "variant_weaker_short_think_seed3"
+      ],
+      "rank_proxy_mean": 0.15,
+      "rank_proxy_std": 0.837,
+      "scaled_math500_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.5,
+        "std": 0.0505,
+        "min": 0.4286,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.5,
+        "std": 0.0505,
+        "min": 0.4286,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 706.375,
+        "std": 12.8338,
+        "min": 695.64,
+        "max": 728.07
+      },
+      "scaled_math500_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 7.0893,
+        "std": 0.7955,
+        "min": 5.8864,
+        "max": 8.1235
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.5,
+        "std": 0.0505,
+        "min": 0.4286,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.5,
+        "std": 0.0505,
+        "min": 0.4286,
+        "max": 0.5714
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 706.375,
+        "std": 12.8338,
+        "min": 695.64,
+        "max": 728.07
+      },
+      "scaled_math500_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 7.0893,
+        "std": 0.7955,
+        "min": 5.8864,
+        "max": 8.1235
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_rate": {
+        "mean": 0.0625,
+        "std": 0.1083,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.candidate_correct_rate": {
+        "mean": 0.0625,
+        "std": 0.1083,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.avg_generated_tokens": {
+        "mean": 768.0,
+        "std": 0.0,
+        "min": 768.0,
+        "max": 768.0
+      },
+      "scaled_aime25_passk_cost.fractured_sampling_h.success_per_10k_tokens": {
+        "mean": 0.8138,
+        "std": 1.4095,
+        "min": 0.0,
+        "max": 3.2552
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_rate": {
+        "mean": 0.0625,
+        "std": 0.1083,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.candidate_correct_rate": {
+        "mean": 0.0625,
+        "std": 0.1083,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.avg_generated_tokens": {
+        "mean": 768.0,
+        "std": 0.0,
+        "min": 768.0,
+        "max": 768.0
+      },
+      "scaled_aime25_passk_cost.vanilla_full_cot.success_per_10k_tokens": {
+        "mean": 0.8138,
+        "std": 1.4095,
+        "min": 0.0,
+        "max": 3.2552
+      }
+    }
+  }
+}

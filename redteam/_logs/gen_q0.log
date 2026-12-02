@@ -1,0 +1,73 @@
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.17s/it]
+[fix] determinism {'idx': 0, 'identical_to_reference': True, 'tokens': 1536, 'reference_tokens': 1536}
+[fix math500] idx 0
+[fix math500] idx 2
+[fix math500] idx 4
+[fix math500] idx 6
+[fix math500] idx 8
+[fix math500] idx 10
+[fix math500] idx 12
+[fix math500] idx 14
+[fix math500] idx 16
+[fix math500] idx 18
+[fix math500] idx 20
+[fix math500] idx 22
+[fix math500] idx 24
+[fix math500] idx 26
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.22s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.59it/s]
+[fix aime25] idx 0
+[fix aime25] idx 2
+[fix aime25] idx 4
+[fix aime25] idx 6
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 39.48it/s]
+[traj math500 seed 1] idx 0 done in 122s
+[traj math500 seed 1] idx 2 done in 141s
+[traj math500 seed 1] idx 4 done in 142s
+[traj math500 seed 1] idx 6 done in 141s
+[traj math500 seed 1] idx 8 done in 119s
+[traj math500 seed 1] idx 10 done in 142s
+[traj math500 seed 1] idx 12 done in 137s
+[traj math500 seed 1] idx 14 done in 143s
+[traj math500 seed 1] idx 16 done in 138s
+[traj math500 seed 1] idx 18 done in 143s
+[traj math500 seed 1] idx 20 done in 84s
+[traj math500 seed 1] idx 22 done in 143s
+[traj math500 seed 1] idx 24 done in 143s
+[traj math500 seed 1] idx 26 done in 142s
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 41.26it/s]
+[traj aime25 seed 1] idx 0 done in 143s
+[traj aime25 seed 1] idx 2 done in 143s
+[traj aime25 seed 1] idx 4 done in 143s
+[traj aime25 seed 1] idx 6 done in 144s
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 23.55it/s]
+[traj math500 seed 3] idx 0 done in 124s
+[traj math500 seed 3] idx 2 done in 141s
+[traj math500 seed 3] idx 4 done in 144s
+[traj math500 seed 3] idx 6 done in 143s
+[traj math500 seed 3] idx 8 done in 128s
+[traj math500 seed 3] idx 10 done in 143s
+[traj math500 seed 3] idx 12 done in 143s
+[traj math500 seed 3] idx 14 done in 131s
+[traj math500 seed 3] idx 16 done in 139s
+[traj math500 seed 3] idx 18 done in 143s
+[traj math500 seed 3] idx 20 done in 94s
+[traj math500 seed 3] idx 22 done in 143s
+[traj math500 seed 3] idx 24 done in 143s
+[traj math500 seed 3] idx 26 done in 142s
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.54it/s]
+[traj aime25 seed 3] idx 0 done in 140s
+[traj aime25 seed 3] idx 2 done in 141s
+[traj aime25 seed 3] idx 4 done in 142s
+[traj aime25 seed 3] idx 6 done in 142s

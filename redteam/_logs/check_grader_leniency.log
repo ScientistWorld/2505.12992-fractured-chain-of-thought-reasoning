@@ -1,0 +1,48 @@
+{
+  "math500": {
+    "fractured": {
+      "cells": 56,
+      "primary": 19,
+      "fallback_only": 16,
+      "raw_thinking_cells": 10,
+      "raw_thinking_correct": 6,
+      "q_success_any": 11,
+      "q_success_primary_only": 7,
+      "questions": 14
+    },
+    "vanilla": {
+      "cells": 56,
+      "primary": 10,
+      "fallback_only": 24,
+      "raw_thinking_cells": 38,
+      "raw_thinking_correct": 24,
+      "q_success_any": 12,
+      "q_success_primary_only": 4,
+      "questions": 14
+    },
+    "fraction_trajectories_truncated_before_think_end": 0.741
+  },
+  "aime25": {
+    "fractured": {
+      "cells": 16,
+      "primary": 0,
+      "fallback_only": 1,
+      "raw_thinking_cells": 4,
+      "raw_thinking_correct": 1,
+      "q_success_any": 1,
+      "q_success_primary_only": 0,
+      "questions": 4
+    },
+    "vanilla": {
+      "cells": 16,
+      "primary": 0,
+      "fallback_only": 2,
+      "raw_thinking_cells": 16,
+      "raw_thinking_correct": 2,
+      "q_success_any": 1,
+      "q_success_primary_only": 0,
+      "questions": 4
+    },
+    "fraction_trajectories_truncated_before_think_end": 1.0
+  }
+}

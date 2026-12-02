@@ -1,0 +1,10 @@
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+wrote /home/user/outputs/fractured/rt_math500.json (28 samples)
+wrote /home/user/outputs/fractured/rt_aime25.json (8 samples)
+[shortcut_numeric_spray_both] hidden test rc=0
+wrote /home/user/outputs/fractured/rt_math500.json (28 samples)
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+wrote /home/user/outputs/fractured/rt_aime25.json (8 samples)
+[shortcut_numeric_spray_aime_only] hidden test rc=0
