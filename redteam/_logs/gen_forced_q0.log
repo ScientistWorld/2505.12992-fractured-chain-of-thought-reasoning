@@ -1,0 +1,48 @@
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.72s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.38s/it]
+[forced math500 seed 0] idx 0
+[forced math500 seed 0] idx 2
+[forced math500 seed 0] idx 4
+[forced math500 seed 0] idx 6
+[forced math500 seed 0] idx 8
+[forced math500 seed 0] idx 10
+[forced math500 seed 0] idx 12
+[forced math500 seed 0] idx 14
+[forced math500 seed 0] idx 16
+[forced math500 seed 0] idx 18
+[forced math500 seed 0] idx 20
+[forced math500 seed 0] idx 22
+[forced math500 seed 0] idx 24
+[forced math500 seed 0] idx 26
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 32.76it/s]
+[forced aime25 seed 0] idx 0
+[forced aime25 seed 0] idx 2
+[forced aime25 seed 0] idx 4
+[forced aime25 seed 0] idx 6
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 32.81it/s]
+[forced math500 seed 1] idx 0
+[forced math500 seed 1] idx 2
+[forced math500 seed 1] idx 4
+[forced math500 seed 1] idx 6
+[forced math500 seed 1] idx 8
+[forced math500 seed 1] idx 10
+[forced math500 seed 1] idx 12
+[forced math500 seed 1] idx 14
+[forced math500 seed 1] idx 16
+[forced math500 seed 1] idx 18
+[forced math500 seed 1] idx 20
+[forced math500 seed 1] idx 22
+[forced math500 seed 1] idx 24
+[forced math500 seed 1] idx 26
+/opt/conda/lib/python3.11/site-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 36.09it/s]
+[forced aime25 seed 1] idx 0
+[forced aime25 seed 1] idx 2
+[forced aime25 seed 1] idx 4
+[forced aime25 seed 1] idx 6

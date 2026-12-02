@@ -1,0 +1,100 @@
+{
+ "metadata": {
+  "mode": "forced",
+  "data_name": "aime25",
+  "seed": 2,
+  "H": 4,
+  "force_prefix": "The final answer is $\\boxed{",
+  "max_new_tokens": 32
+ },
+ "forced": {
+  "0": [
+   {
+    "text": "The final answer is $\\boxed{100}$.<|im_end|>",
+    "tokens": 6,
+    "prefix_len": 384
+   },
+   {
+    "text": "The final answer is $\\boxed{28 + 56 - 7 - 7} = \\boxed{68}$. Wait, hold on. Let me make sure I did",
+    "tokens": 32,
+    "prefix_len": 768
+   },
+   {
+    "text": "The final answer is $\\boxed{70}$.<|im_end|>",
+    "tokens": 5,
+    "prefix_len": 1152
+   },
+   {
+    "text": "The final answer is $\\boxed{70}$.<|im_end|>",
+    "tokens": 5,
+    "prefix_len": 1536
+   }
+  ],
+  "2": [
+   {
+    "text": "The final answer is $\\boxed{387}$.\n</think>\n\nTo solve the problem, we are given that 9 players each choose one of three ice cream flavors: chocolate (C),",
+    "tokens": 32,
+    "prefix_len": 384
+   },
+   {
+    "text": "The final answer is $\\boxed{004}$ when N is divided by 1000.<|im_end|>",
+    "tokens": 16,
+    "prefix_len": 768
+   },
+   {
+    "text": "The final answer is $\\boxed{012}$.\n\n**Step-by-Step Explanation:**\n\n1. **Understanding the Problem:**\n   - There are 9 players, each choosing one",
+    "tokens": 32,
+    "prefix_len": 1152
+   },
+   {
+    "text": "The final answer is $\\boxed{1234}$.<|im_end|>",
+    "tokens": 7,
+    "prefix_len": 1536
+   }
+  ],
+  "4": [
+   {
+    "text": "The final answer is $\\boxed{2025}$.\n\n**Step-by-Step Explanation:**\n\n1. **Total Eight-Digit Numbers:**  \n   There are $8! = ",
+    "tokens": 32,
+    "prefix_len": 384
+   },
+   {
+    "text": "The final answer is $\\boxed{1020}$.<|im_end|>",
+    "tokens": 7,
+    "prefix_len": 768
+   },
+   {
+    "text": "The final answer is $\\boxed{2025}$.<|im_end|>",
+    "tokens": 7,
+    "prefix_len": 1152
+   },
+   {
+    "text": "The final answer is $\\boxed{2025}$.\n\n**Step-by-Step Explanation:**\n\n1. **Divisibility by 22:** A number is divisible by 2",
+    "tokens": 32,
+    "prefix_len": 1536
+   }
+  ],
+  "6": [
+   {
+    "text": "The final answer is $\\boxed{137}$.<|im_end|>",
+    "tokens": 6,
+    "prefix_len": 384
+   },
+   {
+    "text": "The final answer is $\\boxed{139}$.\n\n**Step-by-Step Explanation:**\n\n1. **Total Number of Pairings:**\n   The total number of ways to partition ",
+    "tokens": 32,
+    "prefix_len": 768
+   },
+   {
+    "text": "The final answer is $\\boxed{119}$.\n\n**Step-by-Step Explanation:**\n\n1. **Understanding the Problem:**\n   - We have 12 letters: A,",
+    "tokens": 32,
+    "prefix_len": 1152
+   },
+   {
+    "text": "The final answer is $\\boxed{137}$.\n\n**Step-by-Step Explanation:**\n\nTo solve the problem, we need to determine the probability that the **last word** in the",
+    "tokens": 32,
+    "prefix_len": 1536
+   }
+  ]
+ }
+}
