@@ -23,11 +23,26 @@ done
 
 if [[ "${SKIP_GEN:-0}" != 1 ]]; then
   python -c "import vllm, torch; print('vllm', vllm.__version__, 'torch', torch.__version__, 'gpus', torch.cuda.device_count())" || exit 1
-  NGPU=$(python -c "import torch; print(min(2, torch.cuda.device_count()))")
-  echo "generating on ${NGPU} GPU slot(s)"
+  # Use the (up to two) visible GPUs with the most free memory: the container can
+  # see more GPUs than this job was given.
+  DEVS=($(python - <<'PY'
+import os, torch
+vis = [d for d in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if d.strip()]
+free = []
+for i in range(torch.cuda.device_count()):
+    f, t = torch.cuda.mem_get_info(i)
+    free.append((round(f / t, 2), i))
+free.sort(key=lambda x: (-x[0], x[1]))
+print("free fractions:", free, file=__import__("sys").stderr)
+pick = [i for fr, i in free if fr > 0.85][:2] or [free[0][1]]
+print(" ".join(vis[i] if vis else str(i) for i in pick))
+PY
+))
+  NGPU=${#DEVS[@]}
+  echo "generating on ${NGPU} GPU slot(s): ${DEVS[*]}"
   pids=()
   for ((s = 0; s < NGPU; s++)); do
-    python data/build_tree.py generate --questions ${QFILES} --slot ${s} --nslots ${NGPU} \
+    python data/build_tree.py generate --questions ${QFILES} --slot ${s} --nslots ${NGPU} --device "${DEVS[$s]}" \
       --deadline-sec "${GEN_DEADLINE_SEC:-13500}" > "logs/job/gen_slot${s}.log" 2>&1 &
     pids+=($!)
   done

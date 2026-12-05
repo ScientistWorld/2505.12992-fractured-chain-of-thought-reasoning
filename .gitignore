@@ -239,3 +239,4 @@ core.[0-9]*
 data/_raw/
 eval/test/_raw/
 eval/test/_logs/
+.config/
