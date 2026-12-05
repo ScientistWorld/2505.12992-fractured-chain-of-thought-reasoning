@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Resubmit after worker-node death: resume tree generation (120/417 questions saved), label, score reference/baselines/variants/shortcuts."
+notes: "Second resubmit after worker-node deaths: resume tree generation (120/417 saved, 8-question checkpoints), label, score reference/baselines/variants/shortcuts."
