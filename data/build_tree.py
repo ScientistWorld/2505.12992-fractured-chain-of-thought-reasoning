@@ -373,7 +373,7 @@ def main():
     g.add_argument("--questions", nargs="+", required=True)
     g.add_argument("--slot", type=int, default=0)
     g.add_argument("--nslots", type=int, default=1)
-    g.add_argument("--chunk", type=int, default=16)
+    g.add_argument("--chunk", type=int, default=8)
     g.add_argument("--device", default="")
     g.add_argument("--deadline-sec", type=float, default=0)
     g.add_argument("--max-model-len", type=int, default=20480)

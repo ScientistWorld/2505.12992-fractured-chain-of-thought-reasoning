@@ -13,6 +13,8 @@
 set -uo pipefail
 cd /home/user
 mkdir -p logs/job tmp
+# keep CPU use modest (the job is given few CPUs; vLLM and torch.compile spawn many threads)
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCHINDUCTOR_COMPILE_THREADS=1 TOKENIZERS_PARALLELISM=false
 T0=$(date +%s)
 echo "start $(date) nproc=$(nproc)"
 
