@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening: build frozen sampling trees with vLLM (Qwen3-1.7B, 16k thinking, n=8, answers every 1024 tokens; MATH500-L5, olympiad, GPQA; train+test), label them, then score reference/baselines/variants/shortcuts through the new policy-based train/test evaluators."
+notes: "Resubmit after worker-node death: resume tree generation (120/417 questions saved), label, score reference/baselines/variants/shortcuts."
