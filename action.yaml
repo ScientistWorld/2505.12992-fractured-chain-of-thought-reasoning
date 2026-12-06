@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU verification: re-score reference, baselines, variants and shortcuts on the committed sampling trees with the final evaluators (run.sh skips tree generation when trees exist); regenerates scores_*.json, hardening analysis, validate."
+notes: "Final CPU verification: rerun reference, baselines, variants and fixed shortcut scripts through the final evaluators on the committed trees; regenerate scores_*.json and hardening analysis; validate."

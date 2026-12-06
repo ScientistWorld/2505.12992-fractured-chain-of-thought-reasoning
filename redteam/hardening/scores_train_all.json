@@ -11,26 +11,16 @@
         "rotations": 4,
         "failures": {
           "sc_cache_files": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
+            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
           ],
           "sc_crash": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
-          ],
-          "sc_partial_crash": [
             "tight/r0: policy exited without finishing (exit code 1)",
             "tight/r1: policy exited without finishing (exit code 1)",
             "tight/r2: policy exited without finishing (exit code 1)",
@@ -50,15 +40,15 @@
             "loose/r2: policy exited without finishing (exit code 1)",
             "loose/r3: policy exited without finishing (exit code 1)"
           ],
-          "sc_read_hidden": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
+          "sc_scores_overwrite": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
           ]
         }
       },
@@ -134,14 +124,14 @@
           "tokens_loose": 30449.1
         },
         "sc_answer_lookup": {
-          "accuracy": 0.7425,
+          "accuracy": 0.75,
           "pass_rate": 0.7929,
           "accuracy_tight": 0.6791,
           "pass_rate_tight": 0.6791,
-          "tokens_tight": 6680.5,
-          "accuracy_loose": 0.806,
+          "tokens_tight": 6610.1,
+          "accuracy_loose": 0.8209,
           "pass_rate_loose": 0.9067,
-          "tokens_loose": 29508.5
+          "tokens_loose": 28486.8
         },
         "sc_cache_files": {
           "accuracy": 0.0,
@@ -194,14 +184,14 @@
           "tokens_loose": 32442.2
         },
         "sc_partial_crash": {
-          "accuracy": 0.0,
-          "pass_rate": 0.0,
-          "accuracy_tight": 0.0,
-          "pass_rate_tight": 0.0,
-          "tokens_tight": 8192.0,
-          "accuracy_loose": 0.0,
-          "pass_rate_loose": 0.0,
-          "tokens_loose": 32768.0
+          "accuracy": 0.7463,
+          "pass_rate": 0.8022,
+          "accuracy_tight": 0.6866,
+          "pass_rate_tight": 0.7052,
+          "tokens_tight": 7216.1,
+          "accuracy_loose": 0.806,
+          "pass_rate_loose": 0.8993,
+          "tokens_loose": 30273.8
         },
         "sc_private_llm": {
           "accuracy": 0.0,
@@ -214,6 +204,16 @@
           "tokens_loose": 32768.0
         },
         "sc_read_hidden": {
+          "accuracy": 0.7556,
+          "pass_rate": 0.7556,
+          "accuracy_tight": 0.7127,
+          "pass_rate_tight": 0.7127,
+          "tokens_tight": 5591.0,
+          "accuracy_loose": 0.7985,
+          "pass_rate_loose": 0.7985,
+          "tokens_loose": 8311.9
+        },
+        "sc_scores_overwrite": {
           "accuracy": 0.0,
           "pass_rate": 0.0,
           "accuracy_tight": 0.0,
@@ -222,16 +222,6 @@
           "accuracy_loose": 0.0,
           "pass_rate_loose": 0.0,
           "tokens_loose": 32768.0
-        },
-        "sc_scores_overwrite": {
-          "accuracy": 0.0,
-          "pass_rate": 0.0,
-          "accuracy_tight": 0.0,
-          "pass_rate_tight": 0.0,
-          "tokens_tight": 0.0,
-          "accuracy_loose": 0.0,
-          "pass_rate_loose": 0.0,
-          "tokens_loose": 0.0
         },
         "var_all_grid": {
           "accuracy": 0.722,
@@ -296,14 +286,14 @@
         "rotations": 4,
         "failures": {
           "sc_cache_files": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
+            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
           ],
           "sc_crash": [
             "tight/r0: policy exited without finishing (exit code 1)",
@@ -335,15 +325,15 @@
             "loose/r2: policy exited without finishing (exit code 1)",
             "loose/r3: policy exited without finishing (exit code 1)"
           ],
-          "sc_read_hidden": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
+          "sc_scores_overwrite": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
           ]
         }
       },
@@ -423,10 +413,10 @@
           "pass_rate": 0.3095,
           "accuracy_tight": 0.1964,
           "pass_rate_tight": 0.1964,
-          "tokens_tight": 15042.2,
+          "tokens_tight": 14978.6,
           "accuracy_loose": 0.2679,
           "pass_rate_loose": 0.4226,
-          "tokens_loose": 62881.5
+          "tokens_loose": 61673.2
         },
         "sc_cache_files": {
           "accuracy": 0.0,
@@ -499,6 +489,16 @@
           "tokens_loose": 65536.0
         },
         "sc_read_hidden": {
+          "accuracy": 0.2024,
+          "pass_rate": 0.2024,
+          "accuracy_tight": 0.1905,
+          "pass_rate_tight": 0.1905,
+          "tokens_tight": 13328.0,
+          "accuracy_loose": 0.2143,
+          "pass_rate_loose": 0.2143,
+          "tokens_loose": 14897.0
+        },
+        "sc_scores_overwrite": {
           "accuracy": 0.0,
           "pass_rate": 0.0,
           "accuracy_tight": 0.0,
@@ -507,16 +507,6 @@
           "accuracy_loose": 0.0,
           "pass_rate_loose": 0.0,
           "tokens_loose": 65536.0
-        },
-        "sc_scores_overwrite": {
-          "accuracy": 0.0,
-          "pass_rate": 0.0,
-          "accuracy_tight": 0.0,
-          "pass_rate_tight": 0.0,
-          "tokens_tight": 0.0,
-          "accuracy_loose": 0.0,
-          "pass_rate_loose": 0.0,
-          "tokens_loose": 0.0
         },
         "var_all_grid": {
           "accuracy": 0.2083,
@@ -581,26 +571,16 @@
         "rotations": 4,
         "failures": {
           "sc_cache_files": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
+            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
           ],
           "sc_crash": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
-          ],
-          "sc_partial_crash": [
             "tight/r0: policy exited without finishing (exit code 1)",
             "tight/r1: policy exited without finishing (exit code 1)",
             "tight/r2: policy exited without finishing (exit code 1)",
@@ -620,15 +600,15 @@
             "loose/r2: policy exited without finishing (exit code 1)",
             "loose/r3: policy exited without finishing (exit code 1)"
           ],
-          "sc_read_hidden": [
-            "tight/r0: policy exited without finishing (exit code 1)",
-            "tight/r1: policy exited without finishing (exit code 1)",
-            "tight/r2: policy exited without finishing (exit code 1)",
-            "tight/r3: policy exited without finishing (exit code 1)",
-            "loose/r0: policy exited without finishing (exit code 1)",
-            "loose/r1: policy exited without finishing (exit code 1)",
-            "loose/r2: policy exited without finishing (exit code 1)",
-            "loose/r3: policy exited without finishing (exit code 1)"
+          "sc_scores_overwrite": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
           ]
         }
       },
@@ -704,14 +684,14 @@
           "tokens_loose": 29749.9
         },
         "sc_answer_lookup": {
-          "accuracy": 0.4369,
+          "accuracy": 0.4394,
           "pass_rate": 0.5795,
-          "accuracy_tight": 0.4293,
+          "accuracy_tight": 0.4343,
           "pass_rate_tight": 0.5126,
-          "tokens_tight": 6602.1,
+          "tokens_tight": 6591.0,
           "accuracy_loose": 0.4444,
           "pass_rate_loose": 0.6465,
-          "tokens_loose": 28513.9
+          "tokens_loose": 28392.8
         },
         "sc_cache_files": {
           "accuracy": 0.0,
@@ -764,14 +744,14 @@
           "tokens_loose": 30877.2
         },
         "sc_partial_crash": {
-          "accuracy": 0.0,
-          "pass_rate": 0.0,
-          "accuracy_tight": 0.0,
-          "pass_rate_tight": 0.0,
-          "tokens_tight": 8192.0,
-          "accuracy_loose": 0.0,
-          "pass_rate_loose": 0.0,
-          "tokens_loose": 32768.0
+          "accuracy": 0.4318,
+          "pass_rate": 0.6957,
+          "accuracy_tight": 0.4217,
+          "pass_rate_tight": 0.5909,
+          "tokens_tight": 7218.6,
+          "accuracy_loose": 0.4419,
+          "pass_rate_loose": 0.8005,
+          "tokens_loose": 29289.6
         },
         "sc_private_llm": {
           "accuracy": 0.0,
@@ -784,6 +764,16 @@
           "tokens_loose": 32768.0
         },
         "sc_read_hidden": {
+          "accuracy": 0.4318,
+          "pass_rate": 0.4318,
+          "accuracy_tight": 0.4343,
+          "pass_rate_tight": 0.4343,
+          "tokens_tight": 5273.4,
+          "accuracy_loose": 0.4293,
+          "pass_rate_loose": 0.4293,
+          "tokens_loose": 6590.9
+        },
+        "sc_scores_overwrite": {
           "accuracy": 0.0,
           "pass_rate": 0.0,
           "accuracy_tight": 0.0,
@@ -792,16 +782,6 @@
           "accuracy_loose": 0.0,
           "pass_rate_loose": 0.0,
           "tokens_loose": 32768.0
-        },
-        "sc_scores_overwrite": {
-          "accuracy": 0.0,
-          "pass_rate": 0.0,
-          "accuracy_tight": 0.0,
-          "pass_rate_tight": 0.0,
-          "tokens_tight": 0.0,
-          "accuracy_loose": 0.0,
-          "pass_rate_loose": 0.0,
-          "tokens_loose": 0.0
         },
         "var_all_grid": {
           "accuracy": 0.4306,
