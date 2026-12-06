@@ -1,3 +1,5 @@
+> **Superseded (iteration 11).** This describes the previous, artifact-scoring gym. The current design, evaluation and checks are in `HARDENING.md`, `briefing/evaluation.md` and `scoring/`.
+
 # Train/Test Evaluation Design Notes
 
 ## Checked

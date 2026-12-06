@@ -60,3 +60,13 @@ The split evaluator was run on the saved artifacts to make the gym harder to ove
 - The first reproduction uses Qwen3-1.7B because it is already available in the shared model cache and is one of the paper's appendix validation models. The main text primarily reports DeepSeek-R1 family models.
 - The reproduction scales down from the paper's `n=16`, `H=16`, `m=4`, and `max_tokens=32768` to `n=4`, `H=4`, `m=1`, and shorter token limits to fit the available single-GPU test jobs. The fractured sampling procedure itself is unchanged.
 - The AIME25 extension uses the same scaled `n=4`, `H=4`, `m=1` protocol rather than the paper's full sampling grid.
+
+## Iteration 11 (hardening)
+
+The previous artifact-scoring gym was replaced (see `HARDENING.md` for the full report):
+- `data/build_tree.py` generates the frozen sampling pools (vLLM 0.8.5, Qwen3-1.7B, T=0.6, top-p 0.95, 8 trajectories x 16k thinking, an answer every 1024 thinking tokens, 4 at the end, answers up to 2048 tokens) and labels them strictly (boxed / ANSWER only).
+- Splits: `data/questions/*_train.jsonl` (visible) and `eval/test/questions/*_test.jsonl` (hidden); trees in `data/trees/` and `eval/test/data/`.
+- `eval/{train,test}/evaluate.py` run every policy on disk against the pools under per-question budgets; metrics accuracy and pass rate; failed runs get worst values.
+- Reference `method/policies/fractured_sampling.py`; baselines `baseline/policies/`; variants and shortcut checks `redteam/hardening/`.
+
+Deviations from the paper: Qwen3-1.7B (appendix model) instead of DeepSeek-R1-Distill; thinking capped at 16384 (paper 32768); n <= 8, H on a 1024-token grid with one answer per point, m <= 4 at trajectory ends; budget-constrained comparison with majority-vote answer selection (the paper uses a 72B PRM for best-of-N).

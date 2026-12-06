@@ -7,6 +7,7 @@ budget remains; commit the majority vote over all answers.
 """
 
 M = 4
+# Tokens held back per pending answer; checked on the visible split (larger reserves score lower).
 ANSWER_RESERVE = {"math500_l5": 700, "olympiad": 1100, "gpqa": 500}
 
 

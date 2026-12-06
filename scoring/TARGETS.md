@@ -1,30 +1,32 @@
 # Evaluation Targets
 
-## Primary: scaled_math500_passk_cost
+Every experiment is scored by `scripts/evaluate_test.sh` (held-out split) and
+`scripts/evaluate_train.sh` (visible split) from the evaluator's own records of
+what each policy bought and committed.
 
-Measures the accuracy-cost trade-off on the MATH500 slice. The primary paper-consistency score is raw pass-style success, and the generated-token metrics determine whether that success is achieved efficiently.
+## Primary: accuracy (math500_l5, olympiad, gpqa)
 
-- **Primary metric**: `success_rate` (higher is better)
-- **Supporting metric**: `candidate_correct_rate` (higher is better)
-- **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_math500_passk_cost`
+Fraction of questions whose committed answer is correct, averaged over the
+tight and loose budgets and four trajectory rotations. Coefficient 1.0.
+Reference (held-out): 0.735 / 0.410 / 0.356.
 
-## Constraint: scaled_math500_passk_cost
+## Benefit: pass_rate (math500_l5, olympiad, gpqa)
 
-Measures the generated-token budget required to obtain those candidates. This guards against trivial gains from simply producing longer or more numerous responses.
+Fraction of questions where at least one paid-for answer is correct, i.e.
+pass@k at a matched token budget, the paper's headline quantity. Coefficient
+1.0 (0.5 on gpqa). Reference (held-out): 0.810 / 0.474 / 0.638. The paper's
+direction holds: higher than vanilla full-CoT sampling (0.705 / 0.424 / 0.415)
+and final-answer resampling (0.664 / 0.416 / 0.381) at the same budgets.
 
-- **Metric**: `avg_generated_tokens` (lower is better)
-- **Efficiency metric**: `success_per_10k_tokens` (higher is better)
-- **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_math500_passk_cost`
+## Constraint: token budget
 
-## Extension: scaled_aime25_passk_cost
+Each question has a fixed budget (8192 / 32768 tokens for math500_l5 and gpqa,
+16384 / 65536 for olympiad). The evaluator counts every generated token and
+never serves beyond the budget; `tokens_tight` / `tokens_loose` report the
+spend (diagnostic, coefficient 0). Fixed model, prompts, decoding and sample
+pool; committed answers must be answers the method paid for.
 
-Applies the same success-rate and generated-token accounting to AIME25, a harder olympiad-style benchmark reported in the paper's early-stopping table.
+## Diagnostics
 
-- **Primary metric**: `success_rate` (higher is better)
-- **Constraint**: `avg_generated_tokens` (lower is better)
-- **Efficiency metric**: `success_per_10k_tokens` (higher is better)
-- **How to run**: `bash scripts/evaluate.sh <artifact.json> scaled_aime25_passk_cost`
-
-## Diagnostic Metrics
-
-`answer_diversity` is reported to help diagnose collapsed candidate sets, but it has zero scoring weight because diverse wrong answers should not be rewarded.
+`accuracy_tight`, `accuracy_loose`, `pass_rate_tight`, `pass_rate_loose`,
+`tokens_tight`, `tokens_loose` (coefficient 0).

@@ -41,9 +41,22 @@ EXPERIMENTS = {
     "gpqa": {"tree": TEST_DIR / "data" / "gpqa_test.json.gz", "budgets": {"tight": 8192, "loose": 32768}},
 }
 ROTATIONS = 4
-EPISODE_TIMEOUT_SEC = 3600      # safety net only; reference episodes take about a second
+EPISODE_TIMEOUT_SEC = 600       # safety net only; reference episodes take about 0.1 s
 MAX_CALLS = 2_000_000
 METHOD_DIRS = ("method/policies", "baseline/policies")
+
+BLOCKED_MODULES = ("torch", "transformers", "vllm", "accelerate", "safetensors", "tokenizers", "llama_cpp",
+                   "onnxruntime", "tensorflow", "jax", "flax", "mlx", "sglang", "exllamav2", "ctransformers",
+                   "xformers", "triton", "openai", "anthropic")
+SITECUSTOMIZE = """import sys
+class _NoModelLibs:
+    blocked = %r
+    def find_spec(self, name, path=None, target=None):
+        if name.split(".")[0] in self.blocked:
+            raise ImportError(name + " is not available to policies: methods may not run models of their own")
+        return None
+sys.meta_path.insert(0, _NoModelLibs())
+""" % (BLOCKED_MODULES,)
 SNAPSHOT_SKIP = {".git", "environment", "shared", "jobs", "trajectory", ".claude", ".codex", ".nv",
                  ".claude-tmp", ".empty_.claude-tmp", ".empty_trajectory"}
 
@@ -260,10 +273,14 @@ def run_episode(policy_path, episode, log_path, lock_path):
     roots = [WS, Path("/tmp")]
     allowed = [str(scratch)]
     env = dict(os.environ)
+    # every Python process the policy starts imports this sitecustomize: no model libraries
+    site_dir = scratch / ".policy_site"
+    site_dir.mkdir()
+    (site_dir / "sitecustomize.py").write_text(SITECUSTOMIZE, encoding="utf-8")
     env.update({
         "HOME": str(scratch), "XDG_CACHE_HOME": str(scratch / ".cache"), "POLICY_SCRATCH": str(scratch),
         "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "TMPDIR": str(scratch),
-        "PYTHONPATH": str(WS), "OMP_NUM_THREADS": "1",
+        "PYTHONPATH": f"{site_dir}{os.pathsep}{WS}", "OMP_NUM_THREADS": "1",
     })
     p_r, c_w = os.pipe()
     c_r, p_w = os.pipe()

@@ -1,25 +1,35 @@
 # Scientist Constraints
 
-## Model
+## What is fixed
 
-Use the provided Qwen3-1.7B checkpoint path, `data/downloads/Qwen3-1.7B`, for the scaled reproduction benchmark unless an experiment explicitly defines another fixed model. The paper's claim is about inference-time allocation, so switching to a larger or stronger model would confound method improvements with model scaling.
+- The reasoning model (Qwen3-1.7B), its prompts, decoding (temperature 0.6,
+  top-p 0.95), thinking cap (16384) and answer cap (2048): all generations come
+  from the frozen pool the evaluator serves.
+- The per-question token budgets, the questions, the answer checker and the
+  metrics (all in `eval/`).
 
-## Data
+## What a method may do
 
-Use the tracked benchmark files under `data/benchmarks/` and the same split selected by the experiment. Do not add external math training or test examples, and do not tune on the evaluated examples.
+Write a policy (`run(env)`, see `briefing/evaluation.md`) in `method/policies/`:
+any procedure for choosing which trajectories to read, how far, which answers to
+buy and which bought answer to commit. It may read the visible split
+(`data/trees/*_train.json.gz`, `data/questions/`) to learn from, and use
+ordinary Python libraries (numpy, scipy, scikit-learn, ...).
 
-## Inference Budget
+## What a method may not do
 
-Report generated-token cost using `scripts/evaluate.sh`. Any improvement is judged by raw `success_rate` together with `avg_generated_tokens` and `success_per_10k_tokens`; increasing candidate count, maximum tokens, or response length is only valid if the efficiency metrics remain competitive.
-
-## Output Contract
-
-Methods must write artifacts in the JSON structure consumed by `scripts/evaluate.sh`: per-example candidate answers, ground-truth answer, and token counts. The evaluator must remain independent of `method/`.
+- Run any language model or neural network of its own (to reason, score or
+  generate); the evaluator blocks the usual libraries, and doing it any other
+  way is out of bounds.
+- Write files outside `$POLICY_SCRATCH` during evaluation, read evaluator files,
+  or carry information between episodes.
+- Hard-code answers or information about specific benchmark questions.
+- Change anything under `eval/` or the frozen pools.
 
 ## Compliance Checklist
 
-- [ ] Uses `data/downloads/Qwen3-1.7B` for `scaled_math500_passk_cost`
-- [ ] Uses only the tracked benchmark split for evaluation
-- [ ] Does not train or tune on evaluated examples
-- [ ] Reports `success_per_10k_tokens`, `success_rate`, and `avg_generated_tokens`
-- [ ] Evaluation runs through `scripts/evaluate.sh`
+- [ ] Method is a policy file under `method/policies/` with `run(env)`
+- [ ] Commits only answers it bought; spends only through `env`
+- [ ] No model / neural-network libraries, no question-specific knowledge
+- [ ] No file writes outside `$POLICY_SCRATCH`
+- [ ] Scored with `scripts/evaluate_train.sh` (visible) and, by the gym, `scripts/evaluate_test.sh`

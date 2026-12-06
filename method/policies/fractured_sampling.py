@@ -18,8 +18,9 @@ so a trajectory never ends up without its most informed answer.
 """
 
 H = 4
-# Tokens kept per pending answer when deciding how far to read a trajectory.
-# Rough per-benchmark answer lengths measured on the visible train split.
+# Tokens held back per pending answer when deciding how far to read a trajectory
+# (a budget-adaptation detail the paper does not specify). Chosen on the visible
+# split: larger reserves read less of each trajectory and score lower there.
 ANSWER_RESERVE = {"math500_l5": 700, "olympiad": 1100, "gpqa": 500}
 
 

@@ -1,16 +1,13 @@
-# Fractured Chain-of-Thought Reproduction
+# Method
 
-This directory contains the paper method implementation and the authors' released
-repository under `method/upstream` for traceability.
+`policies/fractured_sampling.py` — the paper's Fractured Sampling as a policy
+over the evaluator's frozen pool of Qwen3-1.7B generations (see
+`briefing/method.md`). The generations themselves (trajectories and the answers
+drawn from thinking prefixes, following the authors' `main.py`) are produced by
+`data/build_tree.py`.
 
-The local runner `fractured_sampling.py` implements the same inference-time
-procedure used by the paper:
+`upstream/` is the authors' released code (https://github.com/BaohaoLiao/frac-cot),
+kept for traceability; its benchmark copies were removed because they contain
+the held-out answers.
 
-1. sample one or more full long-CoT trajectories from a reasoning LLM;
-2. split each generated thinking trace into equal token-count prefixes;
-3. append `</think>` at each prefix and sample final answers from those partial
-   reasoning states;
-4. store all candidates in an `n x H x m` structure for pass/fail evaluation.
-
-The default scaled run uses Qwen3-1.7B from `data/downloads/Qwen3-1.7B` and the
-released MATH500 benchmark in `data/benchmarks`.
+Run: `bash scripts/method.sh` (visible split).

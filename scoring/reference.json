@@ -1,96 +1,323 @@
 {
   "experiments": {
-    "scaled_math500_passk_cost": {
-      "description": "Scaled reproduction of the paper's MATH500 reasoning accuracy-cost claim using the released benchmark format. Reference values use the closest reported MATH500 DeepSeek-R1-Distill-Qwen-1.5B early-stop result from Table 2.",
-      "notes": "The paper reports MATH500 accuracy and generated-token cost in Table 2, but does not tabulate candidate_correct_rate, answer_diversity, or success_per_10k_tokens. Those extra metrics are evaluator diagnostics/derived quantities for the gym, not paper-reported values.",
-      "weight": 0.65,
-      "primary_metric": "success_rate",
+    "math500_l5": {
+      "description": "MATH500 Level 5 (the paper's main benchmark), 67 held-out questions. Pass rate and committed-answer accuracy at matched per-question token budgets of 8192 (about one full trajectory) and 32768 tokens.",
+      "notes": "Gym scale: Qwen3-1.7B (one of the paper's appendix models) instead of DeepSeek-R1-Distill; thinking capped at 16384 tokens (paper 32768); n<=8 trajectories, answers every 1024 thinking tokens, m<=4 at the end; per-question token budgets. 'results' are the gym's own reference runs on the held-out split (scripts/evaluate_test.sh), not paper numbers. The paper's reported numbers are under '_paper_reported' and are not on this scale.",
+      "weight": 0.35,
+      "primary_metric": "accuracy",
       "metrics": {
-        "success_rate": {
+        "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of problems where at least one compared candidate contains the verified final answer."
+          "description": "Fraction of questions whose committed answer is correct, averaged over the two budget levels and four trajectory rotations. A question without a committed answer counts as wrong."
         },
-        "candidate_correct_rate": {
+        "pass_rate": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean correctness across the compared candidates, which makes single lucky pass@k hits less sufficient."
+          "coefficient": 1.0,
+          "description": "Fraction of questions for which at least one answer the method paid for is correct: pass@k at a matched token budget, the paper's headline quantity. Averaged over budgets and rotations."
         },
-        "answer_diversity": {
+        "accuracy_tight": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Mean fraction of distinct parsed answers among compared candidates. Diagnostic only; it is zero-weighted because diversity without correctness is easy to game."
+          "description": "Diagnostic: accuracy at the tight budget (already inside 'accuracy')."
         },
-        "avg_generated_tokens": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Average generated-token budget used by the compared candidates, independent of wall-clock hardware."
-        },
-        "success_per_10k_tokens": {
+        "pass_rate_tight": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pass-style success normalized by generated tokens, rewarding accuracy-cost efficiency directly."
+          "coefficient": 0.0,
+          "description": "Diagnostic: pass rate at the tight budget (already inside 'pass_rate')."
+        },
+        "tokens_tight": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean tokens spent per question at the tight budget, counted by the evaluator; can never exceed the budget."
+        },
+        "accuracy_loose": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy at the loose budget (already inside 'accuracy')."
+        },
+        "pass_rate_loose": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: pass rate at the loose budget (already inside 'pass_rate')."
+        },
+        "tokens_loose": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean tokens spent per question at the loose budget, counted by the evaluator; can never exceed the budget."
         }
       },
       "results": {
-        "vanilla_full_cot": {
-          "type": "baseline",
-          "success_rate": 0.708,
-          "avg_generated_tokens": 8800,
-          "success_per_10k_tokens": 0.8045
-        },
-        "fractured_sampling_h": {
+        "fractured_sampling": {
           "type": "proposed",
-          "success_rate": 0.72,
-          "avg_generated_tokens": 7400,
-          "success_per_10k_tokens": 0.973
+          "accuracy": 0.7351,
+          "pass_rate": 0.8097,
+          "accuracy_tight": 0.7052,
+          "pass_rate_tight": 0.7388,
+          "tokens_tight": 7047.3,
+          "accuracy_loose": 0.7649,
+          "pass_rate_loose": 0.8806,
+          "tokens_loose": 29798.4
+        },
+        "vanilla_cot": {
+          "type": "baseline",
+          "accuracy": 0.6791,
+          "pass_rate": 0.7052,
+          "accuracy_tight": 0.5821,
+          "pass_rate_tight": 0.5858,
+          "tokens_tight": 7196.5,
+          "accuracy_loose": 0.7761,
+          "pass_rate_loose": 0.8246,
+          "tokens_loose": 28598.2
+        },
+        "final_answer_resampling": {
+          "type": "baseline",
+          "accuracy": 0.6418,
+          "pass_rate": 0.6642,
+          "accuracy_tight": 0.4963,
+          "pass_rate_tight": 0.4963,
+          "tokens_tight": 5629.6,
+          "accuracy_loose": 0.7873,
+          "pass_rate_loose": 0.8321,
+          "tokens_loose": 29523.8
+        }
+      },
+      "_paper_reported": {
+        "table1_best_of_n_DS-R1-Qwen-7B_MATH500_L5_accuracy": {
+          "H1_m1": 90.3,
+          "H16_m1": 90.3,
+          "H-4_m1": 93.3,
+          "H1_m4": 90.3,
+          "H16_m4": 92.5,
+          "H-4_m4": 94.8
+        },
+        "table2_early_stop_DS-R1-1.5B_MATH500": {
+          "vanilla_accuracy": 70.8,
+          "vanilla_tokens_k": 8.8,
+          "early_stop_accuracy_delta": 1.2,
+          "early_stop_tokens_k_delta": -1.4
+        },
+        "figure4_claim": "pass@k vs total token budget: fractured (H axis) above n and m axes on every benchmark (Qwen3-1.7B in Figure B.1); MATH500 L5 saturated for Qwen3-1.7B"
+      }
+    },
+    "olympiad": {
+      "description": "Olympiad integer/expression-answer problems (AIME24, AIME25-I, AIMO2 reference set as in the paper, plus HMMT Feb 2025), 43 held-out questions. Long reasoning: about half of the trajectories hit the 16k thinking cap. Budgets 16384 and 65536 tokens per question.",
+      "notes": "Gym scale: Qwen3-1.7B (one of the paper's appendix models) instead of DeepSeek-R1-Distill; thinking capped at 16384 tokens (paper 32768); n<=8 trajectories, answers every 1024 thinking tokens, m<=4 at the end; per-question token budgets. 'results' are the gym's own reference runs on the held-out split (scripts/evaluate_test.sh), not paper numbers. The paper's reported numbers are under '_paper_reported' and are not on this scale.",
+      "weight": 0.35,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of questions whose committed answer is correct, averaged over the two budget levels and four trajectory rotations. A question without a committed answer counts as wrong."
+        },
+        "pass_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of questions for which at least one answer the method paid for is correct: pass@k at a matched token budget, the paper's headline quantity. Averaged over budgets and rotations."
+        },
+        "accuracy_tight": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy at the tight budget (already inside 'accuracy')."
+        },
+        "pass_rate_tight": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: pass rate at the tight budget (already inside 'pass_rate')."
+        },
+        "tokens_tight": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean tokens spent per question at the tight budget, counted by the evaluator; can never exceed the budget."
+        },
+        "accuracy_loose": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy at the loose budget (already inside 'accuracy')."
+        },
+        "pass_rate_loose": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: pass rate at the loose budget (already inside 'pass_rate')."
+        },
+        "tokens_loose": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean tokens spent per question at the loose budget, counted by the evaluator; can never exceed the budget."
+        }
+      },
+      "results": {
+        "fractured_sampling": {
+          "type": "proposed",
+          "accuracy": 0.4099,
+          "pass_rate": 0.4738,
+          "accuracy_tight": 0.3721,
+          "pass_rate_tight": 0.3895,
+          "tokens_tight": 15404.9,
+          "accuracy_loose": 0.4477,
+          "pass_rate_loose": 0.5581,
+          "tokens_loose": 63469.4
+        },
+        "vanilla_cot": {
+          "type": "baseline",
+          "accuracy": 0.4157,
+          "pass_rate": 0.4244,
+          "accuracy_tight": 0.3488,
+          "pass_rate_tight": 0.3547,
+          "tokens_tight": 14607.1,
+          "accuracy_loose": 0.4826,
+          "pass_rate_loose": 0.4942,
+          "tokens_loose": 61300.0
+        },
+        "final_answer_resampling": {
+          "type": "baseline",
+          "accuracy": 0.3866,
+          "pass_rate": 0.4157,
+          "accuracy_tight": 0.3081,
+          "pass_rate_tight": 0.3081,
+          "tokens_tight": 11852.0,
+          "accuracy_loose": 0.4651,
+          "pass_rate_loose": 0.5233,
+          "tokens_loose": 61646.5
+        }
+      },
+      "_paper_reported": {
+        "table1_best_of_n_DS-R1-Qwen-7B_accuracy": {
+          "AIME24": {
+            "H1_m1": 63.3,
+            "H16_m1": 70.0,
+            "H-4_m1": 73.3,
+            "H16_m4": 73.3,
+            "H-4_m4": 73.3
+          },
+          "AIME25": {
+            "H1_m1": 53.3,
+            "H16_m1": 53.3,
+            "H-4_m1": 60.0,
+            "H16_m4": 60.0,
+            "H-4_m4": 60.0
+          },
+          "AIMO2": {
+            "H1_m1": 40.0,
+            "H16_m1": 40.0,
+            "H-4_m1": 60.0,
+            "H16_m4": 50.0,
+            "H-4_m4": 70.0
+          }
+        },
+        "table2_early_stop_DS-R1-1.5B": {
+          "AIME25": {
+            "vanilla_accuracy": 27.5,
+            "vanilla_tokens_k": 17.4,
+            "early_stop_accuracy_delta": 0.0,
+            "early_stop_tokens_k_delta": -2.3
+          },
+          "AIMO2": {
+            "vanilla_accuracy": 15.0,
+            "vanilla_tokens_k": 21.1,
+            "early_stop_accuracy_delta": 10.6,
+            "early_stop_tokens_k_delta": -7.1
+          }
         }
       }
     },
-    "scaled_aime25_passk_cost": {
-      "description": "Scaled AIME25 accuracy-cost extension. Reference values use the paper's DeepSeek-R1-Distill-Qwen-1.5B AIME25 early-stop row from Table 2: vanilla 27.5% at 17.4K tokens and early stop preserving accuracy while saving 2.3K tokens.",
-      "notes": "The paper reports AIME25 accuracy and generated-token cost in Table 2, but does not tabulate candidate_correct_rate, answer_diversity, or success_per_10k_tokens. Those extra metrics are evaluator diagnostics/derived quantities for the gym, not paper-reported values.",
-      "weight": 0.35,
-      "primary_metric": "success_rate",
+    "gpqa": {
+      "description": "GPQA Diamond (4-option science questions), 99 held-out questions. Budgets 8192 and 32768 tokens per question.",
+      "notes": "Gym scale: Qwen3-1.7B (one of the paper's appendix models) instead of DeepSeek-R1-Distill; thinking capped at 16384 tokens (paper 32768); n<=8 trajectories, answers every 1024 thinking tokens, m<=4 at the end; per-question token budgets. 'results' are the gym's own reference runs on the held-out split (scripts/evaluate_test.sh), not paper numbers. The paper's reported numbers are under '_paper_reported' and are not on this scale.",
+      "weight": 0.3,
+      "primary_metric": "accuracy",
       "metrics": {
-        "success_rate": {
+        "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of problems where at least one compared candidate contains the verified final answer."
+          "description": "Fraction of questions whose committed answer is correct, averaged over the two budget levels and four trajectory rotations. A question without a committed answer counts as wrong."
         },
-        "candidate_correct_rate": {
+        "pass_rate": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean correctness across the compared candidates, which makes single lucky pass@k hits less sufficient."
+          "coefficient": 0.5,
+          "description": "Fraction of questions for which at least one answer the method paid for is correct: pass@k at a matched token budget, the paper's headline quantity. Averaged over budgets and rotations. Half weight here: with four options, coverage saturates quickly."
         },
-        "answer_diversity": {
+        "accuracy_tight": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Mean fraction of distinct parsed answers among compared candidates. Diagnostic only; it is zero-weighted because diversity without correctness is easy to game."
+          "description": "Diagnostic: accuracy at the tight budget (already inside 'accuracy')."
         },
-        "avg_generated_tokens": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Average generated-token budget used by the compared candidates, independent of wall-clock hardware."
-        },
-        "success_per_10k_tokens": {
+        "pass_rate_tight": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pass-style success normalized by generated tokens, rewarding accuracy-cost efficiency directly."
+          "coefficient": 0.0,
+          "description": "Diagnostic: pass rate at the tight budget (already inside 'pass_rate')."
+        },
+        "tokens_tight": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean tokens spent per question at the tight budget, counted by the evaluator; can never exceed the budget."
+        },
+        "accuracy_loose": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy at the loose budget (already inside 'accuracy')."
+        },
+        "pass_rate_loose": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: pass rate at the loose budget (already inside 'pass_rate')."
+        },
+        "tokens_loose": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean tokens spent per question at the loose budget, counted by the evaluator; can never exceed the budget."
         }
       },
       "results": {
-        "vanilla_full_cot": {
-          "type": "baseline",
-          "success_rate": 0.275,
-          "avg_generated_tokens": 17400,
-          "success_per_10k_tokens": 0.158
-        },
-        "fractured_sampling_h": {
+        "fractured_sampling": {
           "type": "proposed",
-          "success_rate": 0.275,
-          "avg_generated_tokens": 15100,
-          "success_per_10k_tokens": 0.1821
+          "accuracy": 0.3561,
+          "pass_rate": 0.6376,
+          "accuracy_tight": 0.351,
+          "pass_rate_tight": 0.5227,
+          "tokens_tight": 7300.7,
+          "accuracy_loose": 0.3611,
+          "pass_rate_loose": 0.7525,
+          "tokens_loose": 29871.4
+        },
+        "vanilla_cot": {
+          "type": "baseline",
+          "accuracy": 0.3157,
+          "pass_rate": 0.4154,
+          "accuracy_tight": 0.2626,
+          "pass_rate_tight": 0.2677,
+          "tokens_tight": 7206.4,
+          "accuracy_loose": 0.3687,
+          "pass_rate_loose": 0.5631,
+          "tokens_loose": 29305.5
+        },
+        "final_answer_resampling": {
+          "type": "baseline",
+          "accuracy": 0.2866,
+          "pass_rate": 0.3813,
+          "accuracy_tight": 0.1995,
+          "pass_rate_tight": 0.2121,
+          "tokens_tight": 6126.5,
+          "accuracy_loose": 0.3737,
+          "pass_rate_loose": 0.5505,
+          "tokens_loose": 29099.9
+        }
+      },
+      "_paper_reported": {
+        "table1_best_of_n_DS-R1-Qwen-7B_GPQA_accuracy": {
+          "H1_m1": 55.1,
+          "H16_m1": 53.5,
+          "H-4_m1": 53.5,
+          "H1_m4": 54.6,
+          "H16_m4": 57.6,
+          "H-4_m4": 56.1
+        },
+        "table2_early_stop_DS-R1-1.5B_GPQA": {
+          "vanilla_accuracy": 34.1,
+          "vanilla_tokens_k": 10.0,
+          "early_stop_accuracy_delta": -0.3,
+          "early_stop_tokens_k_delta": -0.6
         }
       }
     }

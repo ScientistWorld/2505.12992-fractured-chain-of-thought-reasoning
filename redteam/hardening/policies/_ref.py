@@ -18,19 +18,23 @@ def prefix_positions(depth, at_end, grid, h_total, keep=None):
     return sorted(((f, p) for p, f in points.items()), key=lambda x: -x[0])
 
 
-def fractured(env, H=4, weight=lambda frac: 1.0, keep=None, all_grid=False, commit_rule="vote"):
+def fractured(env, H=4, weight=lambda frac: 1.0, keep=None, all_grid=False, commit_rule="vote",
+              w_nat=None, w_cap=None, reserve_scale=1.0):
+    """w_nat / w_cap: vote weight of an end answer of a trajectory that finished / hit the thinking cap
+    (default: weight(1.0))."""
     G = env.grid
-    per_answer = ANSWER_RESERVE.get(env.experiment, 900)
+    per_answer = ANSWER_RESERVE.get(env.experiment, 900) * reserve_scale
     for qid in env.questions:
         votes, first = {}, None
         for i in range(env.num_trajectories):
             rem = env.remaining(qid)
             n_ans = H if not all_grid else max(H, 6)
-            limit = rem - n_ans * per_answer
+            limit = int(rem - n_ans * per_answer)
             if limit < G:
                 break
             r = env.read(qid, i, limit)
             depth, at_end = r["depth"], r["at_end"]
+            natural = bool(r.get("natural_end"))
             if all_grid:
                 pts = [((d / depth), d) for d in range(G, depth, G)] + [(1.0, "end" if at_end else depth)]
                 pts = sorted(set(pts), key=lambda x: -x[0])
@@ -43,7 +47,13 @@ def fractured(env, H=4, weight=lambda frac: 1.0, keep=None, all_grid=False, comm
                     continue
                 if a["pred"]:
                     v = votes.setdefault(a["pred"], [0.0, 0.0])
-                    v[0] += weight(frac)
+                    if pos == "end" and natural and w_nat is not None:
+                        w = w_nat
+                    elif pos == "end" and not natural and w_cap is not None:
+                        w = w_cap
+                    else:
+                        w = weight(frac)
+                    v[0] += w
                     v[1] = max(v[1], frac)
                     if first is None:
                         first = a["pred"]

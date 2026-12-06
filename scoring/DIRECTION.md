@@ -2,16 +2,27 @@
 
 ## Research Problem
 
-This benchmark studies inference-time scaling for reasoning language models. The research question is how to allocate a fixed generation budget so that a model is more likely to produce at least one correct answer without retraining.
+Inference-time compute allocation for a long chain-of-thought reasoning model:
+with a fixed token budget per question, how to distribute generation across
+independent reasoning attempts, reasoning depth, and repeated final answers, and
+how to turn the answers obtained into one committed answer.
 
 ## Core Contribution
 
-The paper's contribution is a family of sampling strategies that varies where candidate answers are generated within a reasoning process. Future work should improve this accuracy-cost trade-off by changing inference-time sampling, candidate allocation, stopping, or answer-selection behavior.
+The paper's contribution is to sample answers along an additional axis of the
+reasoning process and to show that this gives more correct-answer coverage per
+token. Improvements in this gym change allocation and aggregation policies over
+the same fixed pool of model generations.
 
 ## Approach Scope
 
-In-bounds changes include different allocations across candidate count, reasoning depth, final-answer diversity, stopping rules, answer aggregation, or lightweight scoring of already generated candidates. The base model and benchmark data should remain fixed for comparable scores.
+In bounds: adaptive allocation across trajectories, depths and answers;
+stopping rules; answer aggregation and selection (weighting, agreement,
+features of the bought text such as length or truncation); statistics or small
+non-neural models learned from the visible split.
 
 ## Out of Bounds
 
-Replacing the problem with fine-tuning, external retrieval, supervised training on the test distribution, or simply switching to a larger model is out of scope. Those changes may improve accuracy but do not test the paper's central claim about efficient inference-time reasoning allocation.
+Running another model (or the same model) privately, changing prompts or
+decoding, using answers not produced by the model, fine-tuning, external
+retrieval, or question-specific knowledge.

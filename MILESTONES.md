@@ -34,3 +34,7 @@
 ### [2026-06-19 17:45] - core_claim_plus
 - Final verification confirmed the official scored artifacts cover MATH500 plus an AIME25 extension.
 - The AIME25 extension is modest: pass-style success is matched rather than improved, while generated-token cost and token-normalized success improve.
+
+### [2026-12-06] - core_claim_plus
+- Hardening (iteration 11): the gym was rebuilt around a frozen, evaluator-owned pool of Qwen3-1.7B generations (vLLM; 417 questions from MATH500 L5, AIME24/25, AIMO2, HMMT, GPQA Diamond; 16k thinking, answers every 1024 tokens). Methods are policies scored on accuracy and pass rate at matched token budgets. See `HARDENING.md`.
+- Paper direction at matched budgets: fractured sampling beats vanilla full-CoT and final-answer resampling on pass rate in all three experiments (held-out 0.810/0.474/0.638 vs 0.705/0.424/0.415), and on accuracy on MATH500 L5 and GPQA.

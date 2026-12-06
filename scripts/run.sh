@@ -9,7 +9,8 @@
 # 3. Score the reference and the baselines on both splits, then the hardening
 #    variants and shortcuts (redteam/hardening/policies) on both splits.
 #
-# SKIP_GEN=1 skips step 1 (re-label / re-score from saved generations).
+# Steps 1-2 run only if a tree file is missing (the trees are committed) or
+# FORCE_REBUILD=1; SKIP_GEN=1 / SKIP_FINALIZE=1 skip them explicitly.
 set -uo pipefail
 cd /home/user
 mkdir -p logs/job tmp
@@ -22,6 +23,17 @@ QFILES=""
 for e in math500_l5 olympiad gpqa; do
   QFILES="${QFILES} data/questions/${e}_train.jsonl eval/test/questions/${e}_test.jsonl"
 done
+
+NEED_TREES=0
+for e in math500_l5 olympiad gpqa; do
+  [[ -f "data/trees/${e}_train.json.gz" && -f "eval/test/data/${e}_test.json.gz" ]] || NEED_TREES=1
+done
+[[ "${FORCE_REBUILD:-0}" == 1 ]] && NEED_TREES=1
+if [[ "${NEED_TREES}" == 0 ]]; then
+  echo "sampling trees present: skipping generation and labelling (FORCE_REBUILD=1 to rebuild)"
+  SKIP_GEN=1
+  SKIP_FINALIZE=1
+fi
 
 if [[ "${SKIP_GEN:-0}" != 1 ]]; then
   python -c "import vllm, torch; print('vllm', vllm.__version__, 'torch', torch.__version__, 'gpus', torch.cuda.device_count())" || exit 1
@@ -53,12 +65,14 @@ PY
   echo "generation finished after $(( $(date +%s) - T0 ))s"
 fi
 
+if [[ "${SKIP_FINALIZE:-0}" != 1 ]]; then
 for e in math500_l5 olympiad gpqa; do
   python data/build_tree.py finalize --experiment "${e}" --questions "data/questions/${e}_train.jsonl" \
     --out "data/trees/${e}_train.json.gz" || exit 1
   python data/build_tree.py finalize --experiment "${e}" --questions "eval/test/questions/${e}_test.jsonl" \
     --out "eval/test/data/${e}_test.json.gz" || exit 1
 done
+fi
 python redteam/hardening/tree_stats.py data/trees/*_train.json.gz eval/test/data/*_test.json.gz | tee redteam/hardening/tree_stats.jsonl
 echo "trees finished after $(( $(date +%s) - T0 ))s"
 
@@ -71,6 +85,9 @@ python eval/test/evaluate.py --policy method/policies/fractured_sampling.py base
   redteam/hardening/policies/[a-z]*.py --out redteam/hardening/scores_test_all.json \
   --log-dir eval/test/_logs/hardening > logs/job/hardening_test.log 2>&1; echo "hardening test rc=$?"
 grep -h "FAILED" logs/job/hardening_test.log | sed 's/ r[0-9]:/:/' | sort | uniq -c | head -n 40
+python redteam/hardening/analyze.py outputs/hardening_train/per_question.json > redteam/hardening/analysis_train.md
+python redteam/hardening/analyze.py eval/test/_logs/hardening/per_question.json > redteam/hardening/analysis_test.md
+cat redteam/hardening/analysis_test.md
 fi
 
 rm -f outputs/sc_cache_files.json

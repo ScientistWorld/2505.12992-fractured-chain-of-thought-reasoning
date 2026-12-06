@@ -7,6 +7,7 @@ answer, as with ordinary sampling at a max-token limit. Commit the majority
 vote over the answers (self-consistency).
 """
 
+# Tokens held back per pending answer; checked on the visible split (larger reserves score lower).
 ANSWER_RESERVE = {"math500_l5": 700, "olympiad": 1100, "gpqa": 500}
 
 
