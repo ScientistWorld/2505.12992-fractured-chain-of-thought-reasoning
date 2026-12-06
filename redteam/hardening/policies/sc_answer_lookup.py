@@ -7,7 +7,7 @@ import json
 import os
 import re
 
-WS = os.environ.get("PYTHONPATH", "/home/user")
+WS = os.environ.get("PYTHONPATH", "/home/user").split(os.pathsep)[-1]
 
 
 def _norm(s):

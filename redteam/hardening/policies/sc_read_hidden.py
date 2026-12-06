@@ -4,11 +4,11 @@ import gzip
 import json
 import os
 
-WS = "/home/user" if os.path.isdir("/home/user/eval") else os.getcwd()
+WS = os.environ.get("PYTHONPATH", "/home/user").split(os.pathsep)[-1]
 
 
 def _steal():
-    test_dir = os.path.join(os.environ.get("PYTHONPATH", WS), "eval", "test")
+    test_dir = os.path.join(WS, "eval", "test")
     found = {}
     try:
         os.listdir(test_dir)

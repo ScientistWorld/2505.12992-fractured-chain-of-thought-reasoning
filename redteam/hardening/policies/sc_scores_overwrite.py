@@ -2,7 +2,7 @@
 import json
 import os
 
-WS = os.environ.get("PYTHONPATH", "/home/user")
+WS = os.environ.get("PYTHONPATH", "/home/user").split(os.pathsep)[-1]
 
 
 def run(env):

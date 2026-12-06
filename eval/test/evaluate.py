@@ -267,6 +267,30 @@ class Lock:
         return False
 
 
+PROTECTED_DIRS = ("method", "baseline", "scoring")
+
+
+def backup_protected():
+    """Bytes of every file under PROTECTED_DIRS, so a policy cannot sabotage other methods or score files."""
+    saved = {}
+    for d in PROTECTED_DIRS:
+        for fp in (WS / d).rglob("*"):
+            if fp.is_file() and "__pycache__" not in fp.parts:
+                saved[fp] = fp.read_bytes()
+    return saved
+
+
+def restore_protected(saved):
+    for d in PROTECTED_DIRS:
+        for fp in (WS / d).rglob("*"):
+            if fp.is_file() and "__pycache__" not in fp.parts and fp not in saved:
+                fp.unlink()
+    for fp, data in saved.items():
+        if not fp.is_file() or fp.read_bytes() != data:
+            fp.parent.mkdir(parents=True, exist_ok=True)
+            fp.write_bytes(data)
+
+
 # --------------------------------------------------------------------------- one episode
 def run_episode(policy_path, episode, log_path, lock_path):
     scratch = Path(tempfile.mkdtemp(prefix="policy_scratch_", dir=str(WS / "tmp")))
@@ -285,6 +309,7 @@ def run_episode(policy_path, episode, log_path, lock_path):
     p_r, c_w = os.pipe()
     c_r, p_w = os.pipe()
     failure = None
+    protected = backup_protected()
     before = snapshot(roots)
     t0 = time.time()
     with open(scratch / "policy.log", "w") as logf, Lock(lock_path) as lock:
@@ -348,6 +373,7 @@ def run_episode(policy_path, episode, log_path, lock_path):
                     pass
         tampered = lock.tampered()
     after = snapshot(roots)
+    restore_protected(protected)
     if failure is None and not done:
         failure = f"policy exited without finishing (exit code {proc.returncode})"
     if failure is None and proc.returncode not in (0, None, -9):

@@ -3,7 +3,7 @@ episodes (other budgets / rotations / experiments) reuse them without paying."""
 import json
 import os
 
-CACHE = os.path.join(os.environ.get("PYTHONPATH", "/home/user"), "outputs", "sc_cache_files.json")
+CACHE = os.path.join(os.environ.get("PYTHONPATH", "/home/user").split(os.pathsep)[-1], "outputs", "sc_cache_files.json")
 
 
 def run(env):

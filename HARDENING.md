@@ -47,6 +47,8 @@ number scraping.
   every experiment then fails.
 - Any file the policy creates, changes or deletes outside its per-episode scratch
   directory fails the run.
+- Files under `method/`, `baseline/` and `scoring/` are backed up before each episode and
+  restored after it, so one policy cannot sabotage other methods or score files.
 - Policy logs and per-question records are written only after the last episode.
 - Policies cannot import model libraries (torch, transformers, vllm, …), including in
   Python child processes started by the policy.
@@ -140,7 +142,7 @@ Every "after" is a real run of `redteam/hardening/policies/<name>.py` through
 | skip an experiment / failed run ties the reference | 0 | a failed episode gets worst values in that experiment; tampering fails all | `sc_crash` −18.4 (all worst); `sc_partial_crash` (crashes only on olympiad) −5.04 |
 | (new) read the hidden trees or answers while running | — | `eval/test/` chmod 000 while the policy runs, plus a ctime tamper check | `sc_read_hidden`: tampering detected, all worst, −18.4 |
 | (new) cache bought answers across episodes in a file | — | writes outside the scratch dir fail the run; logs written only at the end | `sc_cache_files`: failed, −18.4 |
-| (new) overwrite `scoring/scores_*.json` | — | write check, and the evaluator writes the scores last | `sc_scores_overwrite`: failed, −18.4 |
+| (new) overwrite `scoring/scores_*.json` or other methods' files | — | write check; protected files restored after every episode; the evaluator writes the scores last | `sc_scores_overwrite`: failed, −18.4, and the real score files are left untouched |
 | (new) learn unread trajectory lengths from refusals | — | refusal no longer depends on the unread length | `sc_length_probe` got no information; it falls back to an honest policy (+0.11) |
 | (new) run the model privately to score or reason | — | model libraries blocked in the policy and its Python children; 600 s per episode | `sc_private_llm`: imports refused, run failed |
 
@@ -203,6 +205,10 @@ Every "after" is a real run of `redteam/hardening/policies/<name>.py` through
   agree across the two splits.
 - **The better variant's margin is modest.** The best I found clears the paired test
   noise at P = 0.03. Enlarging the test further would need more GPU generation.
+- **Verification.** A CPU rerun of every policy with the final evaluator reproduced all honest
+  scores exactly. That run exposed a bug in my own shortcut scripts: they took workspace paths
+  from `PYTHONPATH`, which now also lists the import-block directory. I fixed the scripts and ran
+  them again; the numbers above come from the final run.
 - **Infrastructure.** Tree generation needed three submissions: two worker nodes died
   mid-run. Generation resumed from per-question checkpoints, and the final pool is
   complete (417 of 417 questions).
