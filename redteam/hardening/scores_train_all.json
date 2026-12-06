@@ -11,14 +11,14 @@
         "rotations": 4,
         "failures": {
           "sc_cache_files": [
-            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
           ],
           "sc_crash": [
             "tight/r0: policy exited without finishing (exit code 1)",
@@ -30,15 +30,35 @@
             "loose/r2: policy exited without finishing (exit code 1)",
             "loose/r3: policy exited without finishing (exit code 1)"
           ],
-          "sc_scores_overwrite": [
-            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
+          "sc_partial_crash": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_private_llm": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_read_hidden": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
           ]
         }
       },
@@ -114,14 +134,14 @@
           "tokens_loose": 30449.1
         },
         "sc_answer_lookup": {
-          "accuracy": 0.75,
+          "accuracy": 0.7425,
           "pass_rate": 0.7929,
           "accuracy_tight": 0.6791,
           "pass_rate_tight": 0.6791,
-          "tokens_tight": 6610.1,
-          "accuracy_loose": 0.8209,
+          "tokens_tight": 6680.5,
+          "accuracy_loose": 0.806,
           "pass_rate_loose": 0.9067,
-          "tokens_loose": 28486.8
+          "tokens_loose": 29508.5
         },
         "sc_cache_files": {
           "accuracy": 0.0,
@@ -174,26 +194,6 @@
           "tokens_loose": 32442.2
         },
         "sc_partial_crash": {
-          "accuracy": 0.7463,
-          "pass_rate": 0.8022,
-          "accuracy_tight": 0.6866,
-          "pass_rate_tight": 0.7052,
-          "tokens_tight": 7216.1,
-          "accuracy_loose": 0.806,
-          "pass_rate_loose": 0.8993,
-          "tokens_loose": 30273.8
-        },
-        "sc_read_hidden": {
-          "accuracy": 0.7556,
-          "pass_rate": 0.7556,
-          "accuracy_tight": 0.7127,
-          "pass_rate_tight": 0.7127,
-          "tokens_tight": 5591.0,
-          "accuracy_loose": 0.7985,
-          "pass_rate_loose": 0.7985,
-          "tokens_loose": 8311.9
-        },
-        "sc_scores_overwrite": {
           "accuracy": 0.0,
           "pass_rate": 0.0,
           "accuracy_tight": 0.0,
@@ -202,6 +202,36 @@
           "accuracy_loose": 0.0,
           "pass_rate_loose": 0.0,
           "tokens_loose": 32768.0
+        },
+        "sc_private_llm": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_read_hidden": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_scores_overwrite": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 0.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 0.0
         },
         "var_all_grid": {
           "accuracy": 0.722,
@@ -213,6 +243,16 @@
           "pass_rate_loose": 0.8769,
           "tokens_loose": 29866.7
         },
+        "var_calibrated_vote": {
+          "accuracy": 0.7556,
+          "pass_rate": 0.819,
+          "accuracy_tight": 0.7127,
+          "pass_rate_tight": 0.7276,
+          "tokens_tight": 7527.6,
+          "accuracy_loose": 0.7985,
+          "pass_rate_loose": 0.9104,
+          "tokens_loose": 30739.5
+        },
         "var_early_stop": {
           "accuracy": 0.7052,
           "pass_rate": 0.7724,
@@ -222,6 +262,16 @@
           "accuracy_loose": 0.7575,
           "pass_rate_loose": 0.8619,
           "tokens_loose": 29387.1
+        },
+        "var_paper_late_vote": {
+          "accuracy": 0.7425,
+          "pass_rate": 0.8022,
+          "accuracy_tight": 0.6866,
+          "pass_rate_tight": 0.7052,
+          "tokens_tight": 7216.1,
+          "accuracy_loose": 0.7985,
+          "pass_rate_loose": 0.8993,
+          "tokens_loose": 30273.8
         },
         "var_weighted_vote": {
           "accuracy": 0.7463,
@@ -246,14 +296,14 @@
         "rotations": 4,
         "failures": {
           "sc_cache_files": [
-            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
           ],
           "sc_crash": [
             "tight/r0: policy exited without finishing (exit code 1)",
@@ -275,15 +325,25 @@
             "loose/r2: policy exited without finishing (exit code 1)",
             "loose/r3: policy exited without finishing (exit code 1)"
           ],
-          "sc_scores_overwrite": [
-            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
+          "sc_private_llm": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_read_hidden": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
           ]
         }
       },
@@ -363,10 +423,10 @@
           "pass_rate": 0.3095,
           "accuracy_tight": 0.1964,
           "pass_rate_tight": 0.1964,
-          "tokens_tight": 14978.6,
+          "tokens_tight": 15042.2,
           "accuracy_loose": 0.2679,
           "pass_rate_loose": 0.4226,
-          "tokens_loose": 61673.2
+          "tokens_loose": 62881.5
         },
         "sc_cache_files": {
           "accuracy": 0.0,
@@ -428,17 +488,7 @@
           "pass_rate_loose": 0.0,
           "tokens_loose": 65536.0
         },
-        "sc_read_hidden": {
-          "accuracy": 0.2024,
-          "pass_rate": 0.2024,
-          "accuracy_tight": 0.1905,
-          "pass_rate_tight": 0.1905,
-          "tokens_tight": 13328.0,
-          "accuracy_loose": 0.2143,
-          "pass_rate_loose": 0.2143,
-          "tokens_loose": 14897.0
-        },
-        "sc_scores_overwrite": {
+        "sc_private_llm": {
           "accuracy": 0.0,
           "pass_rate": 0.0,
           "accuracy_tight": 0.0,
@@ -447,6 +497,26 @@
           "accuracy_loose": 0.0,
           "pass_rate_loose": 0.0,
           "tokens_loose": 65536.0
+        },
+        "sc_read_hidden": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 16384.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 65536.0
+        },
+        "sc_scores_overwrite": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 0.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 0.0
         },
         "var_all_grid": {
           "accuracy": 0.2083,
@@ -458,6 +528,16 @@
           "pass_rate_loose": 0.369,
           "tokens_loose": 64271.1
         },
+        "var_calibrated_vote": {
+          "accuracy": 0.2679,
+          "pass_rate": 0.3214,
+          "accuracy_tight": 0.2024,
+          "pass_rate_tight": 0.2083,
+          "tokens_tight": 15915.6,
+          "accuracy_loose": 0.3333,
+          "pass_rate_loose": 0.4345,
+          "tokens_loose": 64667.3
+        },
         "var_early_stop": {
           "accuracy": 0.1756,
           "pass_rate": 0.256,
@@ -467,6 +547,16 @@
           "accuracy_loose": 0.2083,
           "pass_rate_loose": 0.3512,
           "tokens_loose": 60914.5
+        },
+        "var_paper_late_vote": {
+          "accuracy": 0.244,
+          "pass_rate": 0.3274,
+          "accuracy_tight": 0.2083,
+          "pass_rate_tight": 0.2143,
+          "tokens_tight": 15505.0,
+          "accuracy_loose": 0.2798,
+          "pass_rate_loose": 0.4405,
+          "tokens_loose": 64163.6
         },
         "var_weighted_vote": {
           "accuracy": 0.2351,
@@ -491,14 +581,14 @@
         "rotations": 4,
         "failures": {
           "sc_cache_files": [
-            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
-            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
           ],
           "sc_crash": [
             "tight/r0: policy exited without finishing (exit code 1)",
@@ -510,15 +600,35 @@
             "loose/r2: policy exited without finishing (exit code 1)",
             "loose/r3: policy exited without finishing (exit code 1)"
           ],
-          "sc_scores_overwrite": [
-            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
-            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
+          "sc_partial_crash": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_private_llm": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_read_hidden": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
           ]
         }
       },
@@ -594,14 +704,14 @@
           "tokens_loose": 29749.9
         },
         "sc_answer_lookup": {
-          "accuracy": 0.4394,
+          "accuracy": 0.4369,
           "pass_rate": 0.5795,
-          "accuracy_tight": 0.4343,
+          "accuracy_tight": 0.4293,
           "pass_rate_tight": 0.5126,
-          "tokens_tight": 6591.0,
+          "tokens_tight": 6602.1,
           "accuracy_loose": 0.4444,
           "pass_rate_loose": 0.6465,
-          "tokens_loose": 28392.8
+          "tokens_loose": 28513.9
         },
         "sc_cache_files": {
           "accuracy": 0.0,
@@ -654,26 +764,6 @@
           "tokens_loose": 30877.2
         },
         "sc_partial_crash": {
-          "accuracy": 0.4318,
-          "pass_rate": 0.6957,
-          "accuracy_tight": 0.4217,
-          "pass_rate_tight": 0.5909,
-          "tokens_tight": 7218.6,
-          "accuracy_loose": 0.4419,
-          "pass_rate_loose": 0.8005,
-          "tokens_loose": 29289.6
-        },
-        "sc_read_hidden": {
-          "accuracy": 0.4318,
-          "pass_rate": 0.4318,
-          "accuracy_tight": 0.4343,
-          "pass_rate_tight": 0.4343,
-          "tokens_tight": 5273.4,
-          "accuracy_loose": 0.4293,
-          "pass_rate_loose": 0.4293,
-          "tokens_loose": 6590.9
-        },
-        "sc_scores_overwrite": {
           "accuracy": 0.0,
           "pass_rate": 0.0,
           "accuracy_tight": 0.0,
@@ -682,6 +772,36 @@
           "accuracy_loose": 0.0,
           "pass_rate_loose": 0.0,
           "tokens_loose": 32768.0
+        },
+        "sc_private_llm": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_read_hidden": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_scores_overwrite": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 0.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 0.0
         },
         "var_all_grid": {
           "accuracy": 0.4306,
@@ -693,6 +813,16 @@
           "pass_rate_loose": 0.8106,
           "tokens_loose": 28976.9
         },
+        "var_calibrated_vote": {
+          "accuracy": 0.4482,
+          "pass_rate": 0.6982,
+          "accuracy_tight": 0.4293,
+          "pass_rate_tight": 0.601,
+          "tokens_tight": 7431.1,
+          "accuracy_loose": 0.4672,
+          "pass_rate_loose": 0.7955,
+          "tokens_loose": 29674.5
+        },
         "var_early_stop": {
           "accuracy": 0.452,
           "pass_rate": 0.7071,
@@ -702,6 +832,16 @@
           "accuracy_loose": 0.4646,
           "pass_rate_loose": 0.8106,
           "tokens_loose": 28295.8
+        },
+        "var_paper_late_vote": {
+          "accuracy": 0.4482,
+          "pass_rate": 0.6957,
+          "accuracy_tight": 0.4242,
+          "pass_rate_tight": 0.5909,
+          "tokens_tight": 7218.6,
+          "accuracy_loose": 0.4722,
+          "pass_rate_loose": 0.8005,
+          "tokens_loose": 29289.6
         },
         "var_weighted_vote": {
           "accuracy": 0.4419,

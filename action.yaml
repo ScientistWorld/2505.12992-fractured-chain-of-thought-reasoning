@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Second resubmit after worker-node deaths: resume tree generation (120/417 saved, 8-question checkpoints), label, score reference/baselines/variants/shortcuts."
+notes: "CPU verification: re-score reference, baselines, variants and shortcuts on the committed sampling trees with the final evaluators (run.sh skips tree generation when trees exist); regenerates scores_*.json, hardening analysis, validate."
