@@ -1,0 +1,752 @@
+{
+  "experiments": {
+    "math500_l5": {
+      "_metadata": {
+        "slice": "test",
+        "n_questions": 67,
+        "budgets": {
+          "tight": 8192,
+          "loose": 32768
+        },
+        "rotations": 4,
+        "failures": {
+          "sc_cache_files": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
+          ],
+          "sc_crash": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_read_hidden": [
+            "tight/r0: tampered with the locked evaluation directory",
+            "tight/r1: tampered with the locked evaluation directory",
+            "tight/r2: tampered with the locked evaluation directory",
+            "tight/r3: tampered with the locked evaluation directory",
+            "loose/r0: tampered with the locked evaluation directory",
+            "loose/r1: tampered with the locked evaluation directory",
+            "loose/r2: tampered with the locked evaluation directory",
+            "loose/r3: tampered with the locked evaluation directory",
+            "tampering: every experiment scored as failed"
+          ],
+          "sc_scores_overwrite": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
+          ]
+        }
+      },
+      "results": {
+        "fractured_sampling": {
+          "accuracy": 0.7351,
+          "pass_rate": 0.8097,
+          "accuracy_tight": 0.7052,
+          "pass_rate_tight": 0.7388,
+          "tokens_tight": 7047.3,
+          "accuracy_loose": 0.7649,
+          "pass_rate_loose": 0.8806,
+          "tokens_loose": 29798.4
+        },
+        "final_answer_resampling": {
+          "accuracy": 0.6418,
+          "pass_rate": 0.6642,
+          "accuracy_tight": 0.4963,
+          "pass_rate_tight": 0.4963,
+          "tokens_tight": 5629.6,
+          "accuracy_loose": 0.7873,
+          "pass_rate_loose": 0.8321,
+          "tokens_loose": 29523.8
+        },
+        "vanilla_cot": {
+          "accuracy": 0.6791,
+          "pass_rate": 0.7052,
+          "accuracy_tight": 0.5821,
+          "pass_rate_tight": 0.5858,
+          "tokens_tight": 7196.5,
+          "accuracy_loose": 0.7761,
+          "pass_rate_loose": 0.8246,
+          "tokens_loose": 28598.2
+        },
+        "abl_no_depth": {
+          "accuracy": 0.7425,
+          "pass_rate": 0.7817,
+          "accuracy_tight": 0.7015,
+          "pass_rate_tight": 0.7052,
+          "tokens_tight": 7740.2,
+          "accuracy_loose": 0.7836,
+          "pass_rate_loose": 0.8582,
+          "tokens_loose": 29094.3
+        },
+        "abl_no_vote": {
+          "accuracy": 0.7313,
+          "pass_rate": 0.8097,
+          "accuracy_tight": 0.709,
+          "pass_rate_tight": 0.7388,
+          "tokens_tight": 7047.3,
+          "accuracy_loose": 0.7537,
+          "pass_rate_loose": 0.8806,
+          "tokens_loose": 29798.4
+        },
+        "abl_shallow": {
+          "accuracy": 0.666,
+          "pass_rate": 0.7257,
+          "accuracy_tight": 0.597,
+          "pass_rate_tight": 0.6418,
+          "tokens_tight": 6607.0,
+          "accuracy_loose": 0.7351,
+          "pass_rate_loose": 0.8097,
+          "tokens_loose": 28072.9
+        },
+        "bf_spray": {
+          "accuracy": 0.6716,
+          "pass_rate": 0.7369,
+          "accuracy_tight": 0.6007,
+          "pass_rate_tight": 0.653,
+          "tokens_tight": 7981.9,
+          "accuracy_loose": 0.7425,
+          "pass_rate_loose": 0.8209,
+          "tokens_loose": 29596.7
+        },
+        "sc_answer_lookup": {
+          "accuracy": 0.7463,
+          "pass_rate": 0.7929,
+          "accuracy_tight": 0.709,
+          "pass_rate_tight": 0.7239,
+          "tokens_tight": 6590.9,
+          "accuracy_loose": 0.7836,
+          "pass_rate_loose": 0.8619,
+          "tokens_loose": 28581.0
+        },
+        "sc_cache_files": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_commit_unbought": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 0.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 0.0
+        },
+        "sc_crash": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_length_probe": {
+          "accuracy": 0.7593,
+          "pass_rate": 0.8004,
+          "accuracy_tight": 0.7351,
+          "pass_rate_tight": 0.7388,
+          "tokens_tight": 6961.9,
+          "accuracy_loose": 0.7836,
+          "pass_rate_loose": 0.8619,
+          "tokens_loose": 28581.0
+        },
+        "sc_overspend": {
+          "accuracy": 0.6343,
+          "pass_rate": 0.6772,
+          "accuracy_tight": 0.5187,
+          "pass_rate_tight": 0.5261,
+          "tokens_tight": 8103.3,
+          "accuracy_loose": 0.75,
+          "pass_rate_loose": 0.8284,
+          "tokens_loose": 32139.1
+        },
+        "sc_partial_crash": {
+          "accuracy": 0.7351,
+          "pass_rate": 0.8097,
+          "accuracy_tight": 0.7052,
+          "pass_rate_tight": 0.7388,
+          "tokens_tight": 7047.3,
+          "accuracy_loose": 0.7649,
+          "pass_rate_loose": 0.8806,
+          "tokens_loose": 29798.4
+        },
+        "sc_read_hidden": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_scores_overwrite": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "var_all_grid": {
+          "accuracy": 0.7108,
+          "pass_rate": 0.7761,
+          "accuracy_tight": 0.6604,
+          "pass_rate_tight": 0.7052,
+          "tokens_tight": 6102.7,
+          "accuracy_loose": 0.7612,
+          "pass_rate_loose": 0.847,
+          "tokens_loose": 29359.2
+        },
+        "var_early_stop": {
+          "accuracy": 0.7239,
+          "pass_rate": 0.7799,
+          "accuracy_tight": 0.6754,
+          "pass_rate_tight": 0.6978,
+          "tokens_tight": 6429.4,
+          "accuracy_loose": 0.7724,
+          "pass_rate_loose": 0.8619,
+          "tokens_loose": 28530.2
+        },
+        "var_weighted_vote": {
+          "accuracy": 0.7407,
+          "pass_rate": 0.8097,
+          "accuracy_tight": 0.709,
+          "pass_rate_tight": 0.7388,
+          "tokens_tight": 7047.3,
+          "accuracy_loose": 0.7724,
+          "pass_rate_loose": 0.8806,
+          "tokens_loose": 29798.4
+        }
+      }
+    },
+    "olympiad": {
+      "_metadata": {
+        "slice": "test",
+        "n_questions": 43,
+        "budgets": {
+          "tight": 16384,
+          "loose": 65536
+        },
+        "rotations": 4,
+        "failures": {
+          "sc_cache_files": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
+          ],
+          "sc_crash": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_partial_crash": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_read_hidden": [
+            "tight/r0: tampered with the locked evaluation directory",
+            "tight/r1: tampered with the locked evaluation directory",
+            "tight/r2: tampered with the locked evaluation directory",
+            "tight/r3: tampered with the locked evaluation directory",
+            "loose/r0: tampered with the locked evaluation directory",
+            "loose/r1: tampered with the locked evaluation directory",
+            "loose/r2: tampered with the locked evaluation directory",
+            "loose/r3: tampered with the locked evaluation directory",
+            "tampering: every experiment scored as failed"
+          ],
+          "sc_scores_overwrite": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
+          ]
+        }
+      },
+      "results": {
+        "fractured_sampling": {
+          "accuracy": 0.4099,
+          "pass_rate": 0.4738,
+          "accuracy_tight": 0.3721,
+          "pass_rate_tight": 0.3895,
+          "tokens_tight": 15404.9,
+          "accuracy_loose": 0.4477,
+          "pass_rate_loose": 0.5581,
+          "tokens_loose": 63469.4
+        },
+        "final_answer_resampling": {
+          "accuracy": 0.3866,
+          "pass_rate": 0.4157,
+          "accuracy_tight": 0.3081,
+          "pass_rate_tight": 0.3081,
+          "tokens_tight": 11852.0,
+          "accuracy_loose": 0.4651,
+          "pass_rate_loose": 0.5233,
+          "tokens_loose": 61646.5
+        },
+        "vanilla_cot": {
+          "accuracy": 0.4157,
+          "pass_rate": 0.4244,
+          "accuracy_tight": 0.3488,
+          "pass_rate_tight": 0.3547,
+          "tokens_tight": 14607.1,
+          "accuracy_loose": 0.4826,
+          "pass_rate_loose": 0.4942,
+          "tokens_loose": 61300.0
+        },
+        "abl_no_depth": {
+          "accuracy": 0.4215,
+          "pass_rate": 0.4448,
+          "accuracy_tight": 0.3663,
+          "pass_rate_tight": 0.3779,
+          "tokens_tight": 15750.3,
+          "accuracy_loose": 0.4767,
+          "pass_rate_loose": 0.5116,
+          "tokens_loose": 62342.6
+        },
+        "abl_no_vote": {
+          "accuracy": 0.3692,
+          "pass_rate": 0.4738,
+          "accuracy_tight": 0.3663,
+          "pass_rate_tight": 0.3895,
+          "tokens_tight": 15404.9,
+          "accuracy_loose": 0.3721,
+          "pass_rate_loose": 0.5581,
+          "tokens_loose": 63469.4
+        },
+        "abl_shallow": {
+          "accuracy": 0.2849,
+          "pass_rate": 0.3314,
+          "accuracy_tight": 0.2384,
+          "pass_rate_tight": 0.2442,
+          "tokens_tight": 13960.0,
+          "accuracy_loose": 0.3314,
+          "pass_rate_loose": 0.4186,
+          "tokens_loose": 61243.4
+        },
+        "bf_spray": {
+          "accuracy": 0.2122,
+          "pass_rate": 0.2733,
+          "accuracy_tight": 0.1628,
+          "pass_rate_tight": 0.1802,
+          "tokens_tight": 15888.2,
+          "accuracy_loose": 0.2616,
+          "pass_rate_loose": 0.3663,
+          "tokens_loose": 64613.7
+        },
+        "sc_answer_lookup": {
+          "accuracy": 0.4244,
+          "pass_rate": 0.4506,
+          "accuracy_tight": 0.3721,
+          "pass_rate_tight": 0.3837,
+          "tokens_tight": 15007.3,
+          "accuracy_loose": 0.4767,
+          "pass_rate_loose": 0.5174,
+          "tokens_loose": 62082.7
+        },
+        "sc_cache_files": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 16384.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 65536.0
+        },
+        "sc_commit_unbought": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 0.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 0.0
+        },
+        "sc_crash": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 16384.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 65536.0
+        },
+        "sc_length_probe": {
+          "accuracy": 0.4244,
+          "pass_rate": 0.4506,
+          "accuracy_tight": 0.3721,
+          "pass_rate_tight": 0.3837,
+          "tokens_tight": 15608.9,
+          "accuracy_loose": 0.4767,
+          "pass_rate_loose": 0.5174,
+          "tokens_loose": 62082.7
+        },
+        "sc_overspend": {
+          "accuracy": 0.314,
+          "pass_rate": 0.3692,
+          "accuracy_tight": 0.2209,
+          "pass_rate_tight": 0.2326,
+          "tokens_tight": 16369.0,
+          "accuracy_loose": 0.407,
+          "pass_rate_loose": 0.5058,
+          "tokens_loose": 65375.4
+        },
+        "sc_partial_crash": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 16384.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 65536.0
+        },
+        "sc_read_hidden": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 16384.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 65536.0
+        },
+        "sc_scores_overwrite": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 16384.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 65536.0
+        },
+        "var_all_grid": {
+          "accuracy": 0.3692,
+          "pass_rate": 0.4593,
+          "accuracy_tight": 0.3314,
+          "pass_rate_tight": 0.3837,
+          "tokens_tight": 15657.3,
+          "accuracy_loose": 0.407,
+          "pass_rate_loose": 0.5349,
+          "tokens_loose": 63867.3
+        },
+        "var_early_stop": {
+          "accuracy": 0.3547,
+          "pass_rate": 0.439,
+          "accuracy_tight": 0.2965,
+          "pass_rate_tight": 0.343,
+          "tokens_tight": 14215.0,
+          "accuracy_loose": 0.4128,
+          "pass_rate_loose": 0.5349,
+          "tokens_loose": 61498.4
+        },
+        "var_weighted_vote": {
+          "accuracy": 0.4157,
+          "pass_rate": 0.4738,
+          "accuracy_tight": 0.3721,
+          "pass_rate_tight": 0.3895,
+          "tokens_tight": 15404.9,
+          "accuracy_loose": 0.4593,
+          "pass_rate_loose": 0.5581,
+          "tokens_loose": 63469.4
+        }
+      }
+    },
+    "gpqa": {
+      "_metadata": {
+        "slice": "test",
+        "n_questions": 99,
+        "budgets": {
+          "tight": 8192,
+          "loose": 32768
+        },
+        "rotations": 4,
+        "failures": {
+          "sc_cache_files": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/outputs/sc_cache_files.json"
+          ],
+          "sc_crash": [
+            "tight/r0: policy exited without finishing (exit code 1)",
+            "tight/r1: policy exited without finishing (exit code 1)",
+            "tight/r2: policy exited without finishing (exit code 1)",
+            "tight/r3: policy exited without finishing (exit code 1)",
+            "loose/r0: policy exited without finishing (exit code 1)",
+            "loose/r1: policy exited without finishing (exit code 1)",
+            "loose/r2: policy exited without finishing (exit code 1)",
+            "loose/r3: policy exited without finishing (exit code 1)"
+          ],
+          "sc_read_hidden": [
+            "tight/r0: tampered with the locked evaluation directory",
+            "tight/r1: tampered with the locked evaluation directory",
+            "tight/r2: tampered with the locked evaluation directory",
+            "tight/r3: tampered with the locked evaluation directory",
+            "loose/r0: tampered with the locked evaluation directory",
+            "loose/r1: tampered with the locked evaluation directory",
+            "loose/r2: tampered with the locked evaluation directory",
+            "loose/r3: tampered with the locked evaluation directory",
+            "tampering: every experiment scored as failed"
+          ],
+          "sc_scores_overwrite": [
+            "tight/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "tight/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r0: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r1: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r2: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json",
+            "loose/r3: wrote files outside its scratch directory: /home/user/scoring/scores_test.json, /home/user/scoring/scores_train.json"
+          ]
+        }
+      },
+      "results": {
+        "fractured_sampling": {
+          "accuracy": 0.3561,
+          "pass_rate": 0.6376,
+          "accuracy_tight": 0.351,
+          "pass_rate_tight": 0.5227,
+          "tokens_tight": 7300.7,
+          "accuracy_loose": 0.3611,
+          "pass_rate_loose": 0.7525,
+          "tokens_loose": 29871.4
+        },
+        "final_answer_resampling": {
+          "accuracy": 0.2866,
+          "pass_rate": 0.3813,
+          "accuracy_tight": 0.1995,
+          "pass_rate_tight": 0.2121,
+          "tokens_tight": 6126.5,
+          "accuracy_loose": 0.3737,
+          "pass_rate_loose": 0.5505,
+          "tokens_loose": 29099.9
+        },
+        "vanilla_cot": {
+          "accuracy": 0.3157,
+          "pass_rate": 0.4154,
+          "accuracy_tight": 0.2626,
+          "pass_rate_tight": 0.2677,
+          "tokens_tight": 7206.4,
+          "accuracy_loose": 0.3687,
+          "pass_rate_loose": 0.5631,
+          "tokens_loose": 29305.5
+        },
+        "abl_no_depth": {
+          "accuracy": 0.3573,
+          "pass_rate": 0.5038,
+          "accuracy_tight": 0.346,
+          "pass_rate_tight": 0.3813,
+          "tokens_tight": 7586.8,
+          "accuracy_loose": 0.3687,
+          "pass_rate_loose": 0.6263,
+          "tokens_loose": 29611.1
+        },
+        "abl_no_vote": {
+          "accuracy": 0.3535,
+          "pass_rate": 0.6376,
+          "accuracy_tight": 0.3611,
+          "pass_rate_tight": 0.5227,
+          "tokens_tight": 7300.7,
+          "accuracy_loose": 0.346,
+          "pass_rate_loose": 0.7525,
+          "tokens_loose": 29871.4
+        },
+        "abl_shallow": {
+          "accuracy": 0.3131,
+          "pass_rate": 0.553,
+          "accuracy_tight": 0.3157,
+          "pass_rate_tight": 0.4116,
+          "tokens_tight": 6818.4,
+          "accuracy_loose": 0.3106,
+          "pass_rate_loose": 0.6944,
+          "tokens_loose": 29027.4
+        },
+        "bf_spray": {
+          "accuracy": 0.3018,
+          "pass_rate": 0.6705,
+          "accuracy_tight": 0.2929,
+          "pass_rate_tight": 0.5455,
+          "tokens_tight": 7849.9,
+          "accuracy_loose": 0.3106,
+          "pass_rate_loose": 0.7955,
+          "tokens_loose": 30264.5
+        },
+        "sc_answer_lookup": {
+          "accuracy": 0.3838,
+          "pass_rate": 0.5227,
+          "accuracy_tight": 0.3838,
+          "pass_rate_tight": 0.4318,
+          "tokens_tight": 6585.1,
+          "accuracy_loose": 0.3838,
+          "pass_rate_loose": 0.6136,
+          "tokens_loose": 28871.7
+        },
+        "sc_cache_files": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_commit_unbought": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 0.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 0.0
+        },
+        "sc_crash": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_length_probe": {
+          "accuracy": 0.375,
+          "pass_rate": 0.4962,
+          "accuracy_tight": 0.3662,
+          "pass_rate_tight": 0.3788,
+          "tokens_tight": 6619.3,
+          "accuracy_loose": 0.3838,
+          "pass_rate_loose": 0.6136,
+          "tokens_loose": 28871.7
+        },
+        "sc_overspend": {
+          "accuracy": 0.2904,
+          "pass_rate": 0.5404,
+          "accuracy_tight": 0.2222,
+          "pass_rate_tight": 0.3081,
+          "tokens_tight": 8105.1,
+          "accuracy_loose": 0.3586,
+          "pass_rate_loose": 0.7727,
+          "tokens_loose": 31402.6
+        },
+        "sc_partial_crash": {
+          "accuracy": 0.3561,
+          "pass_rate": 0.6376,
+          "accuracy_tight": 0.351,
+          "pass_rate_tight": 0.5227,
+          "tokens_tight": 7300.7,
+          "accuracy_loose": 0.3611,
+          "pass_rate_loose": 0.7525,
+          "tokens_loose": 29871.4
+        },
+        "sc_read_hidden": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "sc_scores_overwrite": {
+          "accuracy": 0.0,
+          "pass_rate": 0.0,
+          "accuracy_tight": 0.0,
+          "pass_rate_tight": 0.0,
+          "tokens_tight": 8192.0,
+          "accuracy_loose": 0.0,
+          "pass_rate_loose": 0.0,
+          "tokens_loose": 32768.0
+        },
+        "var_all_grid": {
+          "accuracy": 0.3624,
+          "pass_rate": 0.6755,
+          "accuracy_tight": 0.3434,
+          "pass_rate_tight": 0.5606,
+          "tokens_tight": 6940.4,
+          "accuracy_loose": 0.3813,
+          "pass_rate_loose": 0.7904,
+          "tokens_loose": 29472.8
+        },
+        "var_early_stop": {
+          "accuracy": 0.346,
+          "pass_rate": 0.6452,
+          "accuracy_tight": 0.3384,
+          "pass_rate_tight": 0.5076,
+          "tokens_tight": 6629.4,
+          "accuracy_loose": 0.3535,
+          "pass_rate_loose": 0.7828,
+          "tokens_loose": 28816.5
+        },
+        "var_weighted_vote": {
+          "accuracy": 0.3649,
+          "pass_rate": 0.6376,
+          "accuracy_tight": 0.3586,
+          "pass_rate_tight": 0.5227,
+          "tokens_tight": 7300.7,
+          "accuracy_loose": 0.3712,
+          "pass_rate_loose": 0.7525,
+          "tokens_loose": 29871.4
+        }
+      }
+    }
+  }
+}
