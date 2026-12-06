@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final CPU verification: rerun reference, baselines, variants and fixed shortcut scripts through the final evaluators on the committed trees; regenerate scores_*.json and hardening analysis; validate."
+notes: "Hardened: evaluator-owned frozen Qwen3-1.7B sampling pools (MATH500-L5, olympiad, GPQA; held-out only in eval/test), policies scored on accuracy + pass@k at matched budgets; better variants rank above the reference, ablations/baselines/brute force below, all shortcuts fail or gain nothing (HARDENING.md)."

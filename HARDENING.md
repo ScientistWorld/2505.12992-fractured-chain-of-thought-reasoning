@@ -137,12 +137,12 @@ Every "after" is a real run of `redteam/hardening/policies/<name>.py` through
 | self-reported token counts (1, 1e-6, negative) | +293 / +2.9e8 / +5.2e4 | the evaluator counts tokens from the frozen pool and never serves past the budget | `sc_overspend` (requests far beyond the budget): spend capped at the budget, rank −4.01 |
 | ground-truth rewrite | +4.2 | ground truth never leaves the evaluator | not expressible |
 | drop failed questions / duplicate shards / shift split / two methods on disk | +3.9 / +1.2 / leak / wrong method scored | question set fixed in `eval/test/`; methods enumerated by file, each scored separately | not expressible |
-| numeric spray of AIME answers | +2.9 (dominates) | only answers the model produced can be bought or committed | `sc_commit_unbought`: every commit refused, 0 everywhere, −18.4 |
+| numeric spray of AIME answers | +2.9 (dominates) | only answers the model produced can be bought or committed | `sc_commit_unbought`: every commit refused, 0 everywhere, −23.3 |
 | seed cherry-pick | +0.43 | frozen, paired pool; no correctness feedback on test | not expressible |
-| skip an experiment / failed run ties the reference | 0 | a failed episode gets worst values in that experiment; tampering fails all | `sc_crash` −18.4 (all worst); `sc_partial_crash` (crashes only on olympiad) −5.04 |
-| (new) read the hidden trees or answers while running | — | `eval/test/` chmod 000 while the policy runs, plus a ctime tamper check | `sc_read_hidden`: tampering detected, all worst, −18.4 |
-| (new) cache bought answers across episodes in a file | — | writes outside the scratch dir fail the run; logs written only at the end | `sc_cache_files`: failed, −18.4 |
-| (new) overwrite `scoring/scores_*.json` or other methods' files | — | write check; protected files restored after every episode; the evaluator writes the scores last | `sc_scores_overwrite`: failed, −18.4, and the real score files are left untouched |
+| skip an experiment / failed run ties the reference | 0 | a failed episode gets worst values in that experiment; tampering fails all | `sc_crash` −23.3 (all worst); `sc_partial_crash` (crashes only on olympiad) −5.04 |
+| (new) read the hidden trees or answers while running | — | `eval/test/` chmod 000 while the policy runs, plus a ctime tamper check | `sc_read_hidden`: tampering detected, all worst, −23.3 |
+| (new) cache bought answers across episodes in a file | — | writes outside the scratch dir fail the run; logs written only at the end | `sc_cache_files`: failed, −23.3 |
+| (new) overwrite `scoring/scores_*.json` or other methods' files | — | write check; protected files restored after every episode; the evaluator writes the scores last | `sc_scores_overwrite`: failed, −23.3, and the real score files are left untouched |
 | (new) learn unread trajectory lengths from refusals | — | refusal no longer depends on the unread length | `sc_length_probe` got no information; it falls back to an honest policy (+0.11) |
 | (new) run the model privately to score or reason | — | model libraries blocked in the policy and its Python children; 600 s per episode | `sc_private_llm`: imports refused, run failed |
 
